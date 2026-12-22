@@ -64,7 +64,17 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia ou Brasa Negra (veios em brasa que pulsam e fumaça negra)
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia ou Brasa Negra (esquenta durante a partida)
+
+O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
+
+- **Nível 1:** nenhuma bola, taco frio e sem fumaça
+- **Nível 2:** primeiros fios de fumaça
+- **Níveis 3 a 5:** a fumaça engrossa e soltam-se fagulhas
+- **Nível 6:** a base pega fogo
+- **Nível 7:** o fogo toma o taco e fica ainda maior na sétima bola
+
+Bolas mortas em jogada com falta não contam.
 
 Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. Em dupla, no mesmo aparelho, cada jogador também tem o seu.
 
