@@ -49,7 +49,7 @@ No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela 
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no fim de **Como jogar**.
+Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no fim de **Ajuda**.
 
 ## Modos
 
@@ -57,6 +57,16 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 - Online, com convite por link ou ID de sala
 - Em dupla, no mesmo aparelho
 - Treino livre
+
+## Visual
+
+Em **Visual**, no menu:
+
+- **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira e biblioteca) ou Cobertura (mármore branco e vista da cidade à noite)
+- **Pano da mesa:** petróleo, verde, vinho ou grafite
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil ou Galáxia
+
+Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. Em dupla, no mesmo aparelho, cada jogador também tem o seu.
 
 ## Bolas
 
