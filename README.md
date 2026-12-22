@@ -76,6 +76,10 @@ O botão do salto inclina o taco e faz a bola branca voar por cima das outras. A
 - No médio e no difícil, o computador também salta quando não tem jogada melhor.
 - Matar uma bola depois de passar por cima de outra vale como tacada rara, o **Salto perfeito**.
 
+## Bolas nas caçapas
+
+Cada bola que cai fica visível na caçapa, empilhada com as outras, até começar outra partida. Cabem 9 em cada uma; depois disso, a mais antiga dá lugar à nova. A branca sai quando volta para o jogo.
+
 ## Cenas de câmera
 
 No instante da tacada, o jogo calcula a jogada inteira e já sabe quais bolas vão cair. Quando a tacada merece, a câmera mostra a jogada em tela inteira:

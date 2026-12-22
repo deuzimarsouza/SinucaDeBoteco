@@ -188,7 +188,7 @@ legend{margin-bottom:4px}.seg span{min-height:36px;font-size:13.5px;padding:0 5p
       <label><input type="checkbox" id="som" checked><span>Som</span></label>
       <label><input type="checkbox" id="efx" checked><span>Efeitos</span></label>
       <label id="ltela"><input type="checkbox" id="tcheia"><span>Tela cheia</span></label></div></fieldset></div>
-  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, S salta, C troca a câmera.</li><li id="versao">Versão 10</li></ul></div>
+  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, S salta, C troca a câmera.</li><li id="versao">Versão 11</li></ul></div>
   <p id="tinst" role="status"></p>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
@@ -282,7 +282,7 @@ function bate(o,ang,v,sx,sy,sal){const c=Math.cos(ang),s=Math.sin(ang);o.y=0;o.v
 function simula(b,t){const q=b.map(o=>({...o}));q[0].x=t.cx;q[0].z=t.cz;q[0].on=true;const ev=evento();bate(q[0],t.ang,t.v,t.sx||0,t.sy||0,t.salto);let i=0;while(i++<16000&&step(q,.001,ev));return{b:q,ev}}
 /* ---------- regras ---------- */
 const tipo=id=>id===0||id===8?null:id<8?'lisas':'listradas';
-const NOVO=()=>({modo:'pc',lvl:1,vez:0,grupo:[null,null],saida:true,mao:'cozinha',tac:0,bolas:'num'});
+const NOVO=()=>({modo:'pc',lvl:1,vez:0,grupo:[null,null],saida:true,mao:'cozinha',tac:0,bolas:'num',cac:{}});
 let g=NOVO();
 const alvos=(b,q,e=g)=>{const gr=e.grupo[q];const on=b.filter(o=>o.on&&o.id);if(!gr)return on.filter(o=>o.id!==8).map(o=>o.id);const m=on.filter(o=>tipo(o.id)===gr);return m.length?m.map(o=>o.id):[8]};
 function julga(pre,ev,e){
@@ -384,8 +384,9 @@ const pinta=()=>{mPano.color.copy(lin(PANO[P.pano]||PANO[0])).multiplyScalar(.57
   o.holes.push(new T.Path(bor.flat()));
   poe(new T.ExtrudeGeometry(o,{depth:.07,bevelSize:.007,bevelThickness:.007,bevelOffset:-.007,bevelSegments:3,curveSegments:10}).rotateX(-PI/2),mMad,0,-.031,0,3);
   for(const l of bor)poe(new T.TubeGeometry(new T.CatmullRomCurve3(l.map(p=>new T.Vector3(p.x,.045,-p.y))),26,.0062,8),mLat,0,0,0,0);
-  const mCo=mat({color:'#6a3f27',roughness:.62,side:T.BackSide,envMapIntensity:.42}),mFu=mat({color:'#3a2115',roughness:.8,envMapIntensity:.35});
-  for(const p of POCK){poe(new T.CylinderGeometry(.064,.052,.15,40,1,true),mCo,p.x,-.076,p.z,2);poe(new T.CircleGeometry(.054,32).rotateX(-PI/2),mFu,p.x,-.15,p.z,2);for(const y of[-.045,-.095])poe(new T.TorusGeometry(.0605+y*.05,.0022,6,40).rotateX(PI/2),mFu,p.x,y,p.z,0)}
+  const gBo=new T.LatheGeometry([[.0632,-.001],[.0632,-.04],[.067,-.07],[.068,-.12],[.0635,-.16],[.05,-.182],[.0001,-.187]].map(p=>new T.Vector2(...p)),44);
+  const mCo=mat({color:'#6a3f27',roughness:.62,side:T.DoubleSide,envMapIntensity:.42}),mFu=mat({color:'#3a2115',roughness:.8,envMapIntensity:.35});
+  for(const p of POCK){poe(gBo,mCo,p.x,0,p.z,2);for(const[y,r]of[[-.062,.0655],[-.112,.0668]])poe(new T.TorusGeometry(r,.0022,6,40).rotateX(PI/2),mFu,p.x,y,p.z,0)}
   const mDi=mat({color:'#f6efdc',roughness:.2}),gDi=new T.CircleGeometry(.0056,22).rotateX(-PI/2);
   for(const k of[-1,1]){for(const x of[-.75,-.5,-.25,.25,.5,.75])poe(gDi,mDi,x*A,.0468,k*(B+D+.066),0);for(const z of[-.5,0,.5])poe(gDi,mDi,k*(A+D+.066),.0468,z*B,0).rotation.y=PI/2}
   const mL=new T.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.2,depthWrite:false});poe(new T.PlaneGeometry(.003,2*B).rotateX(-PI/2),mL,-A/2,.0006,0,0);poe(new T.CircleGeometry(.007,16).rotateX(-PI/2),mL,A/2,.0006,0,0);
@@ -515,12 +516,41 @@ const tom=(f,v,t,tp='sine',at=0)=>{const a=audio();if(!a)return;const o=a.create
 const chia=(f,v,t,at=0)=>{const a=audio();if(!a)return;const o=a.createBufferSource(),l=a.createBiquadFilter(),q=a.createGain(),n=a.currentTime+at;o.buffer=ru;l.type='lowpass';l.frequency.value=f;q.gain.setValueAtTime(v,n);q.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(l).connect(q).connect(a.destination);o.start(n);o.stop(n+t)};
 let sons=0;
 function toca(k,v,o,p){
-  if(k==='cai'){if(!caiFx(o,p))quedas.push({i:o.id,x:o.x,z:o.z,vx:o.vx,vz:o.vz,y:R,vy:0,p});chia(420,.5,.16);tom(130,.35,.2);chia(900,.12,.35,.12);return}
+  if(k==='cai'){entraC(o,p);caiFx(o);chia(420,.34,.12);return}
   if(k==='fora'){quedas.push({i:o.id,x:o.x,z:o.z,vx:o.vx,vz:o.vz,y:R+o.y,vy:o.vy,fora:0});return}
   if(k==='quica'){const g=cl(v/2,.05,1);tom(105,.4*g,.12);chia(340,.35*g,.1);return}
   if(sons>5)return;sons++;
   if(k==='clac'){const g=cl(v/3.5,.02,1)**1.2*.4;tom(2350,g,.05,'triangle');tom(4100,g*.5,.025);chia(6000,g*.5,.012)}
   else{const g=cl(v/4,.02,1)*.45;chia(260,g,.12);tom(88,g*.7,.1)}
+}
+/* ---------- bolas guardadas nas caçapas: ficam lá até começar outra partida ---------- */
+let poc={},vezC=0;
+const FUN=-.187,CAB=9,LIMC=[[.018,.056],[-.034,.0346],[-.07,.0384],[-.12,.0394],[-.159,.0346]];
+const limC=y=>{if(y>=LIMC[0][0])return LIMC[0][1];for(let i=1;i<LIMC.length;i++){const[a,r]=LIMC[i-1],[b,s]=LIMC[i];if(y>b)return s+(y-b)/(a-b)*(r-s)}return LIMC[4][1]},naC=k=>Object.values(poc).filter(b=>b.k===k),caindo=()=>Object.values(poc).some(b=>!b.s&&b.t<.5);
+const acordaC=k=>{for(const b of naC(k)){b.s=0;b.a=0}};
+function entraC(o,p){
+  const k=POCK.indexOf(p),l=naC(k);if(l.length>=CAB){const v=l.sort((a,b)=>a.n-b.n)[0];delete poc[v.i];if(g.cac)delete g.cac[v.i]} // caçapa cheia: a mais antiga dá lugar
+  acordaC(k);poc[o.id]={i:o.id,k,x:o.x,y:R+(o.y||0),z:o.z,vx:o.vx*.75,vy:Math.min(0,o.vy||0),vz:o.vz*.75,t:0,s:0,a:0,q:0,n:vezC++};
+  if(o.id)(g.cac=g.cac||{})[o.id]=k;
+}
+function passoC(l,p,h,som){
+  const f=Math.exp(-h*2.4);
+  for(const b of l){b.vy-=GR*h;b.vx*=f;b.vy*=f;b.vz*=f;b.x+=b.vx*h;b.y+=b.vy*h;b.z+=b.vz*h}
+  for(let n=0;n<4;n++){
+    for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const a=l[i],b=l[j];let dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d>=2*R)continue;if(d<1e-6){dy=d=1e-3}dx/=d;dy/=d;dz/=d;const c=(2*R-d)/2;a.x-=dx*c;a.y-=dy*c;a.z-=dz*c;b.x+=dx*c;b.y+=dy*c;b.z+=dz*c;
+      const v=(a.vx-b.vx)*dx+(a.vy-b.vy)*dy+(a.vz-b.vz)*dz;if(v>0){const q=(v>.3?.62:.5)*v;a.vx-=q*dx;a.vy-=q*dy;a.vz-=q*dz;b.vx+=q*dx;b.vy+=q*dy;b.vz+=q*dz;if(som&&v>.35){tom(2100,Math.min(.16,v*.06),.04,'triangle');chia(3800,Math.min(.1,v*.04),.015)}}}
+    for(const b of l){const dx=b.x-p.x,dz=b.z-p.z,r=hy(dx,dz),m=limC(b.y);if(r>m){const nx=dx/r,nz=dz/r,v=b.vx*nx+b.vz*nz;b.x-=nx*(r-m);b.z-=nz*(r-m);if(v>0){const q=(v>.3?1.35:1)*v;b.vx-=q*nx;b.vz-=q*nz}}
+      if(b.y<FUN+R){b.y=FUN+R;if(b.vy<0){if(som&&b.vy<-.4){tom(116,.42,.17);chia(430,.36,.13)}b.vy*=b.vy<-.3?-.3:0;b.vx*=.93;b.vz*=.93}}}
+  }
+}
+function cacapas(dt){
+  for(const b of Object.values(poc))if(balls[b.i]&&balls[b.i].on){delete poc[b.i];if(g.cac)delete g.cac[b.i];acordaC(b.k)} // voltou para a mesa
+  for(let k=0;k<6;k++){const l=naC(k);if(!l.length||l.every(b=>b.s))continue;let r=dt;while(r>1e-6){const h=Math.min(.002,r);r-=h;passoC(l,POCK[k],h,true)}
+    let v=0;for(const b of l){b.t+=dt;b.a+=dt;b.q=hy(b.vx,b.vz)/R*dt;v=Math.max(v,Math.abs(b.vx)+Math.abs(b.vy)+Math.abs(b.vz))}
+    if(l.every(b=>b.a>.4)&&(v<.09||l.every(b=>b.a>3)))for(const b of l){b.s=1;b.q=b.vx=b.vy=b.vz=0}}
+}
+function assenta(){ // partida retomada: põe de volta, já acomodadas, as bolas que tinham caído
+  poc={};const c={...(g.cac||{})};for(const i in c){if(!balls[i]||balls[i].on||!POCK[c[i]])continue;const p=POCK[c[i]],n=naC(c[i]).length;if(n>=CAB)continue;poc[i]={i:+i,k:c[i],x:p.x+Math.cos(n*2.1)*.02,y:-.03,z:p.z+Math.sin(n*2.1)*.02,vx:0,vy:0,vz:0,t:9,s:0,a:0,q:0,n:vezC++};const l=naC(c[i]);for(let k=0;k<350;k++)passoC(l,p,.002,false);for(const b of l){b.s=1;b.vx=b.vy=b.vz=0}}
 }
 /* ---------- jogo ---------- */
 let balls=[],fase='menu',ang=0,pux=0,ef=[0,0],quedas=[],ev=null,pre=null,ficha=0,anims=[],pens=null,acum=0,tRol=0,vista='taco',zoom=1,pit=.3,tecla={},carga=null,aberto=true,salvo=null,avanco=0,passos=0;
@@ -537,7 +567,7 @@ function placar(){veste();
     let ids=gr==='lisas'?[1,2,3,4,5,6,7]:[9,10,11,12,13,14,15];if(!ids.some(i=>balls[i].on))ids=[8];
     q.innerHTML=ids.map(i=>`<i class="${i>8&&g.bolas!=='cor'?'l':''}${balls[i].on?'':' x'}" style="--c:${cor(i)}" title="${i===8?'Preta':g.bolas==='cor'?(i<8?'Vermelha':'Amarela'):'Bola '+i}"></i>`).join('')}
 }
-function arma(){veste();
+function arma(){veste();poc={};g.cac={};
   const o=[1,9,2,10,8,3,11,4,12,5,6,13,7,14,15],lis=[1,2,3,4,5,6,7],ls=[9,10,11,12,13,14,15],mx=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};mx(lis);mx(ls);
   o[4]=8;o[10]=lis.pop();o[14]=ls.pop();if(Math.random()<.5)[o[10],o[14]]=[o[14],o[10]];const re=mx([...lis,...ls]);for(let i=0;i<15;i++)if(i!==4&&i!==10&&i!==14)o[i]=re.pop();
   balls=[nova(0,-A/2,0)];let k=0;for(let l=0;l<5;l++)for(let i=0;i<=l;i++){const id=o[k++];balls[id]=nova(id,A/2+l*(2*R+.0004)*.8661+rnd(-1,1)*1e-4,(i-l/2)*(2*R+.0004)+rnd(-1,1)*1e-4)}
@@ -605,9 +635,10 @@ const sorteia=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>ALF[v%ALF
 const num=v=>typeof v==='number'&&isFinite(v),limpaNome=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,14),meuNome=()=>limpaNome(P.nome)||'Jogador';
 const mesaB=()=>balls.map(o=>[o.x,o.z,o.on]);
 const bolasOk=b=>Array.isArray(b)&&b.length===16&&b.every(o=>Array.isArray(o)&&num(o[0])&&num(o[1])&&Math.abs(o[0])<2&&Math.abs(o[1])<2)?b.map(o=>[o[0],o[1],!!o[2]]):null;
+const limpaCac=c=>{const r={};if(c&&typeof c==='object')for(let i=1;i<16;i++)if(Number.isInteger(c[i])&&c[i]>=0&&c[i]<6)r[i]=c[i];return r};
 function valida(s){
   const b=s&&bolasOk(s.b);if(!b||!s.g||!num(s.n))return null;const a=s.g.grupo&&s.g.grupo[0],gr=a==='lisas'||a==='listradas'?[a,outro(a)]:[null,null];
-  return{np:String(s.np).slice(0,12),n:s.n|0,b,g:{...NOVO(),modo:'rede',vez:s.g.vez?1:0,grupo:gr,saida:!!s.g.saida,mao:s.g.mao==='cozinha'||s.g.mao==='livre'?s.g.mao:null,tac:s.n|0,bolas:s.g.bolas==='cor'?'cor':'num'},fim:s.fim?{w:s.fim.w?1:0,c:String(s.fim.c).slice(0,80)}:null};
+  return{np:String(s.np).slice(0,12),n:s.n|0,b,g:{...NOVO(),modo:'rede',vez:s.g.vez?1:0,grupo:gr,saida:!!s.g.saida,mao:s.g.mao==='cozinha'||s.g.mao==='livre'?s.g.mao:null,tac:s.n|0,bolas:s.g.bolas==='cor'?'cor':'num',cac:limpaCac(s.g.cac)},fim:s.fim?{w:s.fim.w?1:0,c:String(s.fim.c).slice(0,80)}:null};
 }
 /* conexão com um servidor: cliente MQTT 3.1.1 mínimo, que se reconecta sozinho */
 function linha(sv,topicos,pega,muda){
@@ -745,7 +776,7 @@ function aceita(n,c,m){ // dono recebe a visita, na primeira vez ou depois de um
 function limpaMesa(){limpaFx();ficha++;anims=[];quedas=[];pens=null;if(net){net.fila=[];net.fins={};net.mira=null;net.rv=[false,false]}$('fim').hidden=true;$('hud').hidden=false}
 function novaRede(n){limpaMesa();n.np=sorteia(8);g={...novo(),modo:'rede',lvl:P.lvl,vez:n.saida};n.saida=1-n.saida;arma();abre(false);pit=.3;zoom=1;vez(textoSaida());envia({t:'estado',ver:VER,nome:meuNome(),s:salvo})}
 function retoma(s){
-  limpaMesa();net.np=s.np;g=s.g;balls=s.b.map((o,i)=>nova(i,o[0],o[1],o[2]));abre(false);
+  limpaMesa();net.np=s.np;g=s.g;balls=s.b.map((o,i)=>nova(i,o[0],o[1],o[2]));assenta();abre(false);
   if(s.fim){fimRede(s.fim.w,s.fim.c);return}
   vez(g.saida?textoSaida():'Partida retomada. '+(humano()?'Sua vez.':'Vez de '+net.rival+'.'));
 }
@@ -834,16 +865,14 @@ async function golpe(p,f){ // de perto: o taco recua e acerta a branca
   bat={yaw:ang+(l||-1.15),p:l?.17:.55,d:.62,r:false};tela10(true);const ms=t=>bat&&bat.r?1:t,alto=Math.min(1,Math.max(p,.3)+.14);
   await anima(ms(420),()=>{});if(f!==ficha)return;await anima(ms(460),k=>pux=p+(alto-p)*k*(2-k));if(f!==ficha)return;await anima(ms(230),k=>pux=alto-(alto+.044)*k**2.4);
 }
-function mergulha(o){const c=plano;c.et=2;c.t=0;c.b={x:o.x,y:R,z:o.z,vx:o.vx*.7,vy:0,vz:o.vz*.7,q:0};if(!c.yaw)c.yaw=Math.atan2(c.p.z-o.z,c.p.x-o.x);tela10(true)}
+function mergulha(o){const c=plano;c.et=2;c.t=0;c.b=true;if(!c.yaw)c.yaw=Math.atan2(c.p.z-o.z,c.p.x-o.x);tela10(true)}
 function conclui(){
   const c=plano;c.et=3;c.t=0;c.dura=c.f?2.4:c.nv>3?2:c.nv>1?1.3:.3;document.body.classList.remove('pula');
   feito(c.tit,c.sub,c.f||c.nv>3?3:c.nv>1?2:1,c.f?3000:2300);(c.tp==='derrota'?[392,330,277,220]:c.f||c.nv>3?[523,659,784,1047,1319]:[659,880,1109]).forEach((q,i)=>tom(q,.09,.45,'triangle',i*.08));
   if(P.som&&navigator.vibrate)try{navigator.vibrate(c.f?[25,40,70]:25)}catch(e){}
 }
 function pula(){const c=plano;if(c&&c.et===2){conclui();return}if(c){c.mergulha=c.cam=false;c.et=0}if(bat){bat.r=true;if(fase==='tacada')for(const a of anims)a.t=a.ms;else bat=null}tela10(false)}
-function caiFx(o){ // verdadeiro quando a cena assume a queda da bola
-  const c=plano;if(!c||c.id!==o.id)return false;if(c.mergulha){mergulha(o);return true}conclui();return false;
-}
+function caiFx(o){const c=plano;if(!c||c.id!==o.id)return;if(c.mergulha)mergulha(o);else conclui()}
 function cinema(dt){
   const c=plano;let alvo=1;
   if(fase!=='rolar'&&fase!=='tacada'){if(c||bat)acabaPlano()}
@@ -852,10 +881,7 @@ function cinema(dt){
     if(c){c.t+=dt;
       if(c.et===0&&c.cam&&passos<c.n&&(c.n-passos)*.001<(c.mergulha?.36:.26)){const o=balls[c.id];c.et=1;c.t=0;c.yaw=Math.atan2(c.p.z-o.z,c.p.x-o.x);tela10(true);chia(300,.22,.4);for(const k of[0,.5,1])tom(52,.4,.22,'sine',k)}
       if(c.et===1)alvo=c.mergulha?.24:.36;
-      else if(c.et===2){alvo=.2;const b=c.b,d=dt*.42,p=c.p;b.vy-=GR*d;b.x+=b.vx*d;b.y+=b.vy*d;b.z+=b.vz*d;const dx=b.x-p.x,dz=b.z-p.z,l=hy(dx,dz),mx=b.y>.012?.05:.024;
-        if(l>mx){const nx=dx/l,nz=dz/l,v=b.vx*nx+b.vz*nz;b.x-=nx*(l-mx)*Math.min(1,dt*30);b.z-=nz*(l-mx)*Math.min(1,dt*30);if(v>0){b.vx-=1.45*v*nx;b.vz-=1.45*v*nz}}
-        if(b.y<R-.149){b.y=R-.149;if(b.vy<-.25){tom(118,.45,.18);chia(420,.4,.14)}b.vy*=-.36;b.vx*=.72;b.vz*=.72}b.q=hy(b.vx,b.vz)/R*d;
-        if(c.t>1.25)conclui()}
+      else if(c.et===2){alvo=.2;if(c.t>1.35)conclui()}
       else if(c.et===3&&c.t>c.dura){c.et=4;tela10(false)}
     }
   }
@@ -951,14 +977,14 @@ function quadro(agora){
     if(fase==='pensar'&&pens){pens.t+=dt;const t0=performance.now();while(!pens.r&&performance.now()-t0<9){const r=pens.g.next();if(r.done)pens.r=r.value}if(pens.r&&pens.t>.8){const r=pens.r;pens=null;joga(r)}}
     if(fase==='rolar'){tRol+=dt;acum+=dt*ritmo;let mov=true,n=0;while(acum>=.001&&n++<70){acum-=.001;passos++;mov=step(balls,.001,ev);if(!mov)break}
       if(passos>60000)for(const o of balls){o.vx=o.vz=o.wx=o.wy=o.wz=0;o.m=false}
-      if(!mov&&!quedas.length&&!anims.length&&!(plano&&plano.et>0&&plano.et<4)){
+      if(!mov&&!quedas.length&&!caindo()&&!anims.length&&!(plano&&plano.et>0&&plano.et<4)){
         if(g.modo==='rede'&&!humano()){const m=net&&net.fins[g.tac];if(m){delete net.fins[g.tac];aplicaFim(m);parou()}else if(!net){voltaMenu()}else if(!net.ok||(net.esp+=dt)>14)parou()}
         else{if(g.modo==='rede')envia({t:'fim',n:g.tac,b:mesaB(),first:ev.first,rail:ev.rail,pot:ev.pot,fora:ev.fora});parou()}}}
   }
+  if(!par)cacapas(dt*(plano&&plano.et===2?.42:ritmo));
   for(let i=0;i<16;i++){const o=balls[i],m=mesh[i],s=sombra[i];if(!o)continue;const q=quedas.find(f=>f.i===i);
-    if(plano&&plano.b&&(plano.et===2||plano.et===3)&&plano.id===i){const b=plano.b;m.visible=true;s.visible=false;m.position.set(b.x,b.y,b.z);if(!par&&b.q>1e-5){qt.setFromAxisAngle(eixo.set(b.vz,0,-b.vx).normalize(),b.q);m.quaternion.premultiply(qt)}continue}
-    if(q&&q.fora!==undefined){const d=par?0:dt*ritmo;q.fora+=d;q.vy-=GR*d;q.x+=q.vx*d;q.z+=q.vz*d;q.y+=q.vy*d;const ch=R+(Math.abs(q.x)<A+D+.115&&Math.abs(q.z)<B+D+.115?.046:-.79);if(q.y<ch&&q.y>ch-.12){q.y=ch;if(q.vy<-.3){tom(ch>0?300:150,.2,.07,'triangle');chia(700,.2,.05)}q.vy*=-.42;q.vx*=.75;q.vz*=.75}qt.setFromAxisAngle(eixo.set(q.vz,0,-q.vx).normalize(),hy(q.vx,q.vz)/R*d);if(hy(q.vx,q.vz)>.01)m.quaternion.premultiply(qt);m.position.set(q.x,q.y,q.z);m.visible=true;s.visible=false;if(q.fora>1.5||Math.abs(q.x)>4||Math.abs(q.z)>3.2){quedas.splice(quedas.indexOf(q),1);m.visible=false}continue}
-    if(q){q.vy-=GR*dt;q.y+=q.vy*dt;q.x+=q.vx*dt;q.z+=q.vz*dt;const dx=q.x-q.p.x,dz=q.z-q.p.z,l=hy(dx,dz),mx=.03;if(l>mx){const k=1-Math.min(1,dt*22)*(l-mx)/l;q.x=q.p.x+dx*k;q.z=q.p.z+dz*k;q.vx*=.7;q.vz*=.7}m.position.set(q.x,q.y,q.z);m.visible=true;s.visible=false;if(q.y<-.17){quedas.splice(quedas.indexOf(q),1);m.visible=false}continue}
+    if(q){const d=par?0:dt*ritmo;q.fora+=d;q.vy-=GR*d;q.x+=q.vx*d;q.z+=q.vz*d;q.y+=q.vy*d;const ch=R+(Math.abs(q.x)<A+D+.115&&Math.abs(q.z)<B+D+.115?.046:-.79);if(q.y<ch&&q.y>ch-.12){q.y=ch;if(q.vy<-.3){tom(ch>0?300:150,.2,.07,'triangle');chia(700,.2,.05)}q.vy*=-.42;q.vx*=.75;q.vz*=.75}qt.setFromAxisAngle(eixo.set(q.vz,0,-q.vx).normalize(),hy(q.vx,q.vz)/R*d);if(hy(q.vx,q.vz)>.01)m.quaternion.premultiply(qt);m.position.set(q.x,q.y,q.z);m.visible=true;s.visible=false;if(q.fora>1.5||Math.abs(q.x)>4||Math.abs(q.z)>3.2){quedas.splice(quedas.indexOf(q),1);m.visible=false}continue}
+    const b=!o.on&&poc[i];if(b){m.visible=true;s.visible=false;m.position.set(b.x,b.y,b.z);if(!par&&b.q>1e-5){qt.setFromAxisAngle(eixo.set(b.vz,0,-b.vx).normalize(),b.q);m.quaternion.premultiply(qt)}continue}
     m.visible=s.visible=o.on;if(!o.on)continue;m.position.set(o.x,R+o.y,o.z);s.position.x=o.x;s.position.z=o.z;s.scale.setScalar(Math.max(.01,1-o.y*7));
     if(o.m&&fase==='rolar'&&!par){eixo.set(o.wx,o.wy,o.wz);const w=eixo.length();if(w>.01){qt.setFromAxisAngle(eixo.divideScalar(w),w*dt*ritmo);m.quaternion.premultiply(qt)}}}
   const vt=fase==='mirar'||fase==='assiste'||fase==='ia'||fase==='tacada'||(fase==='rolar'&&avanco<1&&tRol<(bat?.55:.2));taco.visible=vt;
