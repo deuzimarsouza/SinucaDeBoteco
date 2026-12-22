@@ -34,6 +34,12 @@ Abra o endereço do jogo e toque em **Instalar o jogo** no menu.
 
 Depois da primeira visita, o jogo abre sem internet. Só o modo online precisa de conexão.
 
+## Tela cheia
+
+No celular, o jogo entra em tela cheia ao tocar em **Jogar** e esconde as barras de notificações e de navegação. Para ver as barras, deslize a partir da borda da tela. Para desligar, use **Ajustes > Tela cheia**. No computador a opção também existe, mas começa desligada.
+
+No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela cheia, a opção não aparece; instalar o jogo na Tela de Início já esconde as barras do navegador.
+
 ## Jogar online
 
 1. No menu, escolha **Online**, escreva seu nome e toque em **Criar sala**.

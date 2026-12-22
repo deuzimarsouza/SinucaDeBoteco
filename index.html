@@ -187,8 +187,9 @@ body.cine #barras::before,body.cine #barras::after{transform:none}
     <fieldset><legend>Ajudas</legend><div class="seg">
       <label><input type="checkbox" id="guia" checked><span>Linha de mira</span></label>
       <label><input type="checkbox" id="som" checked><span>Som</span></label>
-      <label><input type="checkbox" id="efx" checked><span>Efeitos</span></label></div></fieldset></div>
-  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>No teclado: setas miram, segure espaço para dar força, C troca a câmera.</li><li id="versao">Versão 6</li></ul></div>
+      <label><input type="checkbox" id="efx" checked><span>Efeitos</span></label>
+      <label id="ltela"><input type="checkbox" id="tcheia"><span>Tela cheia</span></label></div></fieldset></div>
+  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>No teclado: setas miram, segure espaço para dar força, C troca a câmera.</li><li id="versao">Versão 7</li></ul></div>
   <p id="tinst" role="status"></p>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
@@ -492,7 +493,7 @@ const nomes=()=>g.modo==='pc'?['Você','Computador']:g.modo==='dois'?['Jogador 1
 let some=0;function fala(t,c='',fixo){clearTimeout(some);if(t&&!fixo)some=setTimeout(()=>fala(''),7000);const m=$('msg');m.className=c;m.textContent='';if(t){const s=document.createElement('span');s.textContent=t;m.append(s)}}
 function placar(){
   const n=nomes();for(const k of[0,1]){const e=$('j'+k);e.classList.toggle('vez',g.modo!=='treino'&&g.vez===k);e.children[0].textContent=n[k];const q=e.children[1];
-    if(g.modo==='treino'){q.textContent=k?String(g.tac):balls.filter(o=>o.on&&o.id).length+' bolas na mesa';continue}
+    if(g.modo==='treino'){q.textContent=k?String(g.tac):balls.filter(o=>o.on&&o.id).length+' bolas';continue}
     const gr=g.grupo[k];if(!gr){q.textContent=g.saida?(g.vez===k?'Dá a saída':'Aguarda'):'Mesa aberta';continue}
     let ids=gr==='lisas'?[1,2,3,4,5,6,7]:[9,10,11,12,13,14,15];if(!ids.some(i=>balls[i].on))ids=[8];
     q.innerHTML=ids.map(i=>`<i class="${i>8?'l':''}${balls[i].on?'':' x'}" style="--c:${cor(i)}" title="Bola ${i}"></i>`).join('')}
@@ -893,9 +894,23 @@ addEventListener('keydown',e=>{if(emCine()&&!aberto&&['Escape','Enter',' '].incl
   if(aberto||fase==='fim'||e.target.closest?.('input'))return;if(e.key.startsWith('Arrow')){e.preventDefault();if(!tecla[e.key])tecla[e.key]=1e-4;tecla.f=e.shiftKey}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat&&pode()){audio();carga=0}}if(e.key==='c'||e.key==='C')troca()});
 addEventListener('keyup',e=>{delete tecla[e.key];if(e.code==='Space'&&carga!==null){const p=pux;carga=null;if(pode())solta(p)}});addEventListener('blur',()=>{tecla={}});
+/* ---------- tela cheia ---------- */
+const raiz=document.documentElement,abreTela=raiz.requestFullscreen||raiz.webkitRequestFullscreen,fechaTela=document.exitFullscreen||document.webkitExitFullscreen,emTela=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const appCheio=matchMedia('(display-mode:fullscreen)').matches&&!emTela(),podeTela=!!abreTela&&!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!appCheio,celular=matchMedia('(pointer:coarse)').matches;
+let saiuTela=false,fechando=false,ocultou=0;
+const querTela=()=>podeTela&&(typeof P.tela==='boolean'?P.tela:celular);
+function entraTela(){if(!querTela()||saiuTela||emTela())return;try{const p=abreTela.call(raiz,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function deixaTela(){if(!emTela())return;fechando=true;try{const p=fechaTela.call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const mudouTela=()=>{setTimeout(tela,60);setTimeout(tela,400);if(emTela()){fechando=false;return}if(fechando){fechando=false;return}const t=Date.now();setTimeout(()=>{if(!emTela()&&!document.hidden&&ocultou<t-1500)saiuTela=true},800)}; // quem sai por conta própria não é puxado de volta
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,mudouTela);
+document.addEventListener('visibilitychange',()=>{ocultou=Date.now()});
+document.addEventListener('pointerup',()=>{if(!aberto)entraTela()},true); // volta à tela cheia no toque seguinte, por exemplo depois do WhatsApp
+document.addEventListener('focusin',e=>{if(e.target.classList.contains('campo'))deixaTela()}); // em tela cheia o teclado cobriria o campo
+for(const i of['joga','fjoga','volta'])$(i).addEventListener('click',()=>{saiuTela=false;if(!aberto)entraTela()});
+$('ltela').hidden=!podeTela;
 /* preferências */
-const marca=()=>{for(const[n,v]of[['modo',P.modo],['nivel',P.lvl],['pano',P.pano]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('efx').checked=P.fx};marca();
-$('menu').addEventListener('change',e=>{const t=e.target;if(t.name==='modo')P.modo=t.value;if(t.name==='nivel')P.lvl=+t.value;if(t.name==='pano'){P.pano=+t.value;pinta()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='efx')P.fx=t.checked;mostraModo();grava()});
+const marca=()=>{for(const[n,v]of[['modo',P.modo],['nivel',P.lvl],['pano',P.pano]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
+$('menu').addEventListener('change',e=>{const t=e.target;if(t.name==='modo')P.modo=t.value;if(t.name==='nivel')P.lvl=+t.value;if(t.name==='pano'){P.pano=+t.value;pinta()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='efx')P.fx=t.checked;if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}mostraModo();grava()});
 /* ---------- câmera ---------- */
 const cam={yaw:.6,p:.4,d:3,x:0,y:0,z:0,ox:0,oy:0};let yMenu=.6,W=0,H=0;
 function tela(){W=innerWidth;H=innerHeight;rd.setPixelRatio(pr);rd.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<.9?56:44;camera.updateProjectionMatrix()}
