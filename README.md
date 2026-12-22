@@ -51,6 +51,17 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 - Em dupla, no mesmo aparelho
 - Treino livre
 
+## Efeitos especiais
+
+No instante da tacada, o jogo calcula a jogada inteira e já sabe quais bolas vão cair.
+
+- **Preta e última lisa ou listrada:** câmera lenta, a câmera mergulha na caçapa com a bola e a queda termina em explosão de luz. A preta que vence a partida solta confete; a que perde fica vermelha.
+- **Tacada bonita:** tiro longo, corte fino ou puxada.
+- **Tacada rara:** de tabela, combinação, carambola, branca na tabela, dupla ou saída de mestre.
+- **Tacada lendária:** tripla, três tabelas ou várias dessas jogadas juntas.
+
+Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos**. Quem ativou a redução de movimento no aparelho vê a versão sem câmera lenta.
+
 ## Sobre o código
 
 O jogo inteiro fica no `index.html`, sem etapa de build. Os outros arquivos servem para a instalação:
