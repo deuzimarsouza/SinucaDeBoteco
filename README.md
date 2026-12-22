@@ -64,7 +64,7 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil ou Galáxia
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia ou Brasa Negra (veios em brasa que pulsam e fumaça negra)
 
 Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. Em dupla, no mesmo aparelho, cada jogador também tem o seu.
 
