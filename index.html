@@ -117,6 +117,7 @@ legend{margin-bottom:4px}.seg span{min-height:36px;font-size:13.5px;padding:0 5p
 @media(max-width:560px){#menu{left:10px;right:10px;width:auto;top:auto;bottom:max(10px,env(safe-area-inset-bottom,0px));margin:0;max-height:74%}}
 @media(max-height:520px) and (min-width:561px){:root{--fh:min(48%,190px)}h1{font-size:36px}#sub{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#versao{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ legend{margin-bottom:4px}.seg span{min-height:36px;font-size:13.5px;padding:0 5p
     <fieldset><legend>Ajudas</legend><div class="seg">
       <label><input type="checkbox" id="guia" checked><span>Linha de mira</span></label>
       <label><input type="checkbox" id="som" checked><span>Som</span></label></div></fieldset></div>
-  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>No teclado: setas miram, segure espaço para dar força, C troca a câmera.</li></ul></div>
+  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>No teclado: setas miram, segure espaço para dar força, C troca a câmera.</li><li id="versao">Versão 5</li></ul></div>
   <p id="tinst" role="status"></p>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
@@ -530,9 +531,11 @@ function fim(a,b){fase='fim';const rd=g.modo==='rede';$('fjoga').hidden=rd&&!net
 function abre(v){aberto=v;$('menu').hidden=!v;$('volta').hidden=fase==='menu'||fase==='fim';$('hud').style.visibility=v?'hidden':'';mostraModo()}
 function voltaMenu(){ficha++;anims=[];quedas=[];g=NOVO();$('fim').hidden=true;$('hud').hidden=true;fase='menu';arma();abre(true)}
 /* ---------- online ---------- */
-// Vazio usa o servidor público do PeerJS. Para usar o seu: {host:'meu.servidor.com',port:443,path:'/',secure:true}
-const SERVIDOR={};
-const PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',PRE='sinuca3d-sala-',ALF='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+// As jogadas passam por servidores MQTT públicos e gratuitos, em wss, então funcionam em Wi-Fi e em dados móveis.
+// O jogo usa todos ao mesmo tempo: basta um deles funcionar nos dois aparelhos.
+// Para usar o seu, acrescente {url:'wss://meu.servidor.com:8884/mqtt',usuario:'nome',senha:'senha'}.
+const SERVIDORES=['wss://broker.emqx.io:8084/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+const ALF='ABCDEFGHJKMNPQRSTUVWXYZ23456789',txt=new TextEncoder(),les=new TextDecoder();
 const sorteia=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>ALF[v%ALF.length]).join('');
 const num=v=>typeof v==='number'&&isFinite(v),limpaNome=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,14),meuNome=()=>limpaNome(P.nome)||'Jogador';
 const mesaB=()=>balls.map(o=>[o.x,o.z,o.on]);
@@ -541,68 +544,133 @@ function valida(s){
   const b=s&&bolasOk(s.b);if(!b||!s.g||!num(s.n))return null;const a=s.g.grupo&&s.g.grupo[0],gr=a==='lisas'||a==='listradas'?[a,outro(a)]:[null,null];
   return{np:String(s.np).slice(0,12),n:s.n|0,b,g:{...NOVO(),modo:'rede',vez:s.g.vez?1:0,grupo:gr,saida:!!s.g.saida,mao:s.g.mao==='cozinha'||s.g.mao==='livre'?s.g.mao:null,tac:s.n|0},fim:s.fim?{w:s.fim.w?1:0,c:String(s.fim.c).slice(0,80)}:null};
 }
-const estado=(t)=>{$('rst').textContent=t||''};
-const envia=m=>{const c=net&&net.conn;if(c&&c.open)try{c.send(m)}catch(e){}};
-const guardaSala=()=>{try{if(net)sessionStorage.setItem('sinuca3d-sala',JSON.stringify({papel:net.papel,id:net.id,token:net.token,k:net.k,rival:net.rival,saida:net.saida,salvo:salvo&&salvo.np?salvo:null}));else sessionStorage.removeItem('sinuca3d-sala')}catch(e){}};
-const carrega=()=>window.Peer?Promise.resolve():new Promise((r,x)=>{const s=document.createElement('script');s.src=PEERJS;s.onload=()=>r();s.onerror=()=>{s.remove();x()};document.head.append(s)});
-function mostraModo(){const r=P.modo==='rede',s=!!net;$('fm').hidden=s;$('fn').hidden=s||P.modo!=='pc';$('frede').hidden=!r&&!s;$('rentra').hidden=s;$('rsala').hidden=!s;$('joga').hidden=r||s;if(s){$('salaid').textContent=net.id;$('zap').href='https://wa.me/?text='+encodeURIComponent(convite())}}
+/* conexão com um servidor: cliente MQTT 3.1.1 mínimo, que se reconecta sozinho */
+function linha(sv,topicos,pega,muda){
+  const url=sv.url||sv,us=sv.usuario,se=sv.senha||'';
+  let ws=null,buf=new Uint8Array(0),ult=0,esp=1000,tr=0,fim=false;
+  const str=s=>{const b=txt.encode(s);return[b.length>>8,b.length&255,...b]};
+  const manda=(tipo,partes)=>{let n=partes.reduce((t,p)=>t+p.length,0);const c=[tipo];do{let d=n%128;n>>=7;if(n)d|=128;c.push(d)}while(n);const t=[c,...partes],r=new Uint8Array(t.reduce((k,p)=>k+p.length,0));let i=0;for(const p of t){r.set(p,i);i+=p.length}try{ws.send(r)}catch(e){}};
+  const l={url,pronta:false,
+    publica(t,d,fica){if(l.pronta&&ws&&ws.readyState===1)manda(fica?0x31:0x30,[str(t),d])},
+    acorda(){if(fim)return;if(!ws||ws.readyState>1){esp=1000;clearTimeout(tr);abre()}else if(ws.readyState===1){const q=ult;manda(0xC0,[]);setTimeout(()=>{if(ult===q)cai(200)},3500)}},
+    fecha(){fim=true;clearTimeout(tr);clearInterval(bate);solta()}};
+  function solta(){const w=ws;ws=null;const era=l.pronta;l.pronta=false;if(w){w.onopen=w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch(e){}}if(era)muda(l)}
+  function cai(ms){solta();if(fim)return;clearTimeout(tr);tr=setTimeout(abre,ms||esp);esp=Math.min(10000,esp*1.7)}
+  function abre(){
+    solta();if(fim)return;buf=new Uint8Array(0);let w;try{w=ws=new WebSocket(url,'mqtt')}catch(e){return cai()}
+    w.binaryType='arraybuffer';w.onclose=w.onerror=()=>{if(ws===w)cai()};
+    w.onopen=()=>manda(0x10,[str('MQTT'),[4,us?0xC2:2,0,60],str('sinuca'+sorteia(14)),...(us?[str(us),str(se)]:[])]);
+    w.onmessage=e=>{if(ws===w){ult=Date.now();le(new Uint8Array(e.data))}};
+    setTimeout(()=>{if(ws===w&&!l.pronta)cai()},9000);
+  }
+  function le(d){
+    const j=new Uint8Array(buf.length+d.length);j.set(buf);j.set(d,buf.length);buf=j;
+    while(buf.length>1){
+      let n=0,m=1,i=1,b;do{if(i>=buf.length)return;b=buf[i++];n+=(b&127)*m;m*=128}while(b&128&&i<5);
+      if(n>200000)return cai();if(buf.length<i+n)return;
+      const c=buf[0],p=buf.slice(i,i+n);buf=buf.slice(i+n);const t=c>>4;
+      if(t===2){if(p[1])return cai(8000);manda(0x82,[[0,1],...topicos.flatMap(k=>[str(k),[0]])])}
+      else if(t===9){if(p[2]&128)return cai(8000);l.pronta=true;esp=1000;muda(l)}
+      else if(t===3){const k=p[0]*256+p[1],q=2+k+(c&6?2:0);pega(l,les.decode(p.slice(2,2+k)),p.slice(q))}
+    }
+  }
+  const bate=setInterval(()=>{if(!l.pronta)return;if(Date.now()-ult>50000)cai();else manda(0xC0,[])},20000);
+  abre();return l;
+}
+/* o ID da sala vira o endereço dela nos servidores e a chave que cifra as mensagens */
+async function deriva(id){
+  const b=await crypto.subtle.importKey('raw',txt.encode('sinuca3d:'+id),'PBKDF2',false,['deriveBits']),q=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:txt.encode('sinuca3d-sala-v5'),iterations:120000},b,384));
+  return{top:'sinuca3d/'+[...q.slice(0,16)].map(v=>v.toString(16).padStart(2,'0')).join(''),chave:await crypto.subtle.importKey('raw',q.slice(16),'AES-GCM',false,['encrypt','decrypt'])};
+}
+function publica(n,sub,o,so){ // mantém a ordem mesmo com a cifra assíncrona
+  n.saindo=n.saindo.then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},n.chave,txt.encode(JSON.stringify(o)))),d=new Uint8Array(12+c.length);d.set(iv);d.set(c,12);
+    const l=so&&so.pronta?[so]:n.linhas;for(const x of l)x.publica(n.top+sub,d,sub==='/s')}).catch(e=>console.error(e));
+}
+function recebe(n,l,t,d){
+  n.chegando=n.chegando.then(async()=>{if(net!==n)return;const pres=t===n.top+'/s';let o=null;
+    if(d.length>28)try{o=JSON.parse(les.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},n.chave,d.slice(12))))}catch(e){return}
+    if(net!==n)return;if(pres){n.pres=o&&num(o.ts)&&Math.abs(Date.now()-o.ts)<108e5?limpaNome(o.nome)||'Jogador':'';situacao(n)}else if(o&&o.m&&typeof o.s==='string')pacote(n,l,o)}).catch(e=>console.error(e));
+}
+/* canal entre os dois jogadores: numera, confirma e reenvia o que não chegou */
+const SOLTAS=['oi','ok','pi','mira','quem','cheia'];
+function canal(n,s){
+  const sub=n.papel==='dono'?'/v':'/d',c={s,open:true,i:0,rec:0,u:0,ur:0,ok:0,boa:null,fora:[],vao:new Map(),
+    send(m){if(!c.open)return;const p={s,u:++c.u,a:c.rec,m};if(!SOLTAS.includes(m.t)){p.i=++c.i;c.fora.push({p,q:Date.now()})}publica(n,sub,p,m.t==='mira'?c.boa:null)},
+    pega(p,l){
+      if(num(p.a))c.fora=c.fora.filter(x=>x.p.i>p.a);
+      if(num(p.i)){
+        if(p.i>c.rec&&!c.vao.has(p.i)&&p.i<c.rec+60){c.boa=l;c.vao.set(p.i,p.m);while(c.vao.has(c.rec+1)){c.rec++;const m=c.vao.get(c.rec);c.vao.delete(c.rec);trata(n,c,m);if(!c.open||net!==n)return}c.ok=0}
+        if(Date.now()-c.ok>400){c.ok=Date.now();c.send({t:'ok'})}
+      }else if(p.u>c.ur){c.ur=p.u;c.boa=l;trata(n,c,p.m)}
+    },
+    renova(){const t=Date.now();for(const x of c.fora.slice(0,6))if(t-x.q>1500){x.q=t;x.p.a=c.rec;publica(n,sub,x.p)}},
+    close(){c.open=false}};
+  return c;
+}
+function pacote(n,l,p){
+  const meu=n.conn&&n.conn.s===p.s;
+  if(n.papel==='dono'){
+    if(p.m.t==='oi'){if(!meu&&!(n.pend&&n.pend[0].s===p.s))trata(n,canal(n,p.s),p.m);return}
+    if(!meu){canal(n,p.s).send({t:'quem'});return}
+  }else if(!meu)return;
+  n.conn.pega(p,l);
+}
+const estado=t=>{$('rst').textContent=t||''};
+const envia=m=>{const c=net&&net.conn;if(c)c.send(m)};
+const guardaSala=()=>{try{if(net)sessionStorage.setItem('sinuca3d-sala',JSON.stringify({papel:net.papel,id:net.id,k:net.k,rival:net.rival,saida:net.saida,salvo:salvo&&salvo.np?salvo:null}));else sessionStorage.removeItem('sinuca3d-sala')}catch(e){}};
+function mostraModo(){const r=P.modo==='rede',s=!!net;$('fm').hidden=s;$('fn').hidden=s||P.modo!=='pc';$('frede').hidden=!r&&!s;$('rentra').hidden=s;$('rsala').hidden=!s;$('joga').hidden=r||s;if(s){const d=net.papel==='dono';for(const i of['copia','zap'])$(i).parentElement.hidden=!d;$('partilha').hidden=!d||!navigator.share;$('salaid').textContent=net.id;$('zap').href='https://wa.me/?text='+encodeURIComponent(convite())}}
 const linkSala=()=>location.href.split(/[?#]/)[0]+'?sala='+net.id,convite=()=>`Bora jogar sinuca? Entra na minha sala: ${linkSala()} (ID ${net.id})`;
-function desliga(){const n=net;net=null;if(n){clearTimeout(n.t);try{n.peer&&n.peer.destroy()}catch(e){}}}
+function desmonta(n){clearTimeout(n.t);for(const l of n.linhas)l.fecha();n.linhas=[]}
+function desliga(){const n=net;net=null;if(n)desmonta(n)}
 async function liga(o){
   desliga();salvo=o.salvo?valida(o.salvo):null;
-  const n=net={papel:o.papel,eu:o.papel==='dono'?0:1,id:o.id,token:o.token||sorteia(12),k:o.k||(o.papel==='dono'?'':sorteia(12)),rival:limpaNome(o.rival),saida:o.saida?1:0,novo:!o.token,np:salvo?salvo.np:'',ok:false,fila:[],fins:{},mira:null,rv:[false,false],tent:0,ult:0,esp:0,env:0,peer:null,conn:null,t:0,pend:null};
+  const n=net={papel:o.papel,eu:o.papel==='dono'?0:1,id:o.id,k:o.k||(o.papel==='dono'?'':sorteia(12)),rival:limpaNome(o.rival),saida:o.saida?1:0,np:salvo?salvo.np:'',ok:false,fila:[],fins:{},mira:null,rv:[false,false],ult:0,esp:0,env:0,conn:null,t:0,pend:null,linhas:[],saindo:Promise.resolve(),chegando:Promise.resolve(),ini:Date.now(),procura:0,pres:'',cheias:0,top:'',chave:null};
   P.modo='rede';grava();marca();mostraModo();guardaSala();estado('Conectando…');
-  try{await carrega()}catch(e){if(net===n){desliga();guardaSala();mostraModo();estado('Não deu para carregar a parte online. Confira a internet e tente de novo.')}return}
-  if(net===n)abrePeer(n);
+  let q;try{q=await deriva(n.id)}catch(e){if(net===n){desliga();guardaSala();mostraModo();estado('O modo online precisa de um navegador atualizado e de um endereço https, como o do GitHub Pages.')}return}
+  if(net!==n)return;Object.assign(n,q);
+  const ouve=n.papel==='dono'?['/d']:['/v','/s'];
+  n.linhas=SERVIDORES.map(u=>linha(u,ouve.map(t=>n.top+t),(l,t,d)=>recebe(n,l,t,d),l=>{if(net!==n)return;if(l.pronta){if(n.papel==='dono')avisa(n);else{if(!n.procura)n.procura=Date.now();if(!n.ok&&!n.conn)conecta(n)}}situacao(n)}));
 }
-function abrePeer(n){
-  if(net!==n)return;const op={...SERVIDOR,token:n.token},p=n.peer=n.papel==='dono'?new Peer(PRE+n.id,op):new Peer(op);
-  p.on('open',()=>{if(net!==n||n.peer!==p)return;n.novo=false;if(n.papel==='visita')conecta(n);else if(!n.ok)estado(n.rival?`Esperando ${n.rival} voltar para a sala…`:'Sala aberta! Mande o convite e espere a outra pessoa entrar.')});
-  p.on('connection',c=>{if(net!==n||n.papel!=='dono'){c.close();return}ouve(n,c)});
-  p.on('disconnected',()=>setTimeout(()=>{if(net===n&&n.peer===p&&!p.destroyed&&p.disconnected)p.reconnect()},2000));
-  p.on('error',e=>{
-    if(net!==n||n.peer!==p)return;
-    if(e.type==='peer-unavailable'){if(n.ok)return;estado(`A sala ${n.id} não respondeu. Confira o ID e peça para o dono deixar o jogo aberto. Tentando de novo…`);clearTimeout(n.t);n.t=setTimeout(()=>conecta(n),3000);return}
-    if(e.type==='browser-incompatible'){desliga();guardaSala();mostraModo();estado('Este navegador não permite jogar online. Tente no Chrome, Edge, Firefox ou Safari atualizado.');return}
-    if(e.type==='unavailable-id'&&n.novo){n.id=sorteia(5);mostraModo();guardaSala()}
-    else if(!n.ok&&e.type!=='webrtc')estado('Sem resposta do servidor de salas. Tentando de novo…');
-    setTimeout(()=>{if(net===n&&n.peer===p&&p.destroyed)abrePeer(n)},n.novo?300:3500);
-  });
+const avisa=n=>publica(n,'/s',{nome:meuNome(),ts:Date.now()}); // deixa um recado na sala: ela existe, mesmo com o celular do dono em outra tela
+function situacao(n){
+  if(net!==n||n.ok)return;const r=n.rival;
+  if(!n.linhas.some(l=>l.pronta))return estado(Date.now()-n.ini>9000?'Sem conexão com os servidores do jogo. Confira a internet. Continuo tentando…':'Conectando…');
+  if(n.papel==='dono')return estado(r?`Esperando ${r} voltar para o jogo…`:'Sala aberta! Mande o convite e volte para esta tela. A partida começa quando a outra pessoa entrar.');
+  if(n.cheias)return;
+  if(Date.now()-n.procura<6000)estado(`Entrando na sala ${n.id}…`);
+  else estado(n.pres?`Achei a sala de ${n.pres}, mas o jogo não está aberto na tela do outro aparelho. Peça para ${n.pres} voltar ao jogo: a partida começa sozinha.`:`Não achei a sala ${n.id}. Confira o ID ou peça um convite novo. Continuo procurando…`);
 }
-function conecta(n){
+function conecta(n){ // a visita chama até o dono responder
   clearTimeout(n.t);if(net!==n||n.ok||n.papel!=='visita')return;
-  const p=n.peer,de=()=>{n.t=setTimeout(()=>conecta(n),2500)};
-  if(fase==='rolar'||fase==='tacada'||!p||p.destroyed)return de();if(p.disconnected){p.reconnect();return de()}
-  const v=n.conn;n.conn=null;try{v&&v.close()}catch(e){}
-  estado(n.tent>2?'A conexão está difícil. Alguma das redes pode estar bloqueando o jogo direto; tente trocar entre Wi-Fi e dados móveis.':`Entrando na sala ${n.id}…`);
-  const c=p.connect(PRE+n.id,{serialization:'json',reliable:true});if(!c)return de();n.conn=c;ouve(n,c);
-  n.t=setTimeout(()=>{if(net===n&&!n.ok){n.tent++;conecta(n)}},12000);
-}
-function ouve(n,c){
-  c.on('open',()=>{if(net===n&&n.papel==='visita'&&n.conn===c)c.send({t:'oi',nome:meuNome(),k:n.k,s:salvo&&salvo.np?salvo:null})});
-  c.on('data',m=>trata(n,c,m));c.on('close',()=>caiu(n,c));c.on('error',()=>caiu(n,c));
+  if(fase==='rolar'||fase==='tacada'){n.t=setTimeout(()=>conecta(n),700);return}
+  if(n.conn)n.conn.close();const c=n.conn=canal(n,sorteia(10)),de=Date.now();
+  const oi=()=>{if(net!==n||n.conn!==c||n.ok)return;if(Date.now()-de>16000)return conecta(n);c.send({t:'oi',nome:meuNome(),k:n.k,s:salvo&&salvo.np?salvo:null});situacao(n);n.t=setTimeout(oi,2200)};oi();
 }
 function caiu(n,c){
-  if(net!==n||n.conn!==c||!c)return;n.conn=null;n.ok=false;n.mira=null;try{c.close()}catch(e){}
-  if(g.modo==='rede'&&fase!=='menu')fala('A conexão caiu. Tentando voltar…','ruim',true);estado('A conexão caiu. Tentando voltar…');placar();
-  if(n.papel==='visita'){clearTimeout(n.t);n.t=setTimeout(()=>conecta(n),1000)}
+  if(net!==n||n.conn!==c||!c)return;c.close();n.conn=null;n.ok=false;n.mira=null;n.procura=Date.now();
+  const t=n.linhas.some(l=>l.pronta)?`${n.rival} saiu da tela do jogo. Esperando voltar…`:'Sua conexão caiu. Tentando voltar…';
+  if(g.modo==='rede'&&fase!=='menu')fala(t,'ruim',true);placar();
+  if(n.papel==='visita')conecta(n);else situacao(n);
 }
 function trata(n,c,m){
   if(net!==n||!m||typeof m!=='object')return;
   if(m.t==='oi'){if(n.papel!=='dono')return;const k=String(m.k).slice(0,20);
-    if(n.k&&n.k!==k){c.send({t:'cheia'});setTimeout(()=>c.close(),800);return}
+    if(n.k&&n.k!==k&&n.ok&&Date.now()-n.ult<9000){c.send({t:'cheia'});c.close();return}
     if(fase==='rolar'||fase==='tacada')n.pend=[c,m];else aceita(n,c,m);return}
   if(c!==n.conn)return;n.ult=Date.now();
-  if(m.t==='cheia'){desliga();guardaSala();if(g.modo==='rede')voltaMenu();else mostraModo();estado('Essa sala já tem dois jogadores. Peça outro convite ou crie a sua.')}
-  else if(m.t==='estado'&&n.papel==='visita'){const s=valida(m.s);if(!s)return;clearTimeout(n.t);n.rival=limpaNome(m.nome)||'Adversário';n.ok=true;n.tent=0;estado('');retoma(s)}
+  if(m.t==='quem'){if(n.papel==='visita'&&n.ok)caiu(n,c)}
+  else if(m.t==='cheia'){if(n.ok)return;c.close();n.conn=null;clearTimeout(n.t);
+    if(++n.cheias<4){estado('Essa sala já tem dois jogadores. Tentando de novo…');n.t=setTimeout(()=>conecta(n),4000)}
+    else{desliga();guardaSala();if(g.modo==='rede')voltaMenu();else mostraModo();estado('Essa sala já tem dois jogadores. Peça outro convite ou crie a sua.')}}
+  else if(m.t==='estado'&&n.papel==='visita'){const s=valida(m.s);if(!s)return;clearTimeout(n.t);n.rival=limpaNome(m.nome)||'Adversário';n.ok=true;n.cheias=0;estado('');retoma(s)}
   else if(m.t==='mira'){if(m.n===g.tac&&[m.a,m.x,m.z,m.p].every(num))n.mira={a:m.a,x:cl(m.x,-A+R,A-R),z:cl(m.z,-B+R,B-R),p:cl(m.p,0,1)}}
   else if(m.t==='tac'){if(num(m.n)&&num(m.a)&&bolasOk(m.b)&&Array.isArray(m.v)&&m.v.length===5&&m.v.every(num)&&hy(m.v[0],m.v[1])<9)n.fila.push(m)}
   else if(m.t==='fim'){if(num(m.n)&&bolasOk(m.b)&&Array.isArray(m.pot))n.fins[m.n]=m}
   else if(m.t==='rev'){n.rv[1-n.eu]=true;revanche()}
-  else if(m.t==='tchau'){const q=n.rival;desliga();guardaSala();ficha++;anims=[];quedas=[];fim(q+' saiu da sala','A partida online terminou.')}
+  else if(m.t==='tchau'){const q=n.rival;c.send({t:'ok'});net=null;setTimeout(()=>desmonta(n),900);guardaSala();ficha++;anims=[];quedas=[];fim(q+' saiu da sala','A partida online terminou.')}
 }
 function aceita(n,c,m){ // dono recebe a visita, na primeira vez ou depois de uma queda
-  const v=n.conn,s=valida(m.s),volta=!!(salvo&&salvo.np);n.conn=c;if(v&&v!==c)try{v.close()}catch(e){}
+  const v=n.conn,s=valida(m.s),volta=!!(salvo&&salvo.np);n.conn=c;if(v&&v!==c)v.close();
   n.k=String(m.k).slice(0,20);n.rival=limpaNome(m.nome)||'Adversário';n.ok=true;n.ult=Date.now();estado('');
   if(!volta){tom(880,.15,.2,'triangle');tom(1175,.15,.3,'triangle',.12);novaRede(n);return}
   if(s&&s.np===salvo.np&&s.n>salvo.n)retoma(s);else if(fase==='menu')retoma(salvo);else{placar();fala('Conectado de novo.','bom')}
@@ -618,7 +686,7 @@ function retoma(s){
 const textoSaida=()=>humano()?'Você dá a saída. Arraste a branca para escolher o lugar.':net.rival+' dá a saída.';
 function fimRede(w,c){fase='fim';salvo={np:net.np,n:g.tac,g:JSON.parse(JSON.stringify(g)),b:mesaB(),fim:{w,c}};const s=salvo;fim(w===net.eu?'Você ganhou!':net.rival+' ganhou!',c);salvo=s;guardaSala()}
 function revanche(){const n=net;if(!n||fase!=='fim')return;const eu=n.rv[n.eu],el=n.rv[1-n.eu],p=$('fim').querySelector('p');if(eu&&el){if(n.papel==='dono')novaRede(n)}else p.textContent=eu?`Esperando ${n.rival} aceitar…`:`${n.rival} quer jogar de novo.`}
-function saiSala(){envia({t:'tchau'});const n=net;net=null;if(n){clearTimeout(n.t);setTimeout(()=>{try{n.peer&&n.peer.destroy()}catch(e){}},400)}guardaSala();estado('');salvo=null;if(g.modo==='rede')voltaMenu();else mostraModo();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function saiSala(){envia({t:'tchau'});const n=net;net=null;if(n){clearTimeout(n.t);if(n.papel==='dono')for(const l of n.linhas)l.publica(n.top+'/s',[],true);setTimeout(()=>{if(n.conn)n.conn.renova();setTimeout(()=>desmonta(n),700)},1600)}guardaSala();estado('');salvo=null;if(g.modo==='rede')voltaMenu();else mostraModo();try{history.replaceState(null,'',location.pathname)}catch(e){}}
 function recebeTacada(m){balls=bolasOk(m.b).map((o,i)=>nova(i,o[0],o[1],o[2]));ang=m.a;if(pux<.1)pux=.1;tacada(hy(m.v[0],m.v[1]),0,0,m.v)}
 function aplicaFim(m){bolasOk(m.b).forEach((o,i)=>{balls[i]=nova(i,o[0],o[1],o[2])});ev.first=num(m.first)?m.first|0:null;ev.rail=!!m.rail;ev.pot=m.pot.filter(i=>Number.isInteger(i)&&i>=0&&i<16)}
 function redeQuadro(dt){
@@ -628,22 +696,23 @@ function redeQuadro(dt){
   if(fase==='assiste'){
     while(n.fila.length&&n.fila[0].n<g.tac)n.fila.shift();
     if(n.fila.length){if(n.fila[0].n===g.tac)recebeTacada(n.fila.shift())}
-    else if(n.mira){const k=1-Math.exp(-dt*14),o=balls[0],q=n.mira;ang+=Math.atan2(Math.sin(q.a-ang),Math.cos(q.a-ang))*k;pux+=(q.p-pux)*k;if(g.mao){o.x+=(q.x-o.x)*k;o.z+=(q.z-o.z)*k}}
-  }else if(fase==='mirar'&&humano()&&n.ok){n.env+=dt;const o=balls[0],s=[ang,o.x,o.z,pux].map(v=>v.toFixed(4)).join();if(n.env>.07&&s!==n.ultM){n.env=0;n.ultM=s;envia({t:'mira',n:g.tac,a:ang,x:o.x,z:o.z,p:pux})}}
+    else if(n.mira){const k=1-Math.exp(-dt*9),o=balls[0],q=n.mira;ang+=Math.atan2(Math.sin(q.a-ang),Math.cos(q.a-ang))*k;pux+=(q.p-pux)*k;if(g.mao){o.x+=(q.x-o.x)*k;o.z+=(q.z-o.z)*k}}
+  }else if(fase==='mirar'&&humano()&&n.ok){n.env+=dt;const o=balls[0],s=[ang,o.x,o.z,pux].map(v=>v.toFixed(4)).join();if(n.env>.12&&s!==n.ultM){n.env=0;n.ultM=s;envia({t:'mira',n:g.tac,a:ang,x:o.x,z:o.z,p:pux})}}
 }
-setInterval(()=>{const n=net;if(!n||!n.ok)return;envia({t:'pi'});if(Date.now()-n.ult>15000)caiu(n,n.conn)},3000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;document.title='Sinuca 3D';const n=net;if(!n)return;n.ult=Date.now();if(n.peer&&!n.peer.destroyed&&n.peer.disconnected)n.peer.reconnect()});
+let conta=0;setInterval(()=>{const n=net;if(!n)return;conta++;if(n.conn)n.conn.renova();if(conta%4===0)situacao(n);if(conta%120===0&&n.papel==='dono')avisa(n);if(!n.ok)return;if(conta%6===0)envia({t:'pi'});if(Date.now()-n.ult>14000)caiu(n,n.conn)},500);
+const acorda=()=>{const n=net;if(!n)return;n.ult=Date.now();for(const l of n.linhas)l.acorda();if(n.papel==='dono')avisa(n);if(n.ok)envia({t:'pi'});else if(n.papel==='visita'&&n.conn){n.procura=Date.now();conecta(n)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;document.title='Sinuca 3D';acorda()});addEventListener('online',acorda);addEventListener('pageshow',e=>{if(e.persisted)acorda()});
 $('nome').value=P.nome||'';$('nome').addEventListener('input',e=>{P.nome=limpaNome(e.target.value);grava()});
 const leCod=()=>{const v=$('cod').value,m=/sala=([a-z0-9]{5})/i.exec(v);return(m?m[1]:v).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
 $('cod').addEventListener('input',e=>{e.target.value=leCod()});
 $('cria').onclick=()=>{audio();liga({papel:'dono',id:sorteia(5)})};
 const entraSala=()=>{const id=leCod();if(id.length!==5){estado('O ID da sala tem 5 letras ou números.');$('cod').focus();return}audio();liga({papel:'visita',id})};
 $('entra').onclick=entraSala;$('cod').addEventListener('keydown',e=>{if(e.key==='Enter')entraSala()});$('nome').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('cod').value)entraSala()});
-$('sai').onclick=saiSala;$('partilha').hidden=!navigator.share;$('partilha').onclick=()=>navigator.share({title:'Sinuca 3D',text:`Bora jogar sinuca? O ID da sala é ${net.id}.`,url:linkSala()}).catch(()=>{});
+$('sai').onclick=saiSala;$('partilha').onclick=()=>navigator.share({title:'Sinuca 3D',text:`Bora jogar sinuca? O ID da sala é ${net.id}.`,url:linkSala()}).catch(()=>{});
 $('copia').onclick=async()=>{const t=convite();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}const b=$('copia');b.textContent=ok?'Copiado!':'Não copiou';setTimeout(()=>b.textContent='Copiar convite',1800)};
 function comecaRede(){ // volta para a sala depois de recarregar, ou abre um convite
   const m=/[?&#]sala=([a-z0-9]{5})/i.exec(location.search+location.hash),id=m?m[1].toUpperCase():'';let s=null;try{s=JSON.parse(sessionStorage.getItem('sinuca3d-sala'))}catch(e){}
-  if(s&&s.id&&(!id||id===s.id)){liga({papel:s.papel==='dono'?'dono':'visita',id:String(s.id).slice(0,5),token:String(s.token),k:String(s.k||''),rival:s.rival,saida:s.saida,salvo:s.salvo});return}
+  if(s&&s.id&&(!id||id===s.id)){liga({papel:s.papel==='dono'?'dono':'visita',id:String(s.id).slice(0,5),k:String(s.k||''),rival:s.rival,saida:s.saida,salvo:s.salvo});return}
   if(id){P.modo='rede';marca();mostraModo();$('cod').value=id;$('cria').hidden=true;$('lcod').textContent='ID da sala';estado(`Convite para a sala ${id}. Escreva seu nome e toque em Entrar.`)}
 }
 

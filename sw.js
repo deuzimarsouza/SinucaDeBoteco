@@ -1,9 +1,8 @@
 /* Service worker do Sinuca 3D: permite instalar e jogar sem internet. */
-const CACHE = 'sinuca3d-v2'; // troque o número se quiser descartar tudo que foi guardado
+const CACHE = 'sinuca3d-v3'; // troque o número se quiser descartar tudo que foi guardado
 const LOCAIS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable-512.png', 'apple-touch-icon.png'];
 const LIBS = [
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-  'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
 ];
 const FONTE = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Hanken+Grotesk:wght@500;600;700&display=swap';
 

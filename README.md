@@ -40,7 +40,9 @@ Depois da primeira visita, o jogo abre sem internet. Só o modo online precisa d
 2. Mande o convite por **WhatsApp** ou **Copiar convite**, ou dite o ID de 5 caracteres da sala.
 3. A outra pessoa abre o link, ou escolhe **Online** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
 
-Quem criou a sala precisa manter a aba do jogo aberta. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
+Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
+
+Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no fim de **Como jogar**.
 
 ## Modos
 
@@ -59,4 +61,6 @@ O jogo inteiro fica no `index.html`, sem etapa de build. Os outros arquivos serv
 
 O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda e Hanken Grotesk (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
-O modo online usa o [PeerJS](https://peerjs.com) 1.5.4 (pelo jsDelivr). O servidor público e gratuito do PeerJS só apresenta um navegador ao outro; depois disso as jogadas vão direto entre os dois jogadores. Algumas redes bloqueiam esse tipo de conexão. Para usar um servidor próprio, preencha a constante `SERVIDOR` no `index.html`.
+O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do ID da sala.
+
+Esses servidores são de teste e não têm garantia de funcionamento. Para divulgar o jogo para muita gente, crie um servidor MQTT próprio e acrescente o endereço na constante `SERVIDORES` do `index.html`.
