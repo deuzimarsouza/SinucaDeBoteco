@@ -205,7 +205,7 @@ legend{margin-bottom:4px}.seg span{min-height:36px;font-size:13.5px;padding:0 5p
       <label><input type="checkbox" id="som" checked><span>Som</span></label>
       <label><input type="checkbox" id="efx" checked><span>Efeitos</span></label>
       <label id="ltela"><input type="checkbox" id="tcheia"><span>Tela cheia</span></label></div></fieldset></div>
-  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, S salta, C troca a câmera.</li><li id="versao">Versão 13</li></ul></div>
+  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, S salta, C troca a câmera.</li><li id="versao">Versão 14</li></ul></div>
   <p id="tinst" role="status"></p>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
@@ -390,19 +390,33 @@ const mPano=mat({map:fio,roughness:.95,envMapIntensity:.25}),mTab=mat({map:fio,r
 const pinta=i=>{mPano.color.copy(lin(PANO[i]||PANO[0])).multiplyScalar(.57);mTab.color.copy(mPano.color).multiplyScalar(.92)};
 { // mesa
   const s=new T.Shape(),X=A+.12,Z=B+.12;s.moveTo(-X,-Z);s.lineTo(X,-Z);s.lineTo(X,Z);s.lineTo(-X,Z);
-  for(const p of POCK){const h=new T.Path();h.absarc(p.x,p.z,p.r,0,2*PI,true);s.holes.push(h)}
+  // pano: a boca da caçapa é cortada rente à madeira atrás e dobra para dentro na frente
+  for(const p of POCK){const h=new T.Path(),l=p.lado,dx=l?0:-Math.sign(p.x),dz=-Math.sign(p.z),a0=Math.atan2(dz,dx),fora=l?.0614:.0646,[g0,g1]=l?[1.2,1.66]:[.86,1.26],raio=d=>{const k=cl((Math.abs(d)-g0)/(g1-g0),0,1);return p.r+(fora-p.r)*k*k*(3-2*k)};
+    for(let i=0;i<96;i++){const a=i/96*2*PI,r=raio(Math.atan2(Math.sin(a-a0),Math.cos(a-a0)))+.0035,x=p.x+Math.cos(a)*r,y=-p.z-Math.sin(a)*r;i?h.lineTo(x,y):h.moveTo(x,y)}h.closePath();s.holes.push(h);
+    const pf=[[.0037,.0001],[.0019,-.0004],[.0006,-.002],[0,-.0048],[0,-.013],[.0055,-.0165]],n=44,ps=[],uv=[],ix=[],m=pf.length;for(let i=0;i<=n;i++){const d=(i/n*2-1)*(g1+.02),r=raio(d);pf.forEach(([e,y],j)=>{const x=p.x+Math.cos(a0+d)*(r+e),z=p.z+Math.sin(a0+d)*(r+e);ps.push(x,y,z);uv.push(x,z+y);if(i&&j<m-1){const q=i*m+j,w=q-m;ix.push(w,q,w+1,w+1,q,q+1)}})}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();poe(g,mTab,0,0,0,2)}
   poe(new T.ShapeGeometry(s,28).rotateX(-PI/2),mPano,0,0,0,2);
-  for(const[a,b,c,d]of CUSH){const v=(p,y)=>[p[0],y,p[1]],mi=(p,q)=>[p[0]*.6+q[0]*.4,p[1]*.6+q[1]*.4],q=(a,b,c,d)=>[a,b,c,a,c,d].flat(),
-    at=v(a,.038),bt=v(b,.038),ct=v(c,.045),dt=v(d,.045),al=v(a,.027),bl=v(b,.027),ab=v(mi(a,d),0),bb=v(mi(b,c),0),cb=v(c,0),db=v(d,0);
-    const ge=new T.BufferGeometry(),ps=[...q(at,bt,ct,dt),...q(at,al,bl,bt),...q(al,ab,bb,bl),...q(at,dt,db,ab),...at,...ab,...al,...q(bt,ct,cb,bb),...bt,...bb,...bl];
-    ge.setAttribute('position',new T.Float32BufferAttribute(ps,3));const uv=[];for(let i=0;i<ps.length;i+=3)uv.push(ps[i],ps[i+2]+ps[i+1]);ge.setAttribute('uv',new T.Float32BufferAttribute(uv,2));ge.computeVertexNormals();
-    const m=poe(ge,mTab,0,0,0,3)}
+  // tabelas: perfil arredondado que acompanha a curva e encosta na madeira, sem ponta sobre a caçapa
+  const bz=(a,c,b,n)=>Array.from({length:n},(_,i)=>{const t=(i+1)/n,u=1-t;return[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]}),
+    canto=[[-.018,0],...bz([-.018,0],[0,0],[.0145,.0113],7),...bz([.0145,.0113],[.026,.0203],[.0375,.0296],3),...bz([.0375,.0296],[.0478,.0378],[.0495,.05],7),[.0499,.0565]],
+    meio=[[-.015,0],...bz([-.015,0],[0,0],[.0026,.0115],8),...bz([.0026,.0115],[.0046,.0225],[.0052,.05],6),[.0052,.0565]],
+    perfil=[[.0125,0],[.009,.009],[.004,.019],[.0006,.0262],[0,.0305],[.0012,.0345],[.0042,.0378],[.0078,.0399],[.0112,.0408]];
+  const tabela=(u0,e0,u1,e1,mundo)=>{ // u corre ao longo da tabela, w vai do pano até a madeira
+    const c=[...e0.map(([u,w])=>[u0-u,w]).reverse(),...e1.map(([u,w])=>[u1+u,w])],n=c.length,m=perfil.length,ps=[],uv=[],ix=[],topo=[];
+    const bota=(u,w,y)=>{const[x,z]=mundo(u,w);ps.push(x,y,z);uv.push(x,z+y)};
+    for(let i=0;i<n;i++){const a=c[Math.max(0,i-1)],b=c[Math.min(n-1,i+1)],l=hy(b[0]-a[0],b[1]-a[1]),tu=(b[0]-a[0])/l,tw=(b[1]-a[1])/l,al=1+Math.min(1,c[i][1]/D)*.082;
+      perfil.forEach(([d,y],j)=>{const u=c[i][0]-tw*d,w=Math.min(D+(j>5?.0056:.001),c[i][1]+tu*d);bota(u,w,y*al);if(j===m-1)topo.push([u,w,y*al])});
+      if(i)for(let j=0;j<m-1;j++){const p=(i-1)*m+j,q=p+m;ix.push(p,q,p+1,p+1,q,q+1)}}
+    const faz=(p,t,k)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(t,2));g.setIndex(k);g.computeVertexNormals();poe(g,mTab,0,0,0,3)};faz(ps,uv,ix);
+    const tp=[],tv=[],k=[];for(const[u,w,y]of topo){const[x,z]=mundo(u,w);tp.push(x,y,z);tv.push(x,z+y)}for(const f of T.ShapeUtils.triangulateShape(topo.map(([u,w])=>new T.Vector2(u,w)),[]))k.push(...f);faz(tp,tv,k)};
+  for(const z of[-1,1])for(const x of[-1,1])tabela(S,meio,A-C,canto,(u,w)=>[x*u,z*(B+w)]);
+  for(const x of[-1,1])tabela(-(B-C),canto,B-C,canto,(u,w)=>[x*(A+w),u]);
   const hx=A+D+.115,hz=B+D+.115,r=.055,o=new T.Shape();o.moveTo(-hx+r,-hz);o.lineTo(hx-r,-hz);o.absarc(hx-r,-hz+r,r,-PI/2,0);o.lineTo(hx,hz-r);o.absarc(hx-r,hz-r,r,0,PI/2);o.lineTo(-hx+r,hz);o.absarc(-hx+r,hz-r,r,PI/2,PI);o.lineTo(-hx,-hz+r);o.absarc(-hx+r,-hz+r,r,PI,1.5*PI);
   const q=Math.asin(.028/.064),q2=Math.asin(.005/.061),bor=[],E=A+.022,F=B+.022,arc=(cx,cy,r,a,b)=>{const l=[];for(let i=0;i<=18;i++){const t=a+(b-a)*i/18;l.push(new T.Vector2(cx+r*Math.cos(t),cy+r*Math.sin(t)))}bor.push(l)};
   arc(-E,F,.064,1.5*PI-q,q);arc(0,B+.045,.061,PI-q2,q2);arc(E,F,.064,PI-q,-PI/2+q);arc(E,-F,.064,PI/2-q,-PI+q);arc(0,-B-.045,.061,-q2,-PI+q2);arc(-E,-F,.064,-q,-1.5*PI+q);
   o.holes.push(new T.Path(bor.flat()));
   poe(new T.ExtrudeGeometry(o,{depth:.07,bevelSize:.007,bevelThickness:.007,bevelOffset:-.007,bevelSegments:3,curveSegments:10}).rotateX(-PI/2),mMad,0,-.031,0,3);
-  for(const l of bor)poe(new T.TubeGeometry(new T.CatmullRomCurve3(l.map(p=>new T.Vector3(p.x,.045,-p.y))),26,.0062,8),mLat,0,0,0,0);
+  for(const l of bor){const v=l.map(p=>new T.Vector3(p.x,.0448,-p.y)),n=v.length-1;poe(new T.TubeGeometry(new T.CatmullRomCurve3(v),40,.0064,12),mLat,0,0,0,0);for(const[a,b]of[[v[0],v[1]],[v[n],v[n-1]]]){const q=poe(new T.SphereGeometry(.0064,16,12).scale(1,1,1.35),mLat,a.x,a.y,a.z,0);q.lookAt(b.x,b.y,b.z)}}
   const gBo=new T.LatheGeometry([[.0632,-.001],[.0632,-.04],[.067,-.07],[.068,-.12],[.0635,-.16],[.05,-.182],[.0001,-.187]].map(p=>new T.Vector2(...p)),44);
   for(const p of POCK){poe(gBo,mCo,p.x,0,p.z,2);for(const[y,r]of[[-.062,.0655],[-.112,.0668]])poe(new T.TorusGeometry(r,.0022,6,40).rotateX(PI/2),mFu,p.x,y,p.z,0)}
   const gDi=new T.CircleGeometry(.0056,22).rotateX(-PI/2);
