@@ -57,6 +57,6 @@ O jogo inteiro fica no `index.html`, sem etapa de build. Os outros arquivos serv
 - `sw.js`: guarda o jogo no aparelho para abrir sem internet
 - `icone-192.png`, `icone-512.png`, `icone-maskable-512.png` e `apple-touch-icon.png`: ícones
 
-O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Barlow e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
+O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda e Hanken Grotesk (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
 O modo online usa o [PeerJS](https://peerjs.com) 1.5.4 (pelo jsDelivr). O servidor público e gratuito do PeerJS só apresenta um navegador ao outro; depois disso as jogadas vão direto entre os dois jogadores. Algumas redes bloqueiam esse tipo de conexão. Para usar um servidor próprio, preencha a constante `SERVIDOR` no `index.html`.
