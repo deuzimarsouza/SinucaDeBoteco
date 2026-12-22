@@ -62,7 +62,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira e biblioteca) ou Cobertura (mármore branco e vista da cidade à noite)
+- **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil ou Galáxia
 
@@ -114,7 +114,7 @@ O jogo inteiro fica no `index.html`, sem etapa de build. Os outros arquivos serv
 - `sw.js`: guarda o jogo no aparelho para abrir sem internet
 - `icone-192.png`, `icone-512.png`, `icone-maskable-512.png` e `apple-touch-icon.png`: ícones
 
-O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda e Hanken Grotesk (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
+O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda, Hanken Grotesk e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
 O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do ID da sala.
 
