@@ -76,16 +76,21 @@ O botão do salto inclina o taco e faz a bola branca voar por cima das outras. A
 - No médio e no difícil, o computador também salta quando não tem jogada melhor.
 - Matar uma bola depois de passar por cima de outra vale como tacada rara, o **Salto perfeito**.
 
-## Efeitos especiais
+## Cenas de câmera
 
-No instante da tacada, o jogo calcula a jogada inteira e já sabe quais bolas vão cair.
+No instante da tacada, o jogo calcula a jogada inteira e já sabe quais bolas vão cair. Quando a tacada merece, a câmera mostra a jogada em tela inteira:
 
-- **Preta e última lisa ou listrada:** câmera lenta, a câmera mergulha na caçapa com a bola e a queda termina em explosão de luz. A preta que vence a partida solta confete; a que perde fica vermelha.
-- **Tacada bonita:** tiro longo, corte fino ou puxada.
-- **Tacada rara:** de tabela, combinação, carambola, branca na tabela, dupla ou saída de mestre.
-- **Tacada lendária:** tripla, três tabelas ou várias dessas jogadas juntas.
+1. O taco recua e acerta a bola branca, de perto e em câmera lenta.
+2. A câmera acompanha a bola chegando à caçapa.
+3. Na preta, na última bola de cada grupo e nas tacadas lendárias, a câmera olha de cima e mostra a bola caindo até o fundo.
 
-Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos**. Quem ativou a redução de movimento no aparelho vê a versão sem câmera lenta.
+Quais tacadas contam:
+
+- **Bonita:** tiro longo, corte fino ou puxada. Mostra só a cena do taco.
+- **Rara:** de tabela, combinação, carambola, branca na tabela, dupla, salto perfeito ou saída de mestre.
+- **Lendária:** tripla, três tabelas ou várias dessas jogadas juntas.
+
+Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos**. Quem ativou a redução de movimento no aparelho vê só o nome da tacada.
 
 ## Sobre o código
 
