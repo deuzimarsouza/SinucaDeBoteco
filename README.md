@@ -57,6 +57,15 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 - Em dupla, no mesmo aparelho
 - Treino livre
 
+## Bolas
+
+Em **Bolas**, no menu, escolha o jogo de bolas:
+
+- **Numeradas:** lisas contra listradas, e a preta
+- **Vermelhas e amarelas:** 7 vermelhas contra 7 amarelas, e a preta
+
+As regras são as mesmas, e dá para trocar até no meio da partida. Na sala online, valem as bolas de quem criou a sala.
+
 ## Efeitos especiais
 
 No instante da tacada, o jogo calcula a jogada inteira e já sabe quais bolas vão cair.
