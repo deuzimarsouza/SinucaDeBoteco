@@ -9,6 +9,12 @@
 <meta property="og:title" content="Sinuca 3D">
 <meta property="og:description" content="Jogo de sinuca em 3D no navegador: bola 8 contra o computador, online com um amigo, em dupla ou em treino livre.">
 <meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sinuca 3D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141414'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23fff'/%3E%3Ctext x='32' y='40' font-size='23' font-weight='700' font-family='Arial' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Shrikhand&display=swap">
 <style>
@@ -84,6 +90,9 @@ input{-webkit-user-select:text;user-select:text}
 #cria{margin-bottom:6px}
 #salaid{display:block;background:#fff;color:#14265c;border-radius:8px;padding:12px 6px 12px 16px;text-align:center;font-weight:700;font-size:44px;line-height:1;letter-spacing:.16em;-webkit-user-select:text;user-select:text}
 #menu #rst{font-size:16px;font-weight:600;margin-top:9px}#rst:empty{display:none}
+#inst{display:grid;gap:8px}#binst span{display:flex;align-items:center;gap:9px}
+#binst svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#menu #tinst{font-size:15px;font-weight:600}#tinst:empty{display:none}
 </style>
 </head>
 <body>
@@ -130,9 +139,30 @@ input{-webkit-user-select:text;user-select:text}
     <label><input type="checkbox" id="guia" checked><span>Linha de mira</span></label>
     <label><input type="checkbox" id="som" checked><span>Som</span></label></div></fieldset>
   <div class="go"><button class="s" id="volta" hidden>Continuar</button><button id="joga">Jogar</button></div>
+  <div id="inst"><button class="ac s" id="binst"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Instalar o jogo</span></button><p id="tinst" role="status"></p></div>
   <ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola do canto para dar efeito.</li><li>No teclado: setas miram, segure espaço para dar força, C troca a câmera.</li></ul>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
+<script>
+{ // instalação como aplicativo (PWA)
+  const $=i=>document.getElementById(i),ua=navigator.userAgent,b=$('binst'),t=$('tinst');let pede=null;
+  const app=['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia(`(display-mode:${m})`).matches)||navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,android=/Android/.test(ua),fire=/Firefox|FxiOS/.test(ua),chromium=/Chrome|Chromium|Edg/.test(ua),safari=/Safari/.test(ua)&&!chromium&&!fire;
+  const dentro=/; wv\)|FBAN|FBAV|Instagram|Line\/|MicroMessenger/.test(ua);
+  const passos=()=>!isSecureContext||location.protocol==='file:'?'A instalação só funciona com o jogo no ar, em um endereço https, como o do GitHub Pages.'
+    :dentro?`Você está dentro de outro aplicativo. Abra este endereço no ${ios?'Safari':'Chrome'} para instalar.`
+    :ios?'Toque no botão Compartilhar do navegador (no Safari mais novo, ele fica no menu •••) e escolha “Adicionar à Tela de Início”.'
+    :android?'Abra o menu do navegador e toque em “Instalar app” ou “Adicionar à tela inicial”.'
+    :safari?'No menu Arquivo do Safari, escolha “Adicionar ao Dock”.'
+    :fire?'No computador, o Firefox não instala este tipo de aplicativo em todos os sistemas. Abra este endereço no Chrome ou no Edge para instalar.'
+    :'Clique no ícone de instalar na barra de endereço, ou abra o menu do navegador e procure “Instalar”. Se não aparecer, o jogo pode já estar instalado.';
+  $('inst').hidden=app;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;t.textContent=''});
+  addEventListener('appinstalled',()=>{pede=null;b.hidden=true;t.textContent=`Pronto! O jogo foi instalado. Procure o ícone Sinuca 3D ${android||ios?'na tela inicial':'entre os seus aplicativos'}.`});
+  b.onclick=async()=>{if(!pede){t.textContent=passos();return}const p=pede;pede=null;p.prompt();const r=await p.userChoice;if(r.outcome!=='accepted')t.textContent='Tudo bem. Quando quiser instalar, toque aqui de novo.'};
+  if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {

@@ -1,0 +1,62 @@
+# Sinuca 3D
+
+Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. É bola 8: lisas contra listradas, e a preta por último.
+
+## Colocar no ar com o GitHub Pages
+
+1. Crie um repositório público no GitHub, por exemplo `sinuca-3d`.
+2. Em **Add file > Upload files**, envie todos os arquivos para a raiz da branch `main`, sem colocar em pastas, e confirme em **Commit changes**.
+3. Abra **Settings > Pages**.
+4. Em **Source**, escolha **Deploy from a branch**. Em **Branch**, escolha `main` e a pasta `/ (root)`, e clique em **Save**.
+5. Espere alguns minutos e abra `https://SEU-USUARIO.github.io/sinuca-3d/`.
+
+## Como jogar
+
+| Ação | Toque ou mouse | Teclado |
+| --- | --- | --- |
+| Mirar | Arraste na tela | Setas para os lados |
+| Ajuste fino | Botões ◀ ▶ | Shift + setas |
+| Dar a tacada | Puxe a barra de força e solte | Segure e solte espaço |
+| Dar efeito | Toque na bola branca do canto | |
+| Trocar a câmera | Botão da câmera | C |
+| Abrir o menu | Botão do menu | Esc |
+
+## Instalar como aplicativo
+
+Abra o endereço do jogo e toque em **Instalar o jogo** no menu.
+
+| Aparelho | Como instala |
+| --- | --- |
+| Windows, Mac, Linux e Chromebook (Chrome ou Edge) | O botão abre a janela de instalação |
+| Android (Chrome, Edge, Samsung Internet) | O botão abre a janela de instalação |
+| iPhone e iPad | Compartilhar > Adicionar à Tela de Início |
+| Mac (Safari) | Arquivo > Adicionar ao Dock |
+
+Depois da primeira visita, o jogo abre sem internet. Só o modo online precisa de conexão.
+
+## Jogar online
+
+1. No menu, escolha **Online**, escreva seu nome e toque em **Criar sala**.
+2. Mande o convite por **WhatsApp** ou **Copiar convite**, ou dite o ID de 5 caracteres da sala.
+3. A outra pessoa abre o link, ou escolhe **Online** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
+
+Quem criou a sala precisa manter a aba do jogo aberta. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
+
+## Modos
+
+- Contra o computador: fácil, médio ou difícil
+- Online, com convite por link ou ID de sala
+- Em dupla, no mesmo aparelho
+- Treino livre
+
+## Sobre o código
+
+O jogo inteiro fica no `index.html`, sem etapa de build. Os outros arquivos servem para a instalação:
+
+- `manifest.webmanifest`: nome, cores e ícones do aplicativo
+- `sw.js`: guarda o jogo no aparelho para abrir sem internet
+- `icone-192.png`, `icone-512.png`, `icone-maskable-512.png` e `apple-touch-icon.png`: ícones
+
+O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Barlow e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
+
+O modo online usa o [PeerJS](https://peerjs.com) 1.5.4 (pelo jsDelivr). O servidor público e gratuito do PeerJS só apresenta um navegador ao outro; depois disso as jogadas vão direto entre os dois jogadores. Algumas redes bloqueiam esse tipo de conexão. Para usar um servidor próprio, preencha a constante `SERVIDOR` no `index.html`.
