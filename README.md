@@ -18,6 +18,7 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Ajuste fino | Botões ◀ ▶ | Shift + setas |
 | Dar a tacada | Puxe a barra de força e solte | Segure e solte espaço |
 | Dar efeito | Toque na bola branca do canto | |
+| Saltar por cima de uma bola | Botão do salto | S |
 | Trocar a câmera | Botão da câmera | C |
 | Abrir o menu | Botão do menu | Esc |
 
@@ -65,6 +66,15 @@ Em **Bolas**, no menu, escolha o jogo de bolas:
 - **Vermelhas e amarelas:** 7 vermelhas contra 7 amarelas, e a preta
 
 As regras são as mesmas, e dá para trocar até no meio da partida. Na sala online, valem as bolas de quem criou a sala.
+
+## Salto
+
+O botão do salto inclina o taco e faz a bola branca voar por cima das outras. A força decide a altura e a distância, de cerca de 25 cm até 1,4 m, e a mira mostra o arco, o ponto de queda e a direção da bola acertada. A mira fica vermelha quando a branca vai sair da mesa ou bater na bola errada.
+
+- Não dá para saltar na saída.
+- Branca ou qualquer outra bola fora da mesa é falta. A bola colorida volta para a mesa; a preta fora da mesa perde a partida.
+- No médio e no difícil, o computador também salta quando não tem jogada melhor.
+- Matar uma bola depois de passar por cima de outra vale como tacada rara, o **Salto perfeito**.
 
 ## Efeitos especiais
 
