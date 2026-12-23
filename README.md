@@ -64,7 +64,7 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva ou Feitiço (os quatro últimos ganham força durante a partida)
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço ou Paladino (os cinco últimos ganham força durante a partida)
 
 O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
 
@@ -99,6 +99,15 @@ O **Feitiço**, em forma de varinha de bruxo, segue a mesma contagem, com magia:
 - **Nível 7:** a magia toma o taco inteiro, com três arcos girando, ainda mais forte na sétima bola
 
 Os símbolos foram inventados para o jogo.
+
+O **Paladino**, branco e dourado, segue a mesma contagem, com luz:
+
+- **Nível 1:** nenhuma bola, luz adormecida
+- **Nível 2:** a pedra da base brilha e as inscrições douradas começam a acender
+- **Nível 3:** surge uma auréola sobre a base
+- **Níveis 4 e 5:** fios de luz correm pelo taco, um arco de luz o envolve, brotam asas pequenas e caem penas
+- **Nível 6:** as asas se abrem, um feixe desce do alto e um sol se desenha na mesa
+- **Nível 7:** a luz toma o taco inteiro, com asas maiores e mais um arco, ainda mais forte na sétima bola
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
