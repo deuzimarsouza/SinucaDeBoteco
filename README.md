@@ -64,7 +64,7 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço ou Paladino (os cinco últimos ganham força durante a partida)
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino ou Hacker (os seis últimos ganham força durante a partida)
 
 O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
 
@@ -108,6 +108,14 @@ O **Paladino**, branco e dourado, segue a mesma contagem, com luz:
 - **Níveis 4 e 5:** fios de luz correm pelo taco, um arco de luz o envolve, brotam asas pequenas e caem penas
 - **Nível 6:** as asas se abrem, um feixe desce do alto e um sol se desenha na mesa
 - **Nível 7:** a luz toma o taco inteiro, com asas maiores e mais um arco, ainda mais forte na sétima bola
+
+O **Hacker**, preto com código verde, segue a mesma contagem, com tecnologia:
+
+- **Nível 1:** nenhuma bola, sistema desligado
+- **Nível 2:** as trilhas de circuito e o código acendem na base, e saltam bits
+- **Níveis 3 a 5:** chuva de código, anéis de cifra girando, pacotes de dados correndo e um cadeado fechado
+- **Nível 6:** o cadeado se abre, um circuito se projeta na mesa e a chuva de código vem do alto
+- **Nível 7:** o código toma o taco inteiro, com mais um anel, ainda mais forte na sétima bola
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
