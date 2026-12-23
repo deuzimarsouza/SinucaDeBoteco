@@ -62,7 +62,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, balcão de bar e vitrola), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
