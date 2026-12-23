@@ -64,7 +64,7 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão ou Raiz Viva (os três últimos ganham força durante a partida)
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva ou Feitiço (os quatro últimos ganham força durante a partida)
 
 O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
 
@@ -89,6 +89,16 @@ A **Raiz Viva** segue a mesma contagem, com a natureza:
 - **Níveis 3 a 5:** mais raízes, cada vez mais grossas e mais perto da ponta, com folhas, gavinhas e vaga-lumes
 - **Nível 6:** o taco floresce, a seiva brilha e caem folhas e pétalas
 - **Nível 7:** as raízes tomam o taco e chegam até a ponta na sétima bola
+
+O **Feitiço**, em forma de varinha de bruxo, segue a mesma contagem, com magia:
+
+- **Nível 1:** nenhuma bola, varinha adormecida e cristal escuro
+- **Nível 2:** as primeiras runas acendem na base
+- **Níveis 3 a 5:** as runas sobem pela haste, símbolos giram em volta do taco e sombras se enrolam nele
+- **Nível 6:** abre-se um círculo mágico na mesa, e almas rodeiam o taco
+- **Nível 7:** a magia toma o taco inteiro, com três arcos girando, ainda mais forte na sétima bola
+
+Os símbolos foram inventados para o jogo.
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
