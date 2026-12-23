@@ -64,7 +64,7 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra ou Trovão (os dois últimos ganham força durante a partida)
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão ou Raiz Viva (os três últimos ganham força durante a partida)
 
 O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
 
@@ -81,6 +81,14 @@ O **Trovão** segue a mesma contagem, com eletricidade:
 - **Níveis 3 a 5:** descargas cada vez mais longas correm pelo taco
 - **Nível 6:** um raio cai no taco, e as descargas passam a saltar para a mesa e para as bolas
 - **Nível 7:** tempestade no taco inteiro, ainda mais forte na sétima bola
+
+A **Raiz Viva** segue a mesma contagem, com a natureza:
+
+- **Nível 1:** nenhuma bola, só o taco de casca de árvore
+- **Nível 2:** as primeiras raízes brotam na base e enrolam no taco
+- **Níveis 3 a 5:** mais raízes, cada vez mais grossas e mais perto da ponta, com folhas, gavinhas e vaga-lumes
+- **Nível 6:** o taco floresce, a seiva brilha e caem folhas e pétalas
+- **Nível 7:** as raízes tomam o taco e chegam até a ponta na sétima bola
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
