@@ -20,6 +20,7 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Dar efeito | Toque na bola branca do canto | |
 | Saltar por cima de uma bola | Botão do salto | S |
 | Trocar a câmera | Botão da câmera | C |
+| Ligar e desligar a música | **Ajustes > Música** | M |
 | Abrir o menu | Botão do menu | Esc |
 
 ## Instalar como aplicativo
@@ -33,7 +34,7 @@ Abra o endereço do jogo e toque em **Instalar o jogo** no menu.
 | iPhone e iPad | Compartilhar > Adicionar à Tela de Início |
 | Mac (Safari) | Arquivo > Adicionar ao Dock |
 
-Depois da primeira visita, o jogo abre sem internet. Só o modo online precisa de conexão.
+Depois da primeira visita, o jogo abre sem internet. Só o modo online precisa de conexão. A música de cada ambiente fica guardada no aparelho na primeira vez que toca.
 
 ## Tela cheia
 
@@ -133,6 +134,21 @@ Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda 
 
 Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. Em dupla, no mesmo aparelho, cada jogador também tem o seu.
 
+## Música
+
+Cada ambiente tem a própria música, instrumental e suave, composta para o jogo:
+
+| Ambiente | Música | Como é |
+| --- | --- | --- |
+| Salão | Luz baixa | Balada de jazz com vibrafone, piano, contrabaixo e vassourinhas |
+| Clube | Perto da lareira | Valsa lenta de piano com violoncelos e violas |
+| Cobertura | Luzes da cidade | Piano elétrico, guitarra limpa, harpa e uma batida leve |
+| Boteco | Fim de tarde no boteco | Bossa nova com dois violões, flauta, contrabaixo e ganzá |
+
+A música começa no primeiro toque na tela, porque os navegadores só liberam som depois disso. Ela troca junto com o ambiente e para quando o jogo sai da tela. Em **Ajustes > Música do ambiente** você liga, desliga e muda o volume; o botão **Som** cuida só do barulho das bolas.
+
+Cada arquivo tem de 2 a 3 MB e só é baixado quando o ambiente aparece com a música ligada. As partes tocam em ordem variada, e cada música leva de 4 a 6 minutos para começar a se repetir.
+
 ## Bolas
 
 Em **Bolas**, no menu, escolha o jogo de bolas:
@@ -178,9 +194,21 @@ O jogo inteiro fica no `index.html`, sem etapa de build. Os outros arquivos serv
 - `manifest.webmanifest`: nome, cores e ícones do aplicativo
 - `sw.js`: guarda o jogo no aparelho para abrir sem internet
 - `icone-192.png`, `icone-512.png`, `icone-maskable-512.png` e `apple-touch-icon.png`: ícones
+- `musica-salao.mp3`, `musica-clube.mp3`, `musica-cobertura.mp3` e `musica-boteco.mp3`: músicas dos ambientes. Se um deles faltar, o jogo funciona igual, só que em silêncio naquele ambiente
+
+As posições das partes de cada música estão na constante `MUS` do `index.html`. Por isso, não dá para trocar um arquivo de música por outro qualquer sem mudar essa constante.
 
 O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda, Hanken Grotesk e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
 O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do ID da sala.
 
 Esses servidores são de teste e não têm garantia de funcionamento. Para divulgar o jogo para muita gente, crie um servidor MQTT próprio e acrescente o endereço na constante `SERVIDORES` do `index.html`.
+
+## Instrumentos das músicas
+
+As músicas são originais e foram montadas nota a nota com gravações de instrumentos de uso livre:
+
+- [VCSL](https://github.com/sgossner/VCSL) e [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE), da Versilian Studios (CC0): pianos, vibrafone, harpa, ganzá, flauta, violoncelos e violas
+- [Spanish classical guitar](https://github.com/freepats/spanish-classical-guitar), do projeto FreePats (CC0): violões
+- [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums) e [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), da Karoryfer Samples (CC0): contrabaixo, vassourinhas, bumbo e guitarra
+- [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d), de Jeff Learman (gravações CC BY 4.0, liberadas para uso em músicas): piano elétrico

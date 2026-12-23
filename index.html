@@ -80,6 +80,9 @@ legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--mut)}
 .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:grid;place-items:center;min-height:38px;padding:0 7px;border-radius:9px;font-weight:600;font-size:14px;white-space:nowrap}
 .seg input:checked+span{background:var(--mf);color:var(--ink)}
+.seg .mu{flex:0 0 96px}.seg input[type=range]{position:static;opacity:1;flex:1 1 0;width:0;height:38px;margin:0 14px;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y;--v:50%;transition:opacity .2s}.seg input[type=range]:disabled{opacity:.3;cursor:default}
+.seg input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--mf) var(--v),#ffffff30 0)}.seg input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--mf) var(--v),#ffffff30 0)}
+.seg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border:0;border-radius:50%;background:var(--mf);box-shadow:0 1px 5px #0008}.seg input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--mf);box-shadow:0 1px 5px #0008}
 .seg input:focus-visible+span,.pano input:focus-visible+span{outline:2px solid #8ccbe2;outline-offset:2px}
 .pano{display:flex;gap:10px}
 .pano label{position:relative;width:44px;height:44px}
@@ -205,8 +208,11 @@ legend{margin-bottom:4px}.seg span{min-height:36px;font-size:13.5px;padding:0 5p
       <label><input type="checkbox" id="guia" checked><span>Linha de mira</span></label>
       <label><input type="checkbox" id="som" checked><span>Som</span></label>
       <label><input type="checkbox" id="efx" checked><span>Efeitos</span></label>
-      <label id="ltela"><input type="checkbox" id="tcheia"><span>Tela cheia</span></label></div></fieldset></div>
-  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, S salta, C troca a câmera.</li><li>Sete tacos ganham força a cada bola que você mata. O Brasa Negra solta fumaça e, nos níveis 6 e 7, pega fogo. O Trovão solta faíscas e, nos níveis 6 e 7, dispara raios na mesa. Na Raiz Viva, raízes enrolam no taco e, nos níveis 6 e 7, ele floresce. No Feitiço, as runas acendem e, nos níveis 6 e 7, abrem-se círculos mágicos. No Paladino, a luz desperta e, nos níveis 6 e 7, abrem-se asas. No Hacker, o código toma o taco e, nos níveis 6 e 7, o cadeado se abre. Na Ruína Carmesim, abre-se um olho por bola e, nos níveis 6 e 7, surge o eclipse.</li><li id="versao">Versão 25</li></ul></div>
+      <label id="ltela"><input type="checkbox" id="tcheia"><span>Tela cheia</span></label></div></fieldset>
+    <fieldset><legend>Música do ambiente</legend><div class="seg">
+      <label class="mu"><input type="checkbox" id="mus" checked><span>Música</span></label>
+      <input type="range" id="vmus" min="0" max="100" step="5" value="60" aria-label="Volume da música"></div></fieldset></div>
+  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, S salta, C troca a câmera, M liga e desliga a música.</li><li>Cada ambiente tem a própria música. Em Ajustes você liga, desliga e muda o volume.</li><li>Sete tacos ganham força a cada bola que você mata. O Brasa Negra solta fumaça e, nos níveis 6 e 7, pega fogo. O Trovão solta faíscas e, nos níveis 6 e 7, dispara raios na mesa. Na Raiz Viva, raízes enrolam no taco e, nos níveis 6 e 7, ele floresce. No Feitiço, as runas acendem e, nos níveis 6 e 7, abrem-se círculos mágicos. No Paladino, a luz desperta e, nos níveis 6 e 7, abrem-se asas. No Hacker, o código toma o taco e, nos níveis 6 e 7, o cadeado se abre. Na Ruína Carmesim, abre-se um olho por bola e, nos níveis 6 e 7, surge o eclipse.</li><li id="versao">Versão 26</li></ul></div>
   <p id="tinst" role="status"></p>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
@@ -363,7 +369,7 @@ const PANO=['#12656e','#1a7450','#84243a','#5b6068'],COR=['#fbf6e9','#f5b400','#
 const DUAS=['#c3141b','#eea010'],cor=i=>g.bolas==='cor'&&i&&i!==8?DUAS[i<8?0:1]:i>8?COR[i-8]:COR[i];
 const MT=12, // número do último taco da lista TACOS
   doGrupo=t=>g.bolas==='cor'?(t==='lisas'?'vermelhas':'amarelas'):t,novo=()=>({...NOVO(),bolas:P.bolas==='cor'?'cor':'num',mesa:ate(P.mesa,3),pano:ate(P.pano,3),tpc:(ate(P.taco,MT)+1+Math.floor(Math.random()*MT))%(MT+1)}),ate=(v,m,o=0)=>Number.isInteger(v)&&v>=0&&v<=m?v:o;
-let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'pc',lvl:1};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}
+let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'pc',lvl:1,vmus:60};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;
 const grava=()=>{try{localStorage.setItem('sinuca3d',JSON.stringify(P))}catch(e){}};
 if(!window.THREE){$('sub').textContent='Não foi possível carregar o motor 3D. Confira sua internet e recarregue a página.';$('joga').disabled=true;throw new Error('three.js não carregou')}
 const T=THREE,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fraco=Math.min(innerWidth,innerHeight)<600;
@@ -957,7 +963,7 @@ function usaMesa(d){
   mMad.map=M;cor(mMad,m.m[0]);mMad.roughness=m.m[1];mMad.envMapIntensity=m.m[2];mEsc.map=E;cor(mEsc,m.e[0]);mEsc.roughness=m.e[1];cor(mLat,m.l[0]);mLat.roughness=m.l[1];cor(mCo,m.c);cor(mFu,m.f);cor(mDi,m.d);
   cena.background.set(m.bg);cena.environment=m.A;for(const q of[mMad,mEsc,mLat,mCo,mFu])q.envMap=m.B||m.A;hemi.color.copy(lin(m.h[0]));hemi.groundColor.copy(lin(m.h[1]));hemi.intensity=m.h[2];sp.color.copy(lin(m.s[0]));sp.intensity=m.s[1];
 }
-const mobilia=()=>{usaMesa(g.mesa|0);pinta(g.pano|0)};
+const mobilia=()=>{usaMesa(g.mesa|0);pinta(g.pano|0);musica.sala(g.mesa|0)};
 /* sombra do taco: soma da luz de vários pontos da luminária, nítida perto do pano e difusa longe dele */
 const sombraTaco=(()=>{
   const N=22,Q=10,L=1.45,nv=N*2*(Q+1)*4,pos=new Float32Array(nv*3),al=new Float32Array(nv*3),ix=[];let o=0;
@@ -1768,6 +1774,36 @@ function miraSalto(){
   const h=r.hit||{x:r.fim[0],z:r.fim[1]},dx=h.x-ca[0],dz=h.z-ca[1];barra(l3,ca[0],ca[1],Math.atan2(dz,dx),r.cai?hy(dx,dz):0);l2.visible=false;
   if(r.hit){const q=balls[r.hit.id],a=r.hit.a;barra(l2,q.x+Math.cos(a)*R,q.z+Math.sin(a)*R,a,.26)}
 }
+/* ---------- música de cada ambiente ----------
+   Cada música vem num arquivo, dividida em partes. Toda parte traz a própria cauda (o que ainda está soando), e a seguinte entra por
+   cima dela na hora exata: não há emenda, e a ordem das partes muda, então a mesma volta demora a se repetir.
+   O arquivo só é baixado quando o ambiente aparece com a música ligada. */
+const MUS=[{"f":"musica-salao.mp3","o":[1,2,3,2,4,5,3,1,5,0],"p":[[607,187199,14.11765,0.44118],[187199,567144,28.23529,0.44118],[567144,947235,28.23529,0.44118],[947235,1328083,28.23529,0.44118],[1328083,1730795,28.23529,0.44118],[1730795,2125607,28.23529,0.44118]]},{"f":"musica-clube.mp3","o":[1,3,2,4,5,1,4,2,3,0],"p":[[621,122330,8.89406,1.4636],[122330,579301,35.38308,1.4636],[579301,1086141,35.38308,1.4636],[1086141,1577507,35.38308,1.4636],[1577507,2101333,35.38308,1.4636],[2101333,2356170,17.70032,1.4636]]},{"f":"musica-cobertura.mp3","o":[1,2,3,4,5,3,2,1,4,5],"p":[[619,158609,13.33333,0.83333],[158609,601847,26.66667,0.83333],[601847,1060676,26.66667,0.83333],[1060676,1510802,26.66667,0.83333],[1510802,1968590,26.66667,0.83333],[1968590,2263908,26.66667,0.83333]]},{"f":"musica-boteco.mp3","o":[1,2,3,4,5,2,3,1,4,3,2,5],"p":[[633,234314,16.55172,0.51724],[234314,815891,33.10345,0.51724],[815891,1400854,33.10345,0.51724],[1400854,1988824,33.10345,0.51724],[1988824,2569741,33.10345,0.51724],[2569741,2858985,16.55172,0.51724]]}],musica=(()=>{
+  let cx=null,vol=null,m=null,quero=-1,hora=0,falha=0;const arq={},ENTRA=2.4,VER='?1';
+  const lig=()=>P.mus!==false,nivel=()=>1.1*Math.pow(ate(P.vmus,100,60)/100,1.5),quieto=p=>{if(p&&p.catch)p.catch(()=>{})};
+  const instalado=()=>!!navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(d=>matchMedia(`(display-mode: ${d})`).matches);
+  const abre=()=>{try{if(!cx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){} // no iPhone, toca junto com outros aplicativos
+      cx=new C({latencyHint:'playback'});vol=cx.createGain();vol.gain.value=nivel();vol.connect(cx.destination)}
+    if(cx.state!=='running'&&!document.hidden)quieto(cx.resume());return true}catch(e){return false}};
+  const some=(q,s)=>{q.fim=true;clearTimeout(q.tm);const t=cx.currentTime,g=q.g.gain,v=q.t0===undefined?0:Math.min(1,Math.max(0,(t-q.t0)/ENTRA));g.cancelScheduledValues(0);g.setValueAtTime(v,t);g.linearRampToValueAtTime(0,t+s);
+    for(const f of q.fs)try{f.stop(t+s+.05)}catch(e){}setTimeout(()=>q.g.disconnect(),(s+.4)*1000)};
+  const decod=b=>new Promise((s,n)=>{const p=cx.decodeAudioData(b,s,n);if(p&&p.catch)p.catch(n)});
+  async function segue(q){
+    const M=MUS[q.n],[a,b,dur,pre]=M.p[q.i?M.o[(q.i-1)%M.o.length]:0];let som;try{som=await decod(q.b.slice(a,b))}catch(e){return}
+    if(q.fim)return;const f=cx.createBufferSource(),ag=cx.currentTime;let t=q.i?q.t-pre:ag+.1;if(t<ag+.02)t=ag+.05; // aparelho atrasado: entra assim que dá
+    f.buffer=som;f.connect(q.g);f.start(t);q.fs.push(f);f.onended=()=>{q.fs=q.fs.filter(x=>x!==f);f.disconnect()};
+    if(!q.i){q.t0=t;q.g.gain.setValueAtTime(0,t);q.g.gain.linearRampToValueAtTime(1,t+ENTRA)}q.t=t+pre+dur;q.i++;vigia(q)}
+  const vigia=q=>{q.tm=setTimeout(()=>{if(!q.fim)q.t-cx.currentTime<10?segue(q):vigia(q)},Math.max(400,Math.min(4000,(q.t-cx.currentTime-10)*1000)))};
+  const toca=n=>{if(m){if(m.n===n)return;some(m,1.1)}const q=m={n,i:0,t:0,fs:[],g:cx.createGain(),fim:false};q.g.gain.value=0;q.g.connect(vol);
+    (arq[n]=arq[n]||fetch(MUS[n].f+VER).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()})).then(b=>{if(!q.fim){q.b=b;segue(q)}}).catch(()=>{delete arq[n];if(m===q){m=null;falha=Date.now()+3e4}})}; // sem internet ou sem o arquivo: fica em silêncio
+  const toque=()=>{if(!lig()||document.hidden||quero<0||(cx&&cx.state==='running'&&m)||Date.now()<falha)return;if(abre()&&!m)toca(quero)}; // o navegador só libera som depois de um toque
+  for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,toque,{capture:true,passive:true});
+  document.addEventListener('visibilitychange',()=>{if(cx)quieto(document.hidden?cx.suspend():lig()?cx.resume():0)});
+  return{
+    sala(n){if(n===quero||!MUS[n])return;const antes=quero;quero=n;falha=0;if(!lig())return;if(!cx&&!(antes<0&&instalado()&&abre()))return;clearTimeout(hora);if(m){some(m,1.1);m=null}hora=setTimeout(()=>{if(lig())toca(quero)},antes<0?0:350)},
+    liga(on){falha=0;if(on){if(abre()&&quero>=0)toca(quero)}else if(cx){clearTimeout(hora);if(m){some(m,.5);m=null}setTimeout(()=>{if(!lig())quieto(cx.suspend())},900)}},
+    volume(){if(vol)vol.gain.setTargetAtTime(nivel(),cx.currentTime,.06)}}
+})();
 /* ---------- som ---------- */
 let ac,ru;const audio=()=>{if(!P.som)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!ru){ru=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ac}catch(e){return null}};
 const tom=(f,v,t,tp='sine',at=0)=>{const a=audio();if(!a)return;const o=a.createOscillator(),q=a.createGain(),n=a.currentTime+at;o.type=tp;o.frequency.setValueAtTime(f,n);q.gain.setValueAtTime(v,n);q.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(q).connect(a.destination);o.start(n);o.stop(n+t)};
@@ -2185,6 +2221,7 @@ const troca=()=>{vista=vista==='taco'?'topo':'taco';zoom=1};
 $('cam').onclick=troca;const pula9=()=>{if(!pode())return;poeSalto(!salto);if(salto)fala('Salto: puxe a força para ver o arco. Ela decide a distância.')};$('pulo').onclick=pula9;$('abre').onclick=()=>abre(true);$('volta').onclick=()=>abre(false);$('joga').onclick=()=>{audio();comeca()};$('fjoga').onclick=()=>{if(g.modo==='rede'&&net){net.rv[net.eu]=true;envia({t:'rev'});revanche()}else comeca()};$('fmenu').onclick=()=>net&&g.modo==='rede'?saiSala():voltaMenu();
 addEventListener('keydown',e=>{if(emCine()&&!aberto&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();pula();return}
   if(e.key==='Escape'&&fase!=='menu'&&fase!=='fim'){if(carga!==null){carga=null;pux=0;mostraF(0)}else abre(!aberto);return}
+  if((e.key==='m'||e.key==='M')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('.campo')){mudaMus(!P.mus);grava();if(!aberto)fala(P.mus?'Música ligada':'Música desligada');return}
   if(aberto||fase==='fim'||e.target.closest?.('input'))return;if(e.key.startsWith('Arrow')){e.preventDefault();if(!tecla[e.key])tecla[e.key]=1e-4;tecla.f=e.shiftKey}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat&&pode()){audio();carga=0}}if(e.key==='c'||e.key==='C')troca();if(e.key==='s'||e.key==='S')pula9()});
 addEventListener('keyup',e=>{delete tecla[e.key];if(e.code==='Space'&&carga!==null){const p=pux;carga=null;if(pode())solta(p)}});addEventListener('blur',()=>{tecla={}});
@@ -2206,9 +2243,10 @@ $('ltela').hidden=!podeTela;
 let quemT=1,foco='';
 $('tacos').innerHTML=TACOS.map((n,i)=>`<label><input type="radio" name="taco" value="${i}" id="k${i}"><span>${n}<img alt=""></span></label>`).join('');
 $('bvisu').addEventListener('click',()=>{foco='';if(!$('pvisu').hidden){const im=[...$('tacos').querySelectorAll('img')],um=i=>{if(i>=im.length||$('pvisu').hidden)return;if(im[i].getAttribute('src'))return um(i+1);im[i].src=foto(i);requestAnimationFrame(()=>um(i+1))};requestAnimationFrame(()=>um(0))}});
-const marca=()=>{for(const[n,v]of[['modo',P.modo],['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
+const marca=()=>{for(const[n,v]of[['modo',P.modo],['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
+const mudaMus=on=>{P.mus=on;musica.liga(on);marca()};$('vmus').addEventListener('input',e=>{P.vmus=+e.target.value;e.target.style.setProperty('--v',P.vmus+'%');musica.volume()});
 $('menu').addEventListener('change',e=>{const t=e.target;if(t.name==='modo')P.modo=t.value;if(t.name==='nivel')P.lvl=+t.value;if(t.name==='bolas'){P.bolas=t.value;trocaBolas(P.bolas);envia({t:'bolas',v:P.bolas})}if(t.name==='pano'||t.name==='mesa'){P[t.name]=+t.value;foco='';trocaMesa(ate(P.mesa,3),ate(P.pano,3));envia({t:'mesa',v:g.mesa,p:g.pano})}
-  if(t.name==='qualj'){quemT=+t.value;foco='taco';marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=+t.value;foco='taco';if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='efx')P.fx=t.checked;if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}mostraModo();grava()});
+  if(t.name==='qualj'){quemT=+t.value;foco='taco';marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=+t.value;foco='taco';if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='mus')mudaMus(t.checked);if(t.id==='efx')P.fx=t.checked;if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}mostraModo();grava()});
 /* ---------- câmera ---------- */
 const cam={yaw:.6,p:.4,d:3,x:0,y:0,z:0,ox:0,oy:0};let yMenu=.6,sMenu=-1,W=0,H=0;
 function tela(){W=innerWidth;H=innerHeight;rd.setPixelRatio(pr);rd.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<.9?56:44;camera.updateProjectionMatrix()}

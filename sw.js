@@ -1,5 +1,6 @@
 /* Service worker do Sinuca 3D: permite instalar e jogar sem internet. */
 const CACHE = 'sinuca3d-v4'; // troque o número se quiser descartar tudo que foi guardado
+const MUSICAS = 'sinuca3d-musicas'; // as músicas ficam à parte: são maiores e só entram quando tocam pela primeira vez
 const LOCAIS = ['./', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-maskable-512.png', 'apple-touch-icon.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
@@ -28,7 +29,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('sinuca3d-') && k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('sinuca3d-') && k !== CACHE && k !== MUSICAS) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -51,12 +52,27 @@ async function guardadoERenova(req, e) {
   return nova;
 }
 
+// Música: na primeira vez vem da internet e fica no aparelho. O número depois do "?" muda quando a música muda, e a antiga sai.
+async function musica(req, e) {
+  const c = await caches.open(MUSICAS), r = await c.match(req.url);
+  if (r) return r;
+  const n = await fetch(req);
+  if (n.status === 200) {
+    const copia = n.clone(), nome = new URL(req.url).pathname;
+    e.waitUntil((async () => {
+      for (const k of await c.keys()) if (new URL(k.url).pathname === nome) await c.delete(k);
+      await c.put(req.url, copia);
+    })().catch(() => {}));
+  }
+  return n;
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url), base = new URL('./', self.location);
   if (u.origin === base.origin && u.pathname.startsWith(base.pathname)) {
-    e.respondWith(req.mode === 'navigate' ? pagina(req) : guardadoERenova(req, e));
+    e.respondWith(req.mode === 'navigate' ? pagina(req) : u.pathname.endsWith('.mp3') ? musica(req, e) : guardadoERenova(req, e));
   } else if (LIBS.includes(req.url) || req.url === FONTE || u.hostname === 'fonts.gstatic.com') {
     e.respondWith(primeiroGuardado(req));
   }
