@@ -64,7 +64,7 @@ Em **Visual**, no menu:
 
 - **Mesa e salão:** Salão (nogueira, madeira ripada e bar), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco e vista da cidade à noite) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino ou Hacker (os seis últimos ganham força durante a partida)
+- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
 O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
 
@@ -116,6 +116,18 @@ O **Hacker**, preto com código verde, segue a mesma contagem, com tecnologia:
 - **Níveis 3 a 5:** chuva de código, anéis de cifra girando, pacotes de dados correndo e um cadeado fechado
 - **Nível 6:** o cadeado se abre, um circuito se projeta na mesa e a chuva de código vem do alto
 - **Nível 7:** o código toma o taco inteiro, com mais um anel, ainda mais forte na sétima bola
+
+A **Ruína Carmesim**, um poder vermelho e maligno, tem sete olhos: um se abre a cada bola. Segue a mesma contagem:
+
+- **Nível 1:** nenhuma bola, olhos fechados e espinhos recolhidos
+- **Nível 2:** o primeiro olho se abre, chamas negras de borda carmesim saem da base e a corrupção mancha o pano
+- **Nível 3:** espinhos brotam no taco
+- **Nível 4:** estilhaços giram em volta dele e garras rasgam o ar
+- **Nível 5:** correntes saem da mesa e prendem o taco
+- **Nível 6:** um eclipse se abre no alto, o pano racha em carmesim e os estilhaços formam uma coroa
+- **Nível 7:** a ruína toma o taco inteiro; o sétimo olho se abre na sétima bola
+
+Com ela, cada tacada solta uma onda de choque no pano, mais forte conforme o nível.
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
