@@ -63,7 +63,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas de lata e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -161,13 +161,16 @@ O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas
 
 Os pintores, os torneios e o clube foram inventados. O contorno dos países e o relevo do mapa vêm do Natural Earth, que é de domínio público.
 
-## Freezer, vitrine e prateleira do Boteco
+## Boteco
 
 - **Freezer:** a névoa fria desce entre as prateleiras, gotas escorrem pelo vidro e o termômetro da porta varia um pouco. As garrafas e latas têm rótulo, gotas e uma película de gelo.
 - **Vitrine:** tem coxinha, quibe, pastel, bolinha de queijo, enroladinho, empada, esfirra, pão de queijo e três tortas, inteiras e em fatias. O vidro reflete as lâmpadas da sala conforme a câmera anda.
 - **Prateleira:** guarda bebidas com rótulo, caixas e tubos, além de garrafas velhas, empoeiradas e com teias de aranha.
+- **Mesas:** cada uma tem duas cervejas suadas, três copos americanos com bolhas subindo até a espuma e uma porção de coxinha sobre guardanapos manchados de óleo.
+- **Bandeirinhas:** nas cores verde, amarelo, azul e branco, balançam com o vento que entra pela porta.
+- **Engradados:** são de plástico velho, com a marca quase apagada e teias nos cantos. O de cima guarda garrafas vazias e empoeiradas.
 
-Quem ativou a redução de movimento no aparelho vê a névoa, as gotas e as teias paradas. Todas as marcas foram inventadas para o jogo.
+Quem ativou a redução de movimento no aparelho vê a névoa, as gotas, as bolhas, as bandeirinhas e as teias paradas. Todas as marcas foram inventadas para o jogo.
 
 ## Toca-discos do Salão
 
