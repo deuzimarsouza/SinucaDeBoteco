@@ -63,7 +63,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, balcão de bar e vitrola), Clube (mogno, latão, lareira acesa, biblioteca e relógio de pêndulo), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, biblioteca e relógio de pêndulo), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -152,6 +152,12 @@ Cada arquivo tem de 2 a 3 MB e só é baixado quando o ambiente aparece com a m�
 ## Relógio do Clube
 
 O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas e minutos nos ponteiros grandes, segundos no mostrador pequeno, dia do mês na janelinha e fase da lua no arco de cima. De perto dá para ouvir o tique-taque. Ele bate as horas cheias e dá uma badalada nas meias horas. Para deixar o relógio em silêncio, desligue **Ajustes > Som**.
+
+## Toca-discos do Salão
+
+O toca-discos acompanha a música do ambiente. Com a música ligada, o disco gira e o braço fica sobre ele. Ao desligar, o braço volta para o apoio e o prato para. Quem ativou a redução de movimento no aparelho vê o toca-discos parado.
+
+As marcas das garrafas, as capas e os artistas dos discos foram inventados para o jogo.
 
 ## Bolas
 
