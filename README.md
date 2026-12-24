@@ -63,7 +63,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, balcão de bar e vitrola), Clube (mogno, latão, lareira acesa e biblioteca), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, balcão de bar e vitrola), Clube (mogno, latão, lareira acesa, biblioteca e relógio de pêndulo), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -145,9 +145,13 @@ Cada ambiente tem a própria música, instrumental e suave, composta para o jogo
 | Cobertura | Luzes da cidade | Piano elétrico, guitarra limpa, harpa e uma batida leve |
 | Boteco | Fim de tarde no boteco | Bossa nova com dois violões, flauta, contrabaixo e ganzá |
 
-A música começa no primeiro toque na tela, porque os navegadores só liberam som depois disso. Ela troca junto com o ambiente e para quando o jogo sai da tela. Em **Ajustes > Música do ambiente** você liga, desliga e muda o volume; o botão **Som** cuida só do barulho das bolas.
+A música começa no primeiro toque na tela, porque os navegadores só liberam som depois disso. Ela troca junto com o ambiente e para quando o jogo sai da tela. Em **Ajustes > Música do ambiente** você liga, desliga e muda o volume; o botão **Som** cuida do barulho das bolas e do relógio do Clube.
 
 Cada arquivo tem de 2 a 3 MB e só é baixado quando o ambiente aparece com a música ligada. As partes tocam em ordem variada, e cada música leva de 4 a 6 minutos para começar a se repetir.
+
+## Relógio do Clube
+
+O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas e minutos nos ponteiros grandes, segundos no mostrador pequeno, dia do mês na janelinha e fase da lua no arco de cima. De perto dá para ouvir o tique-taque. Ele bate as horas cheias e dá uma badalada nas meias horas. Para deixar o relógio em silêncio, desligue **Ajustes > Som**.
 
 ## Bolas
 
