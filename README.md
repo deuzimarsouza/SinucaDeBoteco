@@ -63,7 +63,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá, poltronas de bouclé, eucalipto no vaso, luneta e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -163,12 +163,16 @@ Os pintores, os torneios e o clube foram inventados. O contorno dos países e o 
 
 ## Cobertura
 
+- **Sofá:** estofado de linho com três almofadas (veludo, cotelê e lã trançada) e uma manta de espinha de peixe com franja. Cada peça se apoia na outra, com as dobras de um tecido de verdade.
+- **Mesinha:** tampo redondo e base ripada de nogueira, com jarra de água, dois copos com gelo e um livro. A água e o vidro entortam a imagem do que está atrás.
+- **Livros:** capa dura, lombada com o título, folhas e fita marcadora. Os títulos e as capas foram inventados para o jogo.
+- **Relógio digital:** fica no aparador e mostra a hora, os segundos, o dia da semana e a data do aparelho de quem está jogando.
 - **Poltronas:** encosto em gomos verticais, tecido bouclé claro, debrum marrom, almofada de veludo e base de latão.
 - **Abajur:** cúpula de linho acesa por dentro, coluna de mármore preto e detalhes de latão.
 - **Eucalipto:** as folhas novas ficam nas pontas e as maduras, perto do vaso. Os galhos balançam de leve, mais na ponta do que na base.
 - **Telescópio:** luneta de esmalte claro e latão, com buscadora, focalizador, ocular e tripé de madeira com bandeja.
 
-Quem ativou a redução de movimento no aparelho vê a planta parada.
+Quem ativou a redução de movimento no aparelho vê a planta parada e os dois-pontos do relógio sempre acesos.
 
 ## Boteco
 
