@@ -63,7 +63,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá, poltronas de bouclé, eucalipto no vaso, luneta e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -160,6 +160,15 @@ O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas
 - **Estante:** tem troféus de sinuca, medalhas, fotografias antigas, livros, um triângulo com as 15 bolas e quatro plantas.
 
 Os pintores, os torneios e o clube foram inventados. O contorno dos países e o relevo do mapa vêm do Natural Earth, que é de domínio público.
+
+## Cobertura
+
+- **Poltronas:** encosto em gomos verticais, tecido bouclé claro, debrum marrom, almofada de veludo e base de latão.
+- **Abajur:** cúpula de linho acesa por dentro, coluna de mármore preto e detalhes de latão.
+- **Eucalipto:** as folhas novas ficam nas pontas e as maduras, perto do vaso. Os galhos balançam de leve, mais na ponta do que na base.
+- **Telescópio:** luneta de esmalte claro e latão, com buscadora, focalizador, ocular e tripé de madeira com bandeja.
+
+Quem ativou a redução de movimento no aparelho vê a planta parada.
 
 ## Boteco
 
