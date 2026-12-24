@@ -63,7 +63,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, biblioteca e relógio de pêndulo), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, balcão com salgados, mesas de lata e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -152,6 +152,14 @@ Cada arquivo tem de 2 a 3 MB e só é baixado quando o ambiente aparece com a m�
 ## Relógio do Clube
 
 O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas e minutos nos ponteiros grandes, segundos no mostrador pequeno, dia do mês na janelinha e fase da lua no arco de cima. De perto dá para ouvir o tique-taque. Ele bate as horas cheias e dá uma badalada nas meias horas. Para deixar o relógio em silêncio, desligue **Ajustes > Som**.
+
+## Globo, quadros e estante do Clube
+
+- **Globo:** traz o mapa-múndi, com nomes em português, e dá uma volta a cada 46 segundos. Quem ativou a redução de movimento no aparelho vê o globo parado.
+- **Quadros:** são três pinturas feitas para o jogo: "Baía ao entardecer", "Galera ao luar" e "Natureza-morta com bilhar". O brilho do verniz muda conforme a câmera anda.
+- **Estante:** tem troféus de sinuca, medalhas, fotografias antigas, livros, um triângulo com as 15 bolas e quatro plantas.
+
+Os pintores, os torneios e o clube foram inventados. O contorno dos países e o relevo do mapa vêm do Natural Earth, que é de domínio público.
 
 ## Toca-discos do Salão
 
