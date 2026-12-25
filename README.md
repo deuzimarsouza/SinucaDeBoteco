@@ -75,7 +75,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -194,8 +194,12 @@ Quem ativou a redução de movimento no aparelho vê a planta parada e os dois-p
 - **Mesas:** cada uma tem duas cervejas suadas, três copos americanos com bolhas subindo até a espuma e uma porção de coxinha sobre guardanapos manchados de óleo.
 - **Bandeirinhas:** nas cores verde, amarelo, azul e branco, balançam com o vento que entra pela porta.
 - **Engradados:** são de plástico velho, com a marca quase apagada e teias nos cantos. O de cima guarda garrafas vazias e empoeiradas.
+- **Ventiladores:** têm motor esmaltado, detalhes de latão, correntinha e pás de madeira com palhinha. Cada um gira na própria velocidade, faz sombra no teto e balança as bandeirinhas que passam por perto. A luz que bate nas pás muda conforme elas passam pelas lâmpadas.
+- **Lâmpadas:** as calhas têm refletor e dois tubos cada uma. A que fica perto do letreiro do boteco está com defeito e pisca de tempos em tempos. A claridade da parede e do teto em volta falha junto, mas a luz da mesa de sinuca não muda. São no máximo três piscadas por segundo e, enquanto você mira, a sala escurece menos.
+- **Mosquitos:** alguns rondam a lâmpada mais perto da porta.
+- **Caixa de som:** fica na parede, em cima da placa do fiado. Com a música ligada, o alto-falante pula com o grave dela e uma luzinha verde acende. Sem música, ou com o volume no zero, ele fica parado.
 
-Quem ativou a redução de movimento no aparelho vê a névoa, as gotas, as bolhas, as bandeirinhas e as teias paradas. Todas as marcas foram inventadas para o jogo.
+Quem ativou a redução de movimento no aparelho vê a névoa, as gotas, as bolhas, as bandeirinhas, as teias, os ventiladores e o alto-falante parados, sem mosquitos e com a lâmpada sempre acesa. Todas as marcas foram inventadas para o jogo.
 
 ## Toca-discos do Salão
 
