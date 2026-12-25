@@ -75,7 +75,7 @@ Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no 
 
 Em **Visual**, no menu:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade ao anoitecer) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
+- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade, que amanhece e anoitece junto com o relógio do aparelho) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
 - **Pano da mesa:** petróleo, verde, vinho ou grafite
 - **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -175,6 +175,11 @@ Os pintores, os torneios e o clube foram inventados. O contorno dos países e o 
 
 ## Cobertura
 
+- **Dia e noite:** o ambiente segue o relógio do aparelho de quem está jogando. No Brasil, o sol nasce pela janela das poltronas, passa pela janela grande e se põe atrás do sofá, na hora certa para o fuso e a época do ano. O jogo não pede a sua localização: ele usa só o fuso horário.
+- **Céu:** a cor muda aos poucos do amanhecer ao entardecer, com nuvens iluminadas pelo sol. À noite aparecem milhares de estrelas e a Via Láctea na posição daquele momento, e a lua com a fase do dia.
+- **Cidade:** prédios com janelas e varandas, ruas com carros e árvores. À noite, as janelas acendem e apagam conforme a hora.
+- **Luz da sala:** de dia, o sol entra, anda pelo piso e chega na mesa de sinuca, e as lâmpadas ficam apagadas. Quando escurece, elas acendem devagar. A luminária da mesa fica sempre acesa.
+- **Vidros:** à noite, com a sala acesa, o vidro reflete a sala e encobre parte da vista. De dia, o reflexo quase some.
 - **Sofá:** estofado de linho com três almofadas (veludo, cotelê e lã trançada) e uma manta de espinha de peixe com franja. Cada peça se apoia na outra, com as dobras de um tecido de verdade.
 - **Mesinha:** tampo redondo e base ripada de nogueira, com jarra de água, dois copos com gelo e um livro. A água e o vidro entortam a imagem do que está atrás.
 - **Livros:** capa dura, lombada com o título, folhas e fita marcadora. Os títulos e as capas foram inventados para o jogo.
@@ -184,7 +189,13 @@ Os pintores, os torneios e o clube foram inventados. O contorno dos países e o 
 - **Eucalipto:** as folhas novas ficam nas pontas e as maduras, perto do vaso. Os galhos balançam de leve, mais na ponta do que na base.
 - **Telescópio:** luneta de esmalte claro e latão, com buscadora, focalizador, ocular e tripé de madeira com bandeja.
 
-Quem ativou a redução de movimento no aparelho vê a planta parada e os dois-pontos do relógio sempre acesos.
+Para ver a Cobertura em outra hora sem mexer no relógio, abra o jogo no navegador com `?hora=21:30` no fim do endereço (troque pela hora que quiser). Isso muda só o que aparece para você.
+
+Cada jogador vê a hora do próprio aparelho. Em uma partida pela internet, pode ser dia para um e noite para o outro.
+
+Quem ativou a redução de movimento no aparelho vê a planta, os carros, as nuvens e as estrelas parados e os dois-pontos do relógio sempre acesos. A hora do dia continua valendo.
+
+A posição das estrelas vem do catálogo XHIP e o desenho da Via Láctea vem do projeto [d3-celestial](https://github.com/ofrohn/d3-celestial) (Copyright (c) 2015, Olaf Frohn, licença BSD de 3 cláusulas, reproduzida no fim deste arquivo). As construções e a cidade foram inventadas.
 
 ## Boteco
 
@@ -270,3 +281,15 @@ As músicas são originais e foram montadas nota a nota com gravações de instr
 - [Spanish classical guitar](https://github.com/freepats/spanish-classical-guitar), do projeto FreePats (CC0): violões
 - [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums) e [Black And Green Guitars](https://github.com/sfzinstruments/karoryfer.black-and-green-guitars), da Karoryfer Samples (CC0): contrabaixo, vassourinhas, bumbo e guitarra
 - [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d), de Jeff Learman (gravações CC BY 4.0, liberadas para uso em músicas): piano elétrico
+
+## Licença dos dados de estrelas (d3-celestial)
+
+Copyright (c) 2015, Olaf Frohn. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
