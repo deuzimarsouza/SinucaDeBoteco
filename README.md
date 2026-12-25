@@ -18,10 +18,22 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Ajuste fino | Botões ◀ ▶ | Shift + setas |
 | Dar a tacada | Puxe a barra de força e solte | Segure e solte espaço |
 | Dar efeito | Toque na bola branca do canto | |
-| Saltar por cima de uma bola | Botão do salto | S |
+| Saltar por cima de uma bola | Botão do salto | P |
 | Trocar a câmera | Botão da câmera | C |
+| Andar pela sala | Deslize o polegar no canto de baixo, ao lado da barra de força | W, A, S e D |
+| Olhar em volta, andando | Arraste na tela | Setas |
+| Voltar à mira, depois de andar | Botão **Voltar à mira** | Espaço |
 | Ligar e desligar a música | **Ajustes > Música** | M |
 | Abrir o menu | Botão do menu | Esc |
+
+## Andar pela sala
+
+Dá para sair da mesa e passear pelos quatro ambientes, em primeira pessoa e sem personagem na tela.
+
+- **Celular e tablet:** o analógico fica no canto de baixo, ao lado da barra de força. Ele só aparece enquanto o polegar está nele, com 90% de transparência, e some ao soltar. O outro dedo olha em volta ao mesmo tempo.
+- **Computador:** W, A, S e D andam, e o mouse ou as setas olham em volta.
+- **Obstáculos:** paredes, móveis, plantas e a própria mesa barram o caminho. Quem encosta em alguma coisa escorrega ao lado dela.
+- **Durante a partida:** dá para andar na sua vez, na vez do adversário e enquanto as bolas rolam. **Voltar à mira** devolve a mesma mira de antes. No jogo online, cada um anda na própria tela, sem mudar nada para o outro.
 
 ## Instalar como aplicativo
 
