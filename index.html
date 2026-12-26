@@ -143,16 +143,37 @@ legend{margin-bottom:4px}.seg span{min-height:36px;font-size:13.5px;padding:0 5p
 @keyframes surge{from{opacity:0;transform:translateY(18px) scale(.92)}}
 @media(prefers-reduced-motion:reduce){#feito.on b,#feito.on span{animation:none}}
 #versao{color:var(--mut)}
-/* andar pela sala: o analógico fica apagado e só aparece, bem transparente, enquanto o dedo está nele */
-:root{--an:clamp(124px,26vmin,240px)}
-#pad{position:absolute;right:calc(var(--gr) + var(--fw) + max(14px,11% - var(--an)/2));bottom:max(calc(var(--gb) + 6px),calc(18.3% - var(--an)/2));width:var(--an);height:var(--an);border-radius:50%;background:#101214;border:calc(var(--an)*.05) solid #fff;opacity:0;transition:opacity .25s}
+/* andar pela sala: o analógico fica apagado e só aparece, bem transparente, enquanto o dedo está nele. Ele nasce debaixo do dedo; esta é a posição de descanso */
+:root{--an:clamp(150px,38vmin,270px);--ax:max(calc(var(--gl) + var(--an)/2),19%);--ay:66%;--cx:71%;--cy:64%}
+@media(max-width:640px) and (min-aspect-ratio:1/1){:root{--cy:45%}}
+@media(max-aspect-ratio:1/1){:root{--ay:73%;--cx:73%;--cy:56%}}
+#pad{position:absolute;left:calc(var(--ax) - var(--an)/2);top:calc(var(--ay) - var(--an)/2);width:var(--an);height:var(--an);border-radius:50%;background:#101214;border:calc(var(--an)*.05) solid #fff;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #000;opacity:0;transition:opacity .25s}
 #pad.on{opacity:.1;transition-duration:.08s}
 #pad i{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21%;border-radius:50%;background:#fff;will-change:transform}
+/* telas de toque: a metade esquerda é só para andar; na direita ficam a câmera, a mira e os botões da jogada */
+.gp{display:contents}
+body.toque #ctl{left:auto;right:calc(var(--gr) + var(--fw) + 12px);flex-direction:row-reverse}
+body.toque.anda #ctl{right:var(--gr)}
+@media(max-aspect-ratio:1/1),(max-width:640px){
+body.toque #ctl{display:grid;grid-template-columns:auto auto;justify-content:end;justify-items:end;gap:8px;right:calc(var(--gr) + var(--fw) + 8px)}
+body.toque .bt{display:contents}body.toque .gp{display:flex;background:var(--pn);border:1px solid var(--li);border-radius:99px;padding:2px}
+body.toque:not(.anda) .gp+.gp{grid-column:1/-1}
+body.toque.anda #ctl{right:var(--gr)}body.toque.anda #mira{padding:0 14px 0 11px;gap:6px;font-size:14px}}
+/* aviso de quem ainda não andou: para que serve cada lado da tela */
+#lados{position:absolute;inset:0;opacity:0;transition:opacity .45s;font-size:clamp(14px,2.2vmin,17px);font-weight:600;line-height:1.3;text-align:center;text-shadow:0 1px 4px #000,0 0 2px #0009}
+#lados.on{opacity:1}
+#lados::before{content:"";position:absolute;left:calc(50% - 2px);top:max(14px,calc(var(--ay) - var(--an)/2 - 60px));bottom:14px;width:4px;border-radius:4px;background:repeating-linear-gradient(#fff 0 10px,#101214c9 10px 20px);box-shadow:0 0 0 1px #1012145c}
+#lados>div{position:absolute;display:grid;place-content:center;justify-items:center;gap:7px;transform:translate(-50%,-50%)}
+#lados .e{left:var(--ax);top:var(--ay);width:var(--an);height:var(--an);border-radius:50%;border:2.5px solid #9fb0c2;background:#1f2b3859}
+#lados .d{left:var(--cx);top:var(--cy);width:150px;gap:9px}
+#lados .e i{width:calc(var(--an)*.36);height:calc(var(--an)*.36);border-radius:50%;background:#8fa2b6}
+#lados svg{width:64px;height:30px;stroke-width:2.2;filter:drop-shadow(0 1px 3px #000)}
+#lados b{position:absolute;left:50%;bottom:calc(100% + 11px);transform:translateX(-50%);padding:5px 13px;border-radius:99px;white-space:nowrap;text-shadow:none;background:#0f2a1fe6;color:#45d483}
+#lados .d b{position:static;transform:none;background:#10253ce6;color:#74b8ff}
 #mira{display:none}
 body.anda #mira{display:flex;width:auto;padding:0 18px 0 14px;gap:8px;align-items:center;border-radius:99px;background:var(--mf);color:var(--ink);font-weight:600;white-space:nowrap}
 body.anda #ef,body.anda #esq,body.anda #dir,body.anda #pulo,body.anda #cam{display:none}body.anda #forca{opacity:0;pointer-events:none!important}
 #passo{position:absolute;right:calc(var(--gr) + var(--fw) + 24px);bottom:calc(var(--gb) + 14px);text-align:center;white-space:nowrap;font-size:14px;font-weight:600;text-shadow:0 1px 4px #000;opacity:0;transition:opacity .4s}#passo.on{opacity:.92}
-#passo.dedo{right:calc(var(--gr) + var(--fw) + max(14px,11% - var(--an)/2));width:var(--an);bottom:max(calc(var(--gb) + 6px),calc(18.3% - var(--an)/2));height:var(--an);display:grid;place-items:center;font-size:13px;line-height:1.3;border:2px dashed #f3efe68c;border-radius:50%}
 #passo kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;margin:0 2px;border-radius:7px;background:var(--pn);border:1px solid var(--li);font:inherit;text-shadow:none}
 </style>
 </head>
@@ -162,17 +183,19 @@ body.anda #ef,body.anda #esq,body.anda #dir,body.anda #pulo,body.anda #cam{displ
   <div id="msg" role="status"></div>
   <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""></div></div>
   <div id="pad" aria-hidden="true"><i></i></div>
-  <div id="passo" aria-hidden="true"></div>
+  <div id="passo" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar pela sala</div>
+  <div id="lados" aria-hidden="true"><div class="e"><b>Movimentação</b><i></i><span>Deslize<br>para andar</span></div><div class="d"><b>Câmera</b><svg viewBox="0 0 64 30"><path d="M4 15h56M12 7l-8 8 8 8M52 7l8 8-8 8"/></svg><span>Deslize para<br>mirar e olhar</span></div></div>
   <div id="ctl">
     <div id="ef" title="Efeito: onde o taco bate na bola branca" role="img" aria-label="Efeito na bola branca"><i></i></div>
-    <div class="bt">
+    <div class="bt"><span class="gp">
       <button id="mira" title="Voltar à mira (espaço)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><path d="M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5"/></svg><span>Voltar à mira</span></button>
       <button id="esq" aria-label="Ajuste fino para a esquerda" title="Ajuste fino"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button id="dir" aria-label="Ajuste fino para a direita" title="Ajuste fino"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </span><span class="gp">
       <button id="pulo" aria-pressed="false" aria-label="Salto: passar por cima de outra bola" title="Salto (P)"><svg viewBox="0 0 24 24"><path d="M3.5 17C6 5.5 14.5 5.5 18 13M18.7 8.6L18 13l-4.2-1.3"/><circle cx="11" cy="17" r="2.7"/></svg></button>
       <button id="cam" aria-label="Trocar câmera" title="Trocar câmera (C)"><svg viewBox="0 0 24 24"><path d="M4 7h10v10H4zM14 11l6-3.5v9L14 13"/></svg></button>
       <button id="abre" aria-label="Abrir menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/></svg></button>
-    </div>
+    </span></div>
   </div>
   <div id="forca" title="Puxe para baixo e solte"><div class="t"><div class="f"></div><div class="k"></div></div><p>Força</p></div>
 </div>
@@ -226,7 +249,7 @@ body.anda #ef,body.anda #esq,body.anda #dir,body.anda #pulo,body.anda #cam{displ
     <fieldset><legend>Música do ambiente</legend><div class="seg">
       <label class="mu"><input type="checkbox" id="mus" checked><span>Música</span></label>
       <input type="range" id="vmus" min="0" max="100" step="5" value="60" aria-label="Volume da música"></div></fieldset></div>
-  <div class="pp" id="pajuda" hidden><ul><li>Arraste na tela para mirar. Puxe a barra de força para baixo e solte.</li><li>Toque na bola branca do canto para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, P salta, C troca a câmera, M liga e desliga a música.</li><li>Para andar pela sala, use W, A, S e D no teclado. No celular e no tablet, deslize o polegar no canto de baixo, ao lado da barra de força. Arraste a tela para olhar em volta e toque em Voltar à mira, ou aperte espaço, para jogar.</li><li>Cada ambiente tem a própria música. Em Ajustes você liga, desliga e muda o volume.</li><li>Sete tacos ganham força a cada bola que você mata. O Brasa Negra solta fumaça e, nos níveis 6 e 7, pega fogo. O Trovão solta faíscas e, nos níveis 6 e 7, dispara raios na mesa. Na Raiz Viva, raízes enrolam no taco e, nos níveis 6 e 7, ele floresce. No Feitiço, as runas acendem e, nos níveis 6 e 7, abrem-se círculos mágicos. No Paladino, a luz desperta e, nos níveis 6 e 7, abrem-se asas. No Hacker, o código toma o taco e, nos níveis 6 e 7, o cadeado se abre. Na Ruína Carmesim, abre-se um olho por bola e, nos níveis 6 e 7, surge o eclipse.</li><li id="versao">Versão 43</li></ul></div>
+  <div class="pp" id="pajuda" hidden><ul><li>Para mirar, arraste com o mouse. No celular e no tablet, deslize o lado direito da tela. Depois, puxe a barra de força para baixo e solte.</li><li>Toque na bola branca grande, ao lado dos botões, para dar efeito.</li><li>Para passar por cima de uma bola, toque no botão de salto. A força decide a distância, e a mira mostra o arco.</li><li>No teclado: setas miram, segure espaço para dar força, P salta, C troca a câmera, M liga e desliga a música.</li><li>Para andar pela sala no celular e no tablet, deslize o polegar no lado esquerdo da tela: o analógico aparece debaixo dele. O lado direito vira a câmera. No computador, use W, A, S e D e arraste com o mouse para olhar em volta. Toque em Voltar à mira, ou aperte espaço, para jogar.</li><li>Cada ambiente tem a própria música. Em Ajustes você liga, desliga e muda o volume.</li><li>Sete tacos ganham força a cada bola que você mata. O Brasa Negra solta fumaça e, nos níveis 6 e 7, pega fogo. O Trovão solta faíscas e, nos níveis 6 e 7, dispara raios na mesa. Na Raiz Viva, raízes enrolam no taco e, nos níveis 6 e 7, ele floresce. No Feitiço, as runas acendem e, nos níveis 6 e 7, abrem-se círculos mágicos. No Paladino, a luz desperta e, nos níveis 6 e 7, abrem-se asas. No Hacker, o código toma o taco e, nos níveis 6 e 7, o cadeado se abre. Na Ruína Carmesim, abre-se um olho por bola e, nos níveis 6 e 7, surge o eclipse.</li><li id="versao">Versão 44</li></ul></div>
   <p id="tinst" role="status"></p>
 </section>
 <section id="fim" hidden><h2></h2><p></p><div class="go"><button class="s" id="fmenu">Menu</button><button id="fjoga">Jogar de novo</button></div></section>
@@ -4654,7 +4677,7 @@ function levanta(){
   const alto=cam.p>1.2,y=alto?ang:cam.yaw,dx=-Math.cos(y),dz=-Math.sin(y),X=camera.position.x,Z=camera.position.z;let x=alto?balls[0].x:X,z=alto?balls[0].z:Z,s=0;
   while(folga(x,z)<CORPO&&s<3.4){x+=dx*.03;z+=dz*.03;s+=.03}if(folga(x,z)<CORPO)[x,z]=perto(X,Z);
   pe.n=(pe.n||0)+1;Object.assign(pe,{on:true,x,z,vx:0,vz:0,yaw:y,p:cl(alto?.42:cam.p,.05,.6),sala:montada,pr0:pr});if(pe.pr+.5<pr)nitidez(pe.pr+.5);ambientes.fora(montada);rotulo();document.body.classList.add('anda');dicaPasso(false);
-  if(!P.andou){P.andou=1;grava();if(fase==='mirar'&&humano()){fala(matchMedia('(pointer:coarse)').matches?'Arraste a tela para olhar em volta. Toque em “Voltar à mira” para jogar.':'Arraste com o mouse para olhar em volta. Aperte espaço para voltar à mira.');pe.av=$('msg').textContent}}
+  const tq=telaT();if(tq?!P.lados:!P.andou){P.andou=1;if(tq)P.lados=1;grava();if(fase==='mirar'&&humano()){fala(tq?'O lado direito da tela vira a câmera. Toque em “Voltar à mira” para jogar.':'Arraste com o mouse para olhar em volta. Aperte espaço para voltar à mira.');pe.av=$('msg').textContent}}
 }
 // de perto, alguns móveis pesam mais para desenhar: se o aparelho precisar baixar a nitidez andando, a mira volta com a nitidez de antes
 const nitidez=v=>{if(v&&v!==pr){pr=v;tela()}lento=.016;nq=0};
@@ -4669,12 +4692,23 @@ function passeia(dt){
   const n=Math.max(1,Math.ceil(hy(pe.vx,pe.vz)*dt/.02)),h=dt/n;for(let i=0;i<n;i++){const a={x:pe.x+pe.vx*h,z:pe.z+pe.vz*h};if(!encosta(a))break;pe.x=a.x;pe.z=a.z}
   pe.vx=(pe.x-x0)/dt;pe.vz=(pe.z-z0)/dt;const v=hy(pe.vx,pe.vz);if(v>V){pe.vx*=V/v;pe.vz*=V/v}pe.andou+=Math.min(v,V)*dt;pe.v=v;
 }
-/* analógico: só para o dedo e a caneta, no canto de baixo, ao lado da força. O mouse continua mirando normalmente */
-const pad=$('pad'),movePad=e=>{const r=pad.offsetWidth*.32;let x=(e.clientX-pe.ox)/r,y=(e.clientY-pe.oy)/r;const l=hy(x,y);if(l>1){x/=l;y/=l}const m=Math.min(1,l),f=m<.16?0:(m-.16)/.84/(m||1);if(f)pe.toque=false;pe.jx=x*f;pe.jy=-y*f;pad.firstChild.style.transform=`translate(${x*r}px,${y*r}px)`},
-  pegaPad=e=>{if(e.pointerType==='mouse'||pe.id!==null||!podeAndar())return false;if(pode()&&g.mao&&!pe.on){const p=noPano(e),o=balls[0];if(p&&hy(p.x-o.x,p.z-o.z)<.1)return false}const r=pad.getBoundingClientRect();if(!r.width||hy(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)>r.width*.56)return false;pe.id=e.pointerId;pe.ox=e.clientX;pe.oy=e.clientY;pad.firstChild.style.transform='';pad.classList.add('on');dicaPasso(false);pe.toque=true;return true},
-  soltaPad=e=>{pe.id=null;pe.jx=pe.jy=0;pad.classList.remove('on');if(e&&e.type==='pointerup'&&pe.toque&&!pe.on&&vista==='topo'&&pode()){const p=noPano(e),o=balls[0];if(p&&hy(p.x-o.x,p.z-o.z)>.03)ang=Math.atan2(p.z-o.z,p.x-o.x)}},olha=(dx,dy,e)=>{const k=e.pointerType==='mouse'?.0034:.0052;pe.yaw+=dx*k;pe.p=cl(pe.p+dy*k*.85,-.8,1.2)};
-// quem nunca andou vê um aviso curto no começo da partida
-let tPasso=0;function dicaPasso(on){clearTimeout(tPasso);const q=$('passo');if(!on||P.andou||!podeAndar()){q.className=q.className.replace('on','');return}const t=matchMedia('(pointer:coarse)').matches;q.className=(t?'dedo ':'')+'on';q.innerHTML=t?'<span>Deslize aqui<br>para andar</span>':'<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar pela sala';tPasso=setTimeout(()=>dicaPasso(false),7000)}
+/* telas de toque: a metade esquerda anda, com o analógico debaixo do dedo, e a direita vira a câmera, que na sua vez é a mira. O mouse e o teclado continuam como sempre */
+const mqT=matchMedia('(pointer:coarse)'),vesteT=()=>document.body.classList.toggle('toque',mqT.matches),telaT=()=>document.body.classList.contains('toque');vesteT();if(mqT.addEventListener)mqT.addEventListener('change',vesteT);
+const pad=$('pad'),dedo=e=>e.pointerType!=='mouse',raioP=()=>Math.min(pad.offsetWidth*.32,68),
+  poePad=()=>{pad.style.transform=`translate(${pe.ox-pad.offsetLeft-pad.offsetWidth/2}px,${pe.oy-pad.offsetTop-pad.offsetHeight/2}px)`},
+  movePad=e=>{const r=raioP();let x=(e.clientX-pe.ox)/r,y=(e.clientY-pe.oy)/r,l=hy(x,y);pe.px=e.clientX;pe.py=e.clientY;
+    if(l>1.3){const k=1-1.3/l;pe.ox+=x*k*r;pe.oy+=y*k*r;x*=1-k;y*=1-k;l=1.3;poePad()} // dedo longe: o círculo vai atrás dele, e a volta responde na hora
+    if(l>1){x/=l;y/=l}const m=Math.min(1,l),f=m<(pe.on||!pe.toque?.16:.32)?0:(m-.16)/.84/(m||1);if(f)pe.toque=false;pe.jx=x*f;pe.jy=-y*f;pad.firstChild.style.transform=`translate(${x*r}px,${y*r}px)`},
+  // na bola branca, com ela na mão, o dedo continua arrastando a bola
+  naBola=e=>{if(!pode()||!g.mao||pe.on)return false;const p=noPano(e),o=balls[0];return!!p&&hy(p.x-o.x,p.z-o.z)<.1},
+  // de cima, na sua vez, a tela toda aponta a mira; para andar dali, o dedo sai do canto esquerdo de baixo
+  ladoP=e=>{if(!dedo(e)||!podeAndar()||naBola(e))return false;if(vista==='topo'&&!pe.on&&pode()){const r=pad.offsetWidth*.34;return hy(e.clientX-$('msg').offsetLeft-r,e.clientY-innerHeight+r+8)<r}return e.clientX<innerWidth/2},
+  pegaPad=e=>{if(pe.id!==null)return;pe.id=e.pointerId;pe.ox=pe.px=e.clientX;pe.oy=pe.py=e.clientY;poePad();pad.firstChild.style.transform='';pad.classList.add('on');pe.toque=true},
+  soltaPad=e=>{pe.id=null;pe.jx=pe.jy=0;pad.classList.remove('on');if(e&&e.type==='pointerup'&&pe.toque&&!pe.on&&vista==='topo'&&pode()){const p=noPano(e),o=balls[0];if(p&&hy(p.x-o.x,p.z-o.z)>.03)ang=Math.atan2(p.z-o.z,p.x-o.x)}},
+  // enquanto as bolas rolam e na vez do outro, o lado direito gira a câmera em volta da mesa; depois de solta, ela volta devagar
+  giro={y:0,p:0,s:0},olha=(dx,dy,e)=>{const k=e.pointerType==='mouse'?.0034:.0052;pe.yaw+=dx*k;pe.p=cl(pe.p+dy*k*.85,-.8,1.2)};
+// quem nunca andou vê um aviso curto no começo da partida. Nas telas de toque, ele mostra para que serve cada lado
+let tPasso=0;function dicaPasso(on,ms){clearTimeout(tPasso);const t=telaT();if(!on||(t?P.lados:P.andou)||!podeAndar()){for(const i of['lados','passo'])$(i).classList.remove('on');return}$(t?'lados':'passo').classList.add('on');tPasso=setTimeout(()=>dicaPasso(false),ms||(t?9000:7000))}
 // alguns aparelhos engolem o clique logo depois de um arrasto: se ele não vier, o toque vale do mesmo jeito
 $('mira').onclick=()=>senta();$('mira').addEventListener('pointerup',()=>{const n=pe.n;setTimeout(()=>{if(pe.n===n)senta()},350)});
 /* ---------- controles ---------- */
@@ -4688,13 +4722,18 @@ f.addEventListener('pointerup',fim);f.addEventListener('pointercancel',fim)}
 {const q=$('ef');let on=false;const mv=e=>{const r=q.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;const l=hy(x,y)/.72;if(l>1){x/=l;y/=l}ef=[x/.72*LIM,y/.72*LIM];if(hy(...ef)<.05)ef=[0,0];mostraEf()};
 q.addEventListener('pointerdown',e=>{on=true;q.setPointerCapture(e.pointerId);mv(e)});q.addEventListener('pointermove',e=>on&&mv(e));q.addEventListener('pointerup',()=>on=false);q.addEventListener('pointercancel',()=>on=false);q.addEventListener('dblclick',()=>{ef=[0,0];mostraEf()})}
 for(const[i,k]of[['esq','ArrowLeft'],['dir','ArrowRight']]){const b=$(i);b.addEventListener('pointerdown',()=>tecla[k]=1e-4);for(const e of['pointerup','pointerleave','pointercancel'])b.addEventListener(e,()=>delete tecla[k])}
-const cv=$('c'),ray=new T.Raycaster(),pl=new T.Plane(new T.Vector3(0,1,0),-R),v3=new T.Vector3(),pts=new Map();let arr=null,pin=0;
+const cv=$('c'),ray=new T.Raycaster(),pl=new T.Plane(new T.Vector3(0,1,0),-R),v3=new T.Vector3(),pts=new Map();let arr=null,pin=0,ini=null;
 const noPano=e=>{ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},camera);return ray.ray.intersectPlane(pl,v3)};
-cv.addEventListener('pointerdown',e=>{audio();if(emCine()){pula();return}cv.setPointerCapture(e.pointerId);if(pegaPad(e))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pe.on){arr=null;return}if(pts.size===2){arr=null;const[a,b]=[...pts.values()];pin=hy(a[0]-b[0],a[1]-b[1]);return}
+// dois dedos juntos durante a mira, mesmo em cima da linha do meio, aproximam e afastam
+const pinca=e=>{const i=ini;ini={id:e.pointerId,x:e.clientX,t:e.timeStamp};if(!dedo(e)||pe.on||!i||i.id===e.pointerId||e.timeStamp-i.t>280||Math.abs(e.clientX-i.x)>innerWidth*.4)return false;
+  if(pe.id===i.id&&pe.toque){soltaPad();pts.set(i.id,[pe.px,pe.py])}if(pts.size!==1||!pts.has(i.id))return false;pts.set(e.pointerId,[e.clientX,e.clientY]);arr=null;const[a,b]=[...pts.values()];pin=hy(a[0]-b[0],a[1]-b[1]);return true};
+cv.addEventListener('pointerdown',e=>{audio();if(emCine()){pula();return}cv.setPointerCapture(e.pointerId);if($('lados').classList.contains('on'))dicaPasso(true,900);if(pinca(e))return;
+  if(ladoP(e)){pegaPad(e);return} // com o analógico em uso, outro dedo desse lado não faz nada
+  pts.set(e.pointerId,[e.clientX,e.clientY]);if(pe.on){arr=null;return}if(pts.size===2){arr=null;const[a,b]=[...pts.values()];pin=hy(a[0]-b[0],a[1]-b[1]);return}
   arr='gira';if(!pode())return;const p=noPano(e),o=balls[0];if(p&&g.mao&&hy(p.x-o.x,p.z-o.z)<(e.pointerType==='touch'?.1:.06))arr='bola';else if(vista==='topo'){arr='aponta';if(p)ang=Math.atan2(p.z-o.z,p.x-o.x)}});
-cv.addEventListener('pointermove',e=>{if(e.pointerId===pe.id){movePad(e);return}const l=pts.get(e.pointerId);if(!l)return;const dx=e.clientX-l[0],dy=e.clientY-l[1];pts.set(e.pointerId,[e.clientX,e.clientY]);if(pe.on){arr=null;olha(dx,dy,e);return}
+cv.addEventListener('pointermove',e=>{if(e.pointerId===pe.id){movePad(e);return}const l=pts.get(e.pointerId);if(!l)return;const dx=e.clientX-l[0],dy=e.clientY-l[1];pts.set(e.pointerId,[e.clientX,e.clientY]);if(pe.on){arr=null;if(pts.keys().next().value===e.pointerId)olha(dx,dy,e);return}
   if(pts.size===2){const[a,b]=[...pts.values()],d=hy(a[0]-b[0],a[1]-b[1]);zoom=cl(zoom*pin/d,.55,1.7);pin=d;return}
-  if(!pode())return;const o=balls[0];
+  if(!pode()){if(dedo(e)&&arr==='gira'&&vista!=='topo'){giro.y+=dx*.0046;giro.p=cl(giro.p+dy*.0036,-.5,.6);giro.s=1.1}return}const o=balls[0];
   if(arr==='bola'){const p=noPano(e);if(p){const x=cl(p.x,-A+R,g.mao==='cozinha'?-A/2:A-R),z=cl(p.z,-B+R,B-R);if(vaga(balls,x,z,g.mao)){o.x=x;o.z=z;if(g.saida)ang=Math.atan2(-z,A/2-x)}}}
   else if(arr==='aponta'){const p=noPano(e);if(p&&hy(p.x-o.x,p.z-o.z)>.03)ang=Math.atan2(p.z-o.z,p.x-o.x)}
   else if(arr==='gira'){ang+=dx*.0032*cl(Math.abs(dx)/7,.12,1);pit=cl(pit+dy*.0035,.13,1.15)}});
@@ -4745,7 +4784,8 @@ function filma(dt,ja){
     if(foco==='taco'&&!$('pvisu').hidden){Object.assign(t,{yaw:-PI/2+Math.sin(performance.now()*.0003)*.45,p:.62,d:Math.max(1.15,.86/(tf*asp*(e?(W-q.right)/W:1))),x:-.1,y:0,z:.3});ky=4;yMenu=cam.yaw}}
   else if(vista==='topo'){const e=.2,m=W<=700||H<=520;t=po?{yaw:0,d:Math.max((B+e)/(tf*asp*(W-(m?56:150))/W),(A+e)/(tf*(H-(m?164:230))/H)),ox:m?22:40,oy:m?-20:-20}:{yaw:-PI/2,d:Math.max((A+e)/(tf*asp*(W-(m?150:250))/W),(B+e)/(tf*(H-(m?66:150))/H)),ox:m?64:104,oy:m?20:18};t.d*=zoom;t.p=1.55;t.x=t.z=t.y=0}
   else if((fase==='mirar'&&humano())||fase==='tacada'&&humano()||(fase==='rolar'&&tRol<.28&&humano())){const q=fase==='mirar'?o:cam.o||o;if(fase==='mirar')cam.o={x:o.x,z:o.z};const m=g.mao&&arr!=='gira'?Math.max(pit,.55):pit;t=salto?{yaw:ang-(po?.42:.6),p:Math.max(m,.4),d:(po?1.75:1.35)*zoom,x:q.x+Math.cos(ang)*.38,y:.05,z:q.z+Math.sin(ang)*.38,ox:0,oy:0}:{yaw:ang,p:m,d:(po?1.55:1.2)*zoom,x:q.x+Math.cos(ang)*.4,y:.04,z:q.z+Math.sin(ang)*.4,ox:0,oy:0};ky=arr==='gira'||tecla.ArrowLeft||tecla.ArrowRight?22:7}
-  else t=geral(g.modo==='rede'&&!humano()?yFix:ang),kv=ky=2.6;
+  else{t=geral(g.modo==='rede'&&!humano()?yFix:ang);kv=ky=2.6;if(giro.y||giro.p){t.yaw+=giro.y;t.p=cl(t.p+giro.p,.42,1.35);if(giro.s>.9){ky=14;kv=8}}}
+  if((giro.y||giro.p)&&!(pts.size&&!pode()&&arr==='gira')&&(giro.s-=dt)<0){const k=Math.exp(-dt*(pode()?9:1.5));giro.y*=k;giro.p*=k;if(Math.abs(giro.y)+Math.abs(giro.p)<.003)giro.y=giro.p=0}
   const k=ja?1:1-Math.exp(-dt*kv),q=ja?1:1-Math.exp(-dt*ky),dy=Math.atan2(Math.sin(t.yaw-cam.yaw),Math.cos(t.yaw-cam.yaw));
   cam.yaw+=dy*q;for(const i of['p','d','x','y','z','ox','oy'])cam[i]+=(t[i]-cam[i])*k;
   const c=Math.cos(cam.p)*cam.d,ax=-Math.cos(cam.yaw),az=-Math.sin(cam.yaw);const yc=cam.y+Math.sin(cam.p)*cam.d;camera.position.set(cam.x+ax*c,yc+Math.max(0,ambientes.passa(cam.x,cam.y,cam.z,ax,az,c)-yc)*(1-pe.w),cam.z+az*c);camera.lookAt(cam.x,cam.y,cam.z);
