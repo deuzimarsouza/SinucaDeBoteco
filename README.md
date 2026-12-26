@@ -146,6 +146,17 @@ Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda 
 
 Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. Em dupla, no mesmo aparelho, cada jogador também tem o seu.
 
+## Mesas
+
+As quatro têm o mesmo tamanho, as mesmas bocas e a mesma física. Muda só o acabamento:
+
+- **Salão:** nogueira com filetes de latão, pontos de madrepérola e caçapas de couro costurado, com bolsa de tiras de couro. Os pés são dois blocos de lâminas de madeira, com um filete de latão junto do chão.
+- **Clube:** mogno com molduras, almofadas, rosetas e seis pés torneados. As caçapas têm arco de latão parafusado e rede de cordão de algodão.
+- **Cobertura:** mármore branco com veios, casco branco laqueado, aro de aço escovado e bolsa de couro preto.
+- **Boteco:** cerejeira com cantoneiras de alumínio parafusadas, fita de borracha, rede de náilon, caixa de fichas e visor das bolas.
+
+O pano tem trama e pelo de lã que aparecem de perto. As tabelas têm quina de verdade, e a sombra delas cai no pano. Há umas marcas bem fracas de giz e de uso, mais visíveis no Boteco.
+
 ## Música
 
 Cada ambiente tem a própria música, instrumental e suave, composta para o jogo:
@@ -244,7 +255,7 @@ O botão do salto inclina o taco e faz a bola branca voar por cima das outras. A
 
 ## Bolas nas caçapas
 
-Cada bola que cai fica visível na caçapa, empilhada com as outras, até começar outra partida. Cabem 9 em cada uma; depois disso, a mais antiga dá lugar à nova. A branca sai quando volta para o jogo.
+A bola rola pela borda do pano, bate no fundo da boca e cai na rede ou na bolsa, que cede com o peso. Tacada forte bate mais alto; tacada fraca só escorrega pela borda. Ela se encaixa entre as outras e fica visível na caçapa até começar outra partida. Cabem 9 em cada uma; depois disso, a mais antiga dá lugar à nova. A branca sai quando volta para o jogo.
 
 ## Cenas de câmera
 
