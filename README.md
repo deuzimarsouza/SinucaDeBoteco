@@ -189,6 +189,8 @@ Os pintores, os torneios e o clube foram inventados. O contorno dos países e o 
 - **Abajur:** cúpula de linho acesa por dentro, coluna de mármore preto e detalhes de latão.
 - **Eucalipto:** as folhas novas ficam nas pontas e as maduras, perto do vaso. Os galhos balançam de leve, mais na ponta do que na base.
 - **Telescópio:** luneta de esmalte claro e latão, com buscadora, focalizador, ocular e tripé de madeira com bandeja.
+- **Ar-condicionado:** aparelho de parede branco, com faixa de vidro preto, visor de temperatura e aleta entreaberta. É só decoração: não faz barulho nem muda o jogo.
+- **Porta:** folha de nogueira com batente fino de alumínio preto e fechadura digital com teclado aceso, leitor de digital e maçaneta reta. Fica sempre fechada.
 
 Para ver a Cobertura em outra hora sem mexer no relógio, abra o jogo no navegador com `?hora=21:30` no fim do endereço (troque pela hora que quiser). Isso muda só o que aparece para você.
 
