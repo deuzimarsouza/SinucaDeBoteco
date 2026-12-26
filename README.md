@@ -179,7 +179,7 @@ Os pintores, os torneios e o clube foram inventados. O contorno dos países e o 
 - **Céu:** a cor muda aos poucos do amanhecer ao entardecer, com nuvens iluminadas pelo sol. À noite aparecem milhares de estrelas e a Via Láctea na posição daquele momento, e a lua com a fase do dia.
 - **Cidade:** prédios com janelas e varandas, ruas e árvores. À noite, as janelas acendem e apagam conforme a hora.
 - **Névoa:** cobre as ruas e a base dos prédios até bem perto da Cobertura, e os andares altos ficam para fora. Tem volume: bancos mais densos e aberturas deslizam devagar com o vento, com luz do céu e do sol, sombra dos prédios e, à noite, o brilho dos postes. É mais densa no começo da manhã e mais leve perto do meio-dia. Os prédios além de uns 660 metros nem são desenhados, para o jogo ficar mais leve.
-- **Luz da sala:** de dia, o sol entra, anda pelo piso e chega na mesa de sinuca, e as lâmpadas ficam apagadas. Quando escurece, elas acendem devagar. A luminária da mesa fica sempre acesa.
+- **Luz da sala:** de dia, o sol entra, anda pelo piso e chega na mesa de sinuca, e as lâmpadas ficam apagadas. Quando escurece, elas acendem devagar. O lustre da mesa faz o mesmo: apagado de dia, quando a mesa recebe a claridade das janelas, e aceso à noite.
 - **Vidros:** à noite, com a sala acesa, o vidro reflete a sala e encobre parte da vista. De dia, o reflexo quase some.
 - **Sofá:** estofado de linho com três almofadas (veludo, cotelê e lã trançada) e uma manta de espinha de peixe com franja. Cada peça se apoia na outra, com as dobras de um tecido de verdade.
 - **Mesinha:** tampo redondo e base ripada de nogueira, com jarra de água, dois copos com gelo e um livro. A água e o vidro entortam a imagem do que está atrás.
@@ -192,6 +192,8 @@ Os pintores, os torneios e o clube foram inventados. O contorno dos países e o 
 - **Ar-condicionado:** aparelho de parede branco, com faixa de vidro preto, visor de temperatura e aleta entreaberta. É só decoração: não faz barulho nem muda o jogo.
 - **Porta:** folha de nogueira com batente fino de alumínio preto e fechadura digital com teclado aceso, leitor de digital e maçaneta reta. Fica sempre fechada.
 - **Cortinas:** linho leve, preso por rodízios num trilho junto do teto. As dobras saíram de uma simulação de pano, com barra e laterais costuradas. De dia a claridade atravessa o tecido e se adivinham os prédios atrás dele; à noite ele fica mais fechado. O pano balança devagar, mais na barra e na ponta solta, e um pouco mais na cortina ao lado do ar-condicionado. Com movimento reduzido ativado no aparelho, ele fica parado.
+- **Lustre:** dois anéis ovais de alumínio dourado escovado, com difusor de acrílico leitoso. Cada anel fica preso por quatro cabos de aço, com travas nas duas pontas, a uma canopla no teto, de onde também sai o fio de energia.
+- **Plantas:** duas estrelítzias de folha larga e duas plantas de folha em fita, em jarros de cerâmica com pratinho. As folhas têm nervuras em relevo, algum rasgo e alguma ponta seca, e deixam passar um pouco da luz da janela. Elas balançam bem de leve; com movimento reduzido ativado no aparelho, ficam paradas. Os jarros claros são canelados, com esmalte salpicado; os escuros são de barro rústico, com a boca esmaltada. Seixos cobrem a terra e a base dos caules.
 
 Para ver a Cobertura em outra hora sem mexer no relógio, abra o jogo no navegador com `?hora=21:30` no fim do endereço (troque pela hora que quiser). Isso muda só o que aparece para você.
 
