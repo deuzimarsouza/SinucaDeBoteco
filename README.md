@@ -23,8 +23,28 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Andar pela sala | Deslize o polegar no lado esquerdo da tela | W, A, S e D |
 | Olhar em volta, andando | Deslize o lado direito da tela, ou arraste com o mouse | Setas |
 | Voltar à mira, depois de andar | Botão **Voltar à mira** | Espaço |
-| Ligar e desligar a música | **Ajustes > Música** | M |
-| Abrir o menu | Botão do menu | Esc |
+| Ligar e desligar a música | **Ajustes > Música da sala** | M |
+| Pausar | Botão de pausa, no canto de cima | Esc |
+
+## Menu
+
+Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco.
+
+- **Menu principal:** contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Como jogar** e **Instalar**.
+- **Antes de começar:** você escolhe a sala, a dificuldade, as bolas, o pano e o taco. As fotos das salas mostram o pano e as bolas escolhidos.
+- **Pausa:** traz só o que vale durante o jogo.
+
+| Modo | Opções da pausa |
+| --- | --- |
+| Contra o computador e dois jogadores | Continuar, reiniciar a partida ou desistir dela |
+| Treino | Continuar, reiniciar o treino ou sair dele |
+| Online | Continuar, desistir da partida ou sair da sala |
+
+A sala, o pano e as bolas não mudam no meio da partida nem do treino. O taco pode ser trocado a qualquer hora. Para mudar de sala, termine a partida ou desista dela e toque em **Trocar de sala** no resultado. No treino, saia e comece outro.
+
+Quem desiste dá a vitória ao outro lado. No online, os dois continuam na sala e podem jogar de novo. O jogo pergunta antes de encerrar uma partida em andamento.
+
+No teclado, as setas navegam, Enter escolhe e Esc volta. No Android, o botão Voltar do aparelho faz o mesmo que o Voltar do menu.
 
 ## Carregamento
 
@@ -56,7 +76,7 @@ Dá para sair da mesa e passear pelos quatro ambientes, em primeira pessoa e sem
 
 ## Instalar como aplicativo
 
-Abra o endereço do jogo e toque em **Instalar o jogo** no menu.
+Abra o endereço do jogo e toque em **Instalar** no menu principal.
 
 | Aparelho | Como instala |
 | --- | --- |
@@ -69,34 +89,34 @@ Depois da primeira visita, o jogo abre sem internet. Só o modo online precisa d
 
 ## Tela cheia
 
-No celular, o jogo entra em tela cheia ao tocar em **Jogar** e esconde as barras de notificações e de navegação. Para ver as barras, deslize a partir da borda da tela. Para desligar, use **Ajustes > Tela cheia**. No computador a opção também existe, mas começa desligada.
+No celular, o jogo entra em tela cheia ao começar a partida e esconde as barras de notificações e de navegação. Para ver as barras, deslize a partir da borda da tela. Para desligar, use **Ajustes > Tela cheia**. No computador a opção também existe, mas começa desligada.
 
 No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela cheia, a opção não aparece; instalar o jogo na Tela de Início já esconde as barras do navegador.
 
 ## Jogar online
 
-1. No menu, escolha **Online**, escreva seu nome e toque em **Criar sala**.
+1. No menu, escolha **Online com um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e toque em **Abrir a sala**.
 2. Mande o convite por **WhatsApp** ou **Copiar convite**, ou dite o ID de 5 caracteres da sala.
-3. A outra pessoa abre o link, ou escolhe **Online** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
+3. A outra pessoa abre o link, ou escolhe **Online com um amigo** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no fim de **Ajuda**.
+Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no fim de **Como jogar**. Se um dos dois ainda estiver na versão 45, a partida funciona, mas desistir também fecha a sala.
 
 ## Modos
 
 - Contra o computador: fácil, médio ou difícil
 - Online, com convite por link ou ID de sala
-- Em dupla, no mesmo aparelho
+- Dois jogadores, no mesmo aparelho
 - Treino livre
 
-## Visual
+## Salas, pano e tacos
 
-Em **Visual**, no menu:
+Antes de começar uma partida, você escolhe:
 
-- **Mesa e salão:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade, que amanhece e anoitece junto com o relógio do aparelho) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
-- **Pano da mesa:** petróleo, verde, vinho ou grafite
-- **Seu taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
+- **Sala:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade, que amanhece e anoitece junto com o relógio do aparelho) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
+- **Pano:** petróleo, verde, vinho ou grafite
+- **Taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
 O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
 
@@ -163,7 +183,7 @@ Com ela, cada tacada solta uma onda de choque no pano, mais forte conforme o ní
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
-Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. Em dupla, no mesmo aparelho, cada jogador também tem o seu.
+Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. No modo de dois jogadores, cada um também tem o seu.
 
 ## Mesas
 
@@ -187,13 +207,13 @@ Cada ambiente tem a própria música, instrumental e suave, composta para o jogo
 | Cobertura | Luzes da cidade | Piano elétrico, guitarra limpa, harpa e uma batida leve |
 | Boteco | Fim de tarde no boteco | Bossa nova com dois violões, flauta, contrabaixo e ganzá |
 
-A música começa no primeiro toque na tela, porque os navegadores só liberam som depois disso. Ela troca junto com o ambiente e para quando o jogo sai da tela. Em **Ajustes > Música do ambiente** você liga, desliga e muda o volume; o botão **Som** cuida do barulho das bolas e do relógio do Clube.
+A música começa no primeiro toque na tela, porque os navegadores só liberam som depois disso. Ela troca junto com o ambiente e para quando o jogo sai da tela. Em **Ajustes** você liga, desliga e muda o volume; a chave **Sons do jogo** cuida do barulho das bolas e do relógio do Clube.
 
 Cada arquivo tem de 2 a 3 MB e só é baixado quando o ambiente aparece com a música ligada. As partes tocam em ordem variada, e cada música leva de 4 a 6 minutos para começar a se repetir.
 
 ## Relógio do Clube
 
-O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas e minutos nos ponteiros grandes, segundos no mostrador pequeno, dia do mês na janelinha e fase da lua no arco de cima. De perto dá para ouvir o tique-taque. Ele bate as horas cheias e dá uma badalada nas meias horas. Para deixar o relógio em silêncio, desligue **Ajustes > Som**.
+O relógio de pêndulo acompanha a hora do aparelho de quem está jogando: horas e minutos nos ponteiros grandes, segundos no mostrador pequeno, dia do mês na janelinha e fase da lua no arco de cima. De perto dá para ouvir o tique-taque. Ele bate as horas cheias e dá uma badalada nas meias horas. Para deixar o relógio em silêncio, desligue **Ajustes > Sons do jogo**.
 
 ## Globo, quadros e estante do Clube
 
@@ -256,7 +276,7 @@ As marcas das garrafas, as capas e os artistas dos discos foram inventados para 
 
 ## Bolas
 
-Em **Bolas**, no menu, escolha o jogo de bolas:
+Em **Bolas**, antes de começar, escolha o jogo de bolas:
 
 - **Numeradas:** lisas contra listradas, e a preta
 - **Vermelhas e amarelas:** 7 vermelhas contra 7 amarelas, e a preta
@@ -290,7 +310,7 @@ Quais tacadas contam:
 - **Rara:** de tabela, combinação, carambola, branca na tabela, dupla, salto perfeito ou saída de mestre.
 - **Lendária:** tripla, três tabelas ou várias dessas jogadas juntas.
 
-Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos**. Quem ativou a redução de movimento no aparelho vê só o nome da tacada.
+Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos nas tacadas**. Quem ativou a redução de movimento no aparelho vê só o nome da tacada.
 
 ## Sobre o código
 
