@@ -475,6 +475,53 @@ background:radial-gradient(80% 78% at 50% 50%,rgba(11,13,15,.92),rgba(11,13,15,.
 @media(max-width:700px),(max-height:520px){#voz{right:calc(var(--gr) + var(--lw) + 8px);gap:13px}#vozd{font-size:13px;padding:0 11px;gap:7px}#vozm{font-size:13px;padding:6px 11px;border-radius:11px}.vz{right:7px;top:7px;width:13px;height:12px}.jog.mic b{padding-right:18px}.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 20px)}}
 @media(max-width:640px){.acabou:not(.pausa) .vl{flex-direction:column-reverse;gap:8px}.acabou:not(.pausa) #vozd{width:var(--b);padding:0;justify-content:center}.acabou:not(.pausa) #vozd b{display:none}}
 @media(prefers-reduced-motion:reduce){#mic.liga i{animation-duration:2.4s}}
+/* ---------- controles ----------
+   Os desenhos dos botões só aparecem enquanto o controle está sendo usado; o mouse, o teclado e o toque trazem de volta a tela de sempre. */
+body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
+.ctrl,.ctrl *{cursor:none!important}
+.gl{display:inline-grid;place-items:center;flex:none;min-width:1.8em;height:1.8em;border-radius:99px;background:#1d2226;box-shadow:inset 0 0 0 1px #ffffff40;color:#f3efe6;font:700 .86em/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;text-shadow:none}
+.gl svg{width:1.3em;height:1.3em;stroke-width:2.2}.gA{color:#8bd64f}.gB{color:#ff6f61}.gX{color:#63b0ff}.gY{color:#ffcf4a}.gK{min-width:2.3em;border-radius:.55em}.gD,.gM{color:#dcd7cc}.gD svg{fill:currentColor;stroke:none}
+.gS{box-shadow:inset 0 0 0 1px #ffffff40,inset 0 0 0 .22em #1d2226,inset 0 0 0 .32em #ffffff4d}
+/* nos botões da partida, a letra fica na beira de cada um */
+.hg{display:none;position:absolute;right:-5px;bottom:-5px;font-size:10.500px;z-index:1;pointer-events:none}.ctrl .hg{display:grid}
+#abre .hg svg,#mic .hg svg{display:block;position:static;width:1.3em;height:1.3em}#ef .hg{right:-3px;bottom:-3px}#forca .hg{right:auto;left:50%;bottom:6px;transform:translateX(-50%)}.bt .hg{bottom:-9px;right:50%;transform:translateX(50%)}.anda #mira .hg{position:static;transform:none;font-size:12.500px;margin-left:-6px}.ctrl #mira>svg{display:none}
+.ctrl #lados,.ctrl #passo{opacity:0}
+#avc{position:fixed;z-index:7;left:50%;top:calc(var(--gt) + var(--b) + 14px);display:flex;align-items:center;gap:.65em;width:max-content;max-width:min(84%,38em);padding:.55em 1.15em .55em .8em;border-radius:1.5em;background:#14181bf5;box-shadow:inset 0 0 0 1px var(--li),0 12px 44px #000b;font-weight:600;font-size:clamp(14px,2vmin,24px);line-height:1.3;opacity:0;visibility:hidden;transform:translate(-50%,-14px) scale(.95);transition:opacity .2s,transform .36s cubic-bezier(.2,1.6,.4,1),visibility 0s .25s;pointer-events:none}
+#avc.alto{top:max(16px,calc(var(--it) + 8px))}#avc.vi{opacity:1;visibility:visible;transform:translateX(-50%);transition-delay:0s}#avc .gl{vertical-align:-.45em;margin:0 .15em}
+.gc{display:inline-flex;align-items:center;gap:.22em;flex:none}.gc svg{width:1.75em;height:1.75em;stroke-width:1.7}.gc b{font-weight:700}
+.jog .gc{display:none;position:absolute;right:11px;top:8px;font-size:12.500px;opacity:.78}.jog .gc b{font-size:1em;line-height:1.75em}.jog.gcv .gc{display:flex}.jog.gcv>b{padding-right:38px}
+/* lembrete dos botões, no começo das primeiras partidas. Ele fica do lado esquerdo, longe da bola branca e do taco */
+#lctl{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--e) + 22px);display:grid;grid-template-columns:auto auto;gap:.6em 1.3em;width:max-content;padding:.8em 1.2em .8em .95em;border-radius:1.3em;background:rgba(11,13,15,.78);font-weight:600;font-size:clamp(13px,1.95vmin,22px);line-height:1.2;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#lctl.on{opacity:1;visibility:inherit;transition-delay:0s}#lctl span{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}.anda #lctl{bottom:calc(var(--gb) + var(--b) + 26px)}
+/* tela Controles */
+#menu[data-t=ctl]{background-color:rgba(11,13,15,.8)}#menu[data-t=ctl] #teclas{opacity:0}
+#tl-ctl>.rola{width:min(100%,max(1120px,124vmin));flex:0 1 auto;min-height:0;padding-right:12px}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(16px,4vmin,54px)}.ce{display:grid;gap:clamp(9px,1.8vmin,24px);align-content:start}
+.cjs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vmin,18px)}
+.cj{position:relative;display:grid;align-content:start;justify-items:center;text-align:center;padding:clamp(8px,1.7vmin,24px) clamp(8px,1.2vmin,18px) clamp(8px,1.5vmin,20px);border-radius:clamp(12px,1.8vmin,24px);background:#ffffff0f;transition:background-color .3s}.cj.tem{background:#ffffff1c}
+.tc .cjs:focus .cj{box-shadow:0 0 0 2px #8ccbe280}.cj>b{font-weight:600;font-size:1.08em;margin-top:.5em}.cj>p{color:var(--mut);font-size:.9em;line-height:1.3;min-height:1.3em}.cj.tem>p{color:#9fd8a8}
+.pd{width:min(100%,clamp(120px,26vmin,340px));height:auto;stroke-width:1.5}.pd .cp{fill:#262c31;stroke:#ffffff40}.pd .bs_{fill:#15191c;stroke:#ffffff3d;stroke-width:1.2}.pd .fu{fill:#14181b;stroke:#ffffff2e;stroke-width:1.2}.pd [data-i]{fill:var(--mf);stroke:none;opacity:0}
+.pd text{fill:#f3efe6;stroke:none;font:700 7.500px "Hanken Grotesk",system-ui,sans-serif;text-anchor:middle}.pd .nj{font-size:15px;opacity:.34}.cj.tem .nj{opacity:1}.cj:not(.tem) .pd{opacity:.58}.cj:not(.tem) .cp{stroke-dasharray:4.500 4}
+.pd .pede[data-i]{animation:pedeA .5s ease-in-out infinite alternate}.pd .aL.pede,.pd .aR.pede{animation:pedeX .8s cubic-bezier(.5,0,.4,1) infinite}.pd .aL.py,.pd .aR.py{animation-name:pedeY}@keyframes pedeA{from{opacity:.12}to{opacity:1}}@keyframes pedeX{55%,85%{transform:translateX(7px)}}@keyframes pedeY{55%,85%{transform:translateY(7px)}}
+.cm{margin:0;display:grid;align-content:start}.cm>div{display:grid;grid-template-columns:clamp(78px,10.600vmin,152px) minmax(0,1fr);align-items:center;gap:.6em;min-height:clamp(32px,4.700vmin,84px);border-top:1px solid #ffffff17}.cm>div:first-child{border-top:0}.cm dt{display:flex;gap:.3em;font-size:1.06em}.cm dd{margin:0;line-height:1.25}
+.lin>#cacerta:not([hidden])+*{flex:1}.ac:disabled{opacity:.4;cursor:default}
+#ectl{grid-template-columns:auto minmax(0,1fr) auto}.gcs{display:flex;justify-content:flex-end;gap:.7em}.gcs .gc{opacity:.34;font-size:.86em}.gcs .gc.tem{opacity:1;color:#9fd8a8}.tkb .gc svg,.tkb .gc svg:first-child{width:1.75em;height:1.75em;color:inherit;transform:none!important}
+.i-ctl{transform-origin:50% 60%}:is(.q,.ap)>.i-ctl,.tc :focus>.i-ctl{animation:icC .5s linear}@keyframes icC{15%,55%{transform:rotate(-7deg) translateY(-1px)}35%,75%{transform:rotate(7deg) translateY(-1px)}}
+#teclas>span{display:flex;align-items:center}#teclas .gl{margin-right:.5em}.toque.ctrl #teclas{display:flex}
+/* o que está em foco, para quem usa o controle ou o teclado */
+.tc .sw:focus-within{padding-inline:12px;background:#ffffff1a;border-radius:var(--rc);border-color:#0000;box-shadow:0 0 0 2px #8ccbe2}.tc .sw:focus-within+.sw{border-color:#0000}.tc .salas label:focus-within{outline:3px solid #8ccbe2;outline-offset:3px}.tc .tkb:focus,.tc .vt:focus,.tc .util button:focus{box-shadow:0 0 0 2px #8ccbe2}
+/* teclado do jogo, quando é o controle que escreve */
+#tec{background:#101214fa}#tec button.fo{box-shadow:0 0 0 3px #8ccbe2;background:#ffffff38}#tec .p.fo{background:var(--mf)}#tec button.ap{transform:scale(.93)}#tec p em.so-c{display:flex;align-items:center;gap:.45em;font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}#tec p em.gl{font-size:12px;margin-left:.5em}
+@media(max-width:700px),(max-height:520px){.jog .gc{right:7px;top:4px;font-size:11px}.jog .gc b{display:none}.jog.gcv>b{padding-right:21px}#lctl{bottom:calc(var(--gb) + var(--e) + 16px);gap:.4em 1em;padding:.6em .95em}.toque #lctl{bottom:var(--gb)}.hg{font-size:9px}}
+@media(max-height:560px){#tl-ctl .cj{padding:7px 8px}.pd{width:min(100%,132px)}.cm>div{min-height:25px}.cm{font-size:13.500px}#tl-ctl .sw small{display:none}}
+@media(max-width:640px){#lctl{grid-template-columns:auto}}
+@media(max-width:700px){#avc{left:auto;right:calc(var(--gr) + var(--lw) + 10px);top:calc(var(--gt) + var(--b) + 20px);transform:translateY(-14px) scale(.95)}#avc.vi{transform:none}}
+@media(max-width:900px){body:not(.pausa) #avc.alto{left:auto;right:max(12px,var(--ir));transform:translateY(-14px) scale(.95)}body:not(.pausa) #avc.alto.vi{transform:none}}
+@media(max-aspect-ratio:1/1){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px),(max-height:560px){.toque.ctrl #teclas,.ctrl #teclas{display:none}}
+/* televisão e console: margem de segurança nas beiras e letras maiores, para ler do sofá */
+.tv{--il:3.2vw;--ir:3.2vw;--it:3.6vh;--ib:3.6vh}
+@media(min-width:1500px) and (min-height:840px){.tv #menu,.tv #fim,.tv #conf{--fp:22px;--lp:min(100%,66vmin)}.tv{--b:66px;--e:104px;--fw:74px;--lw:300px;--bo:27px;--kn:52px;--fh:min(46%,460px)}.tv .jog{padding:12px 18px 15px;border-radius:20px}.tv .jog b{font-size:23px}.tv .jog .gc{font-size:18px}.tv .jog.gcv>b{padding-right:56px}.tv .bolas{font-size:20px;gap:6px}.tv #msg span{font-size:22px;max-width:640px;padding:13px 22px;border-radius:20px}.tv .bt svg,.tv #abre svg{width:31px;height:31px}.tv #ef i{width:19px;height:19px;margin:-9.500px}.tv #forca p{font-size:19px;line-height:28px}.tv .hg{font-size:16px}.tv #dica{font-size:20px}}
 </style>
 </head>
 <body class="carrega">
@@ -528,7 +575,7 @@ const CARGA=(()=>{
     erro(s){g.livre=true;clearInterval(vem);c.hidden=false;c.classList.add('erro');g.diz(s);parou=true}};
   $('cde').onclick=()=>location.reload();
   // enquanto a página ainda está chegando pela internet, a bola já anda: o texto do jogo é medido conforme chega
-  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7214595*12),220);if(n>=7070303||document.readyState!=='loading')clearInterval(vem)},160);
+  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7243511*12),220);if(n>=7098640||document.readyState!=='loading')clearInterval(vem)},160);
   addEventListener('error',e=>{if(!g.livre&&e.message)g.erro('Algo deu errado ao abrir o jogo. Tente de novo.')});
   return g})();
 </script>
@@ -537,8 +584,9 @@ const CARGA=(()=>{
 <div id="hud" hidden>
   <button type="button" id="abre" aria-label="Pausar" title="Pausa (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.600"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button>
   <div id="msg" role="status"></div>
-  <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""><canvas class="vz" aria-hidden="true"></canvas></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""><canvas class="vz" aria-hidden="true"></canvas></div></div>
+  <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""><span class="gc" aria-hidden="true"><b>1</b></span><canvas class="vz" aria-hidden="true"></canvas></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""><span class="gc" aria-hidden="true"><b>2</b></span><canvas class="vz" aria-hidden="true"></canvas></div></div>
   <div id="pad" aria-hidden="true"><i></i></div>
+  <div id="lctl" aria-hidden="true"></div>
   <div id="passo" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar pela sala</div>
   <div id="lados" aria-hidden="true"><div class="e"><b>Movimentação</b><i></i><span>Deslize<br>para andar</span></div><div class="d"><b>Câmera</b><svg viewBox="0 0 64 30"><path d="M4 15h56M12 7l-8 8 8 8M52 7l8 8-8 8"/></svg><span>Deslize para<br>mirar e olhar</span></div></div>
   <div id="ctl">
@@ -554,7 +602,7 @@ const CARGA=(()=>{
   </div>
   <div id="forca" title="Puxe para baixo e solte"><div class="t"><div class="f"></div><div class="k"></div></div><p>Força</p></div>
 </div>
-<div id="dica" aria-hidden="true">Toque para pular</div>
+<div id="dica" aria-hidden="true"><span class="so-nc">Toque para pular</span><span class="so-c"><span data-gl="A"></span> Pular</span></div>
 <div id="feito" role="status"><div class="fx"><div class="bs" aria-hidden="true"></div><b class="ttl" role="img"></b><p class="li"><span class="lo" aria-hidden="true"></span><em></em><span class="lo" aria-hidden="true"></span></p><span class="su"></span><canvas class="rs" aria-hidden="true"></canvas></div></div>
 <section id="menu" data-t="inicio" hidden>
   <div class="veu" aria-hidden="true"></div>
@@ -567,7 +615,7 @@ const CARGA=(()=>{
       <button type="button" id="m3" data-modo="treino"><b>Treino livre</b><i class="mi" aria-hidden="true"></i><span class="de">A mesa só para você, sem adversário</span></button>
     </nav>
     <nav class="util" aria-label="Mais opções">
-      <button type="button" data-ir="tacos" id="btaco"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-taco"><path class="t" d="M3.500 20.500l12-12"/><path class="t" d="M3.500 20.500l5-5" stroke-width="3.600"/><circle cx="18.500" cy="5.500" r="2.800"/></svg>Tacos</button><button type="button" data-ir="ajustes" id="bajus"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajus"><path d="M4 7.500h16M4 16.500h16"/><circle cx="15.300" cy="7.500" r="2.900" fill="currentColor" stroke="none"/><circle cx="8.700" cy="16.500" r="2.900" fill="currentColor" stroke="none"/></svg>Ajustes</button><button type="button" data-ir="ajuda" id="bajuda"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajud"><circle cx="12" cy="12" r="8.700"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.500 2.100c-.8.500-1.200.9-1.200 1.900M12 16.600v.01"/></svg>Como jogar</button><button type="button" id="binst"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-inst"><path class="s" d="M12 4v10.500M7.800 10.500l4.200 4.200 4.200-4.200"/><path d="M4.500 19.500h15"/></svg>Instalar</button>
+      <button type="button" data-ir="tacos" id="btaco"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-taco"><path class="t" d="M3.500 20.500l12-12"/><path class="t" d="M3.500 20.500l5-5" stroke-width="3.600"/><circle cx="18.500" cy="5.500" r="2.800"/></svg>Tacos</button><button type="button" data-ir="ajustes" id="bajus"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajus"><path d="M4 7.500h16M4 16.500h16"/><circle cx="15.300" cy="7.500" r="2.900" fill="currentColor" stroke="none"/><circle cx="8.700" cy="16.500" r="2.900" fill="currentColor" stroke="none"/></svg>Ajustes</button><button type="button" data-ir="ctl" id="bctl"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ctl"><path d="M7.500 6.500h9c2.700 0 4 2.200 4.700 5.600.6 3.200.6 5.900-1.200 5.900-1.700 0-2.600-3-5-3H9c-2.400 0-3.300 3-5 3-1.800 0-1.800-2.700-1.200-5.900.7-3.400 2-5.600 4.700-5.600z"/><path d="M8 9.300v3M6.500 10.800h3M15.200 11.900v.01M17.300 9.900v.01"/></svg>Controles</button><button type="button" data-ir="ajuda" id="bajuda"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajud"><circle cx="12" cy="12" r="8.700"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.500 2.100c-.8.500-1.200.9-1.200 1.900M12 16.600v.01"/></svg>Como jogar</button><button type="button" id="binst"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-inst"><path class="s" d="M12 4v10.500M7.800 10.500l4.200 4.200 4.200-4.200"/><path d="M4.500 19.500h15"/></svg>Instalar</button>
     </nav>
   </div>
   <div class="tl" id="tl-mesa" hidden>
@@ -595,6 +643,7 @@ const CARGA=(()=>{
       <div class="ln" id="ftaco"><span class="r">Taco</span><div class="tks">
         <button type="button" class="tkb" id="etaco1"><b></b><img alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>
         <button type="button" class="tkb" id="etaco2"><b></b><img alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div></div>
+      <div class="ln" id="fctl"><span class="r">Controles</span><button type="button" class="tkb" id="ectl"><b></b><span class="gcs"><span class="gc"><b>1</b></span><span class="gc"><b>2</b></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div>
     </div>
     <button type="button" class="ac" id="joga">Começar partida</button>
   </div>
@@ -631,6 +680,32 @@ const CARGA=(()=>{
       <label class="sw"><span><b>Efeitos nas tacadas</b><small>Câmera de perto nas jogadas bonitas</small></span><input type="checkbox" role="switch" id="efx" checked></label>
       <label class="sw" id="ltela"><span><b>Tela cheia</b><small>Esconde as barras do navegador</small></span><input type="checkbox" role="switch" id="tcheia"></label></section>
   </div>
+  <div class="tl" id="tl-ctl" hidden>
+    <header class="cab"><button type="button" class="vt" aria-label="Voltar" title="Voltar (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><h2>Controles</h2></header>
+    <div class="rola"><div class="ct">
+      <div class="ce">
+        <div class="cjs" id="cjs" tabindex="0" role="group" aria-label="Controles conectados"><div class="cj" id="cj0"><b>Jogador 1</b><p></p></div><div class="cj" id="cj1"><b>Jogador 2</b><p></p></div></div>
+        <div class="lin"><button type="button" class="ac s" id="ctroca">Trocar os jogadores</button><button type="button" class="ac s" id="cacerta" hidden>Acertar os botões</button></div>
+        <section class="gr" aria-label="Ajustes do controle">
+          <label class="sw"><span><b>Velocidade da mira</b><small>No analógico direito</small></span><span class="vol"><input type="range" id="vmira" min="0" max="100" step="5" value="50"><output id="nvmira" for="vmira">50%</output></span></label>
+          <label class="sw"><span><b>Vibração</b><small>Nas tacadas e na troca de vez</small></span><input type="checkbox" role="switch" id="vib" checked></label></section>
+      </div>
+      <dl class="cm">
+        <div><dt data-gl="RS"></dt><dd>Mirar e virar a câmera</dd></div>
+        <div><dt data-gl="RT"></dt><dd>Força: aperte até onde quiser e solte</dd></div>
+        <div><dt data-gl="A"></dt><dd>Força que sobe e desce: segure e solte</dd></div>
+        <div><dt data-gl="B"></dt><dd>Cancelar a tacada, voltar</dd></div>
+        <div><dt data-gl="LT"></dt><dd>Segure para a mira fina</dd></div>
+        <div><dt data-gl="LB RB"></dt><dd>Ajuste fino da mira</dd></div>
+        <div><dt data-gl="D"></dt><dd>Efeito na bola branca</dd></div>
+        <div><dt data-gl="X"></dt><dd>Salto</dd></div>
+        <div><dt data-gl="Y"></dt><dd>Trocar a câmera</dd></div>
+        <div><dt data-gl="LS"></dt><dd>Andar pela sala, ou levar a branca</dd></div>
+        <div><dt data-gl="V"></dt><dd>Microfone no online, ou rever os botões</dd></div>
+        <div><dt data-gl="M"></dt><dd>Pausa</dd></div>
+      </dl>
+    </div></div>
+  </div>
   <div class="tl" id="tl-ajuda" hidden>
     <header class="cab"><button type="button" class="vt" aria-label="Voltar" title="Voltar (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><h2>Como jogar</h2></header>
     <div class="rola"><div class="aj">
@@ -644,8 +719,9 @@ const CARGA=(()=>{
       <div class="so-t"><h3>Conversar por voz</h3><p>Nas partidas online, toque no microfone ao lado do placar para falar com o seu amigo. Toque de novo para desligar.</p><p>Segure o botão para falar só enquanto aperta. Com fones, o som fica mais limpo.</p></div>
       <div class="so-pc"><h3>Teclas</h3><p><span><kbd>P</kbd> salto</span> <span><kbd>C</kbd> câmera</span> <span><kbd>M</kbd> música</span> <span><kbd>V</kbd> microfone</span> <span><kbd>Esc</kbd> pausa</span></p></div>
       <div class="so-t"><h3>Tela</h3><p>O jogo fica sempre na horizontal: é só virar o aparelho.</p></div>
+      <div><h3>Controle</h3><p>Ligue um controle no padrão do Xbox, por cabo ou Bluetooth, e aperte um botão. Os botões de cada jogada estão em Controles, no menu.</p><p>Em Dois jogadores, o primeiro controle é do Jogador 1 e o segundo é do Jogador 2. Com um só, ele serve aos dois.</p></div>
       <div><h3>Tacos com poder</h3><p>Sete tacos mudam a cada bola que você mata, até o nível 7. O que cada um faz está em Tacos.</p></div>
-      <div><h3>Sobre</h3><p id="versao">Versão 48</p></div>
+      <div><h3>Sobre</h3><p id="versao">Versão 49</p></div>
     </div></div>
   </div>
   <div class="tl" id="tl-inst" hidden>
@@ -663,15 +739,16 @@ const CARGA=(()=>{
       <button type="button" id="psai"><b>Sair do treino</b><i class="mi" aria-hidden="true"></i><span class="de"></span></button>
     </nav>
     <nav class="util" aria-label="Mais opções">
-      <button type="button" data-ir="sala" id="psala"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-conv"><circle cx="9.500" cy="8.200" r="3.400"/><path d="M3.200 19.500c.5-3.600 3-5.400 6.300-5.400s5.800 1.800 6.300 5.400"/><path class="m" d="M18.700 7.500v6M15.700 10.500h6"/></svg>Convite</button><button type="button" data-ir="tacos" id="ptaco"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-taco"><path class="t" d="M3.500 20.500l12-12"/><path class="t" d="M3.500 20.500l5-5" stroke-width="3.600"/><circle cx="18.500" cy="5.500" r="2.800"/></svg>Tacos</button><button type="button" data-ir="ajustes" id="pajus"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajus"><path d="M4 7.500h16M4 16.500h16"/><circle cx="15.300" cy="7.500" r="2.900" fill="currentColor" stroke="none"/><circle cx="8.700" cy="16.500" r="2.900" fill="currentColor" stroke="none"/></svg>Ajustes</button><button type="button" data-ir="ajuda" id="pajuda"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajud"><circle cx="12" cy="12" r="8.700"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.500 2.100c-.8.500-1.200.9-1.200 1.900M12 16.600v.01"/></svg>Como jogar</button>
+      <button type="button" data-ir="sala" id="psala"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-conv"><circle cx="9.500" cy="8.200" r="3.400"/><path d="M3.200 19.500c.5-3.600 3-5.400 6.300-5.400s5.800 1.800 6.300 5.400"/><path class="m" d="M18.700 7.500v6M15.700 10.500h6"/></svg>Convite</button><button type="button" data-ir="tacos" id="ptaco"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-taco"><path class="t" d="M3.500 20.500l12-12"/><path class="t" d="M3.500 20.500l5-5" stroke-width="3.600"/><circle cx="18.500" cy="5.500" r="2.800"/></svg>Tacos</button><button type="button" data-ir="ajustes" id="pajus"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajus"><path d="M4 7.500h16M4 16.500h16"/><circle cx="15.300" cy="7.500" r="2.900" fill="currentColor" stroke="none"/><circle cx="8.700" cy="16.500" r="2.900" fill="currentColor" stroke="none"/></svg>Ajustes</button><button type="button" data-ir="ctl" id="pctl"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ctl"><path d="M7.500 6.500h9c2.700 0 4 2.200 4.700 5.600.6 3.200.6 5.900-1.200 5.900-1.700 0-2.600-3-5-3H9c-2.400 0-3.300 3-5 3-1.800 0-1.800-2.700-1.200-5.900.7-3.400 2-5.600 4.700-5.600z"/><path d="M8 9.300v3M6.500 10.800h3M15.200 11.900v.01M17.300 9.900v.01"/></svg>Controles</button><button type="button" data-ir="ajuda" id="pajuda"><svg viewBox="0 0 24 24" aria-hidden="true" class="i-ajud"><circle cx="12" cy="12" r="8.700"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.500 2.100c-.8.500-1.200.9-1.200 1.900M12 16.600v.01"/></svg>Como jogar</button>
     </nav>
   </div>
-  <div id="teclas" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>Navegar</span><span><kbd>Enter</kbd>Escolher</span><span><kbd>Esc</kbd><em>Voltar</em></span></div>
+  <div id="teclas" aria-hidden="true"><span><kbd class="so-nc">↑</kbd><kbd class="so-nc">↓</kbd><span class="so-c" data-gl="D"></span>Navegar</span><span><kbd class="so-nc">Enter</kbd><span class="so-c" data-gl="A"></span>Escolher</span><span><kbd class="so-nc">Esc</kbd><span class="so-c" data-gl="B"></span><em>Voltar</em></span></div>
 </section>
 <section id="fim" aria-labelledby="tfim" aria-describedby="dfim" hidden><canvas class="rs" aria-hidden="true"></canvas><div class="fc"><div class="tf"><h2 id="tfim" class="ttl"></h2><span id="tkfim" class="tkf" aria-hidden="true" hidden><img alt=""></span></div><p id="dfim" role="status"></p><table id="rfim" hidden></table><p id="mfim" class="mt" hidden></p><div class="go"><button type="button" id="fjoga">Jogar de novo</button><button type="button" class="s" id="fmesa2">Mudar a mesa</button><button type="button" class="s" id="fmenu">Menu principal</button></div></div><canvas class="cf" aria-hidden="true"></canvas></section>
 <div id="voz" hidden><div class="vl"><span id="vozd" aria-hidden="true" hidden><b></b><canvas class="vz"></canvas></span><button type="button" id="mic" aria-pressed="false"><canvas id="micn" aria-hidden="true"></canvas><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="2.600" width="7" height="11.800" rx="3.500"/><path d="M5.200 11.200a6.800 6.800 0 0 0 13.600 0M12 18v3.200"/><path class="rm" d="M4.200 3.600l15.600 16.800"/></svg><i aria-hidden="true"></i></button></div><p id="vozm" role="status"></p></div>
 <section id="conf" role="alertdialog" aria-modal="true" aria-labelledby="tconf" aria-describedby="dconf" hidden><div><h2 id="tconf"></h2><p id="dconf"></p><div class="go"></div></div></section>
-<section id="tec" aria-label="Teclado" hidden><p><span></span><output></output></p></section>
+<section id="tec" aria-label="Teclado" hidden><p><span></span><output></output><em class="so-c" aria-hidden="true"><span data-gl="X"></span>Apagar<span data-gl="M"></span>Pronto</em></p></section>
+<div id="avc" role="status"><span class="gc"></span><span></span></div>
 </div>
 <script>
 // instalação como aplicativo (PWA)
@@ -825,7 +902,7 @@ const PANO=['#12656e','#1a7450','#84243a','#5b6068'],COR=['#fbf6e9','#f5b400','#
 const DUAS=['#c3141b','#eea010'],cor=i=>g.bolas==='cor'&&i&&i!==8?DUAS[i<8?0:1]:i>8?COR[i-8]:COR[i];
 const MT=12, // número do último taco da lista TACOS
   doGrupo=t=>g.bolas==='cor'?(t==='lisas'?'vermelhas':'amarelas'):t,novo=()=>({...NOVO(),bolas:P.bolas==='cor'?'cor':'num',mesa:ate(P.mesa,3),pano:ate(P.pano,3),tpc:(ate(P.taco,MT)+1+Math.floor(Math.random()*MT))%(MT+1)}),ate=(v,m,o=0)=>Number.isInteger(v)&&v>=0&&v<=m?v:o;
-let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'pc',lvl:1,vmus:60,vvoz:100};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;
+let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'pc',lvl:1,vmus:60,vvoz:100,vmira:50,vib:true,ctl:0};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;
 const grava=()=>{try{localStorage.setItem('sinuca3d',JSON.stringify(P))}catch(e){}};
 if(!window.THREE){CARGA.erro('Não foi possível carregar o motor 3D. Confira a internet.');throw new Error('three.js não carregou')}
 const T=THREE,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fraco=Math.min(innerWidth,innerHeight)<600;
@@ -836,6 +913,8 @@ const GL=rd.getContext();
 {const c=T.ShaderChunk;c.encodings_pars_fragment+='\nuniform float uCap;\n';c.tonemapping_fragment='#if defined( TONE_MAPPING )\nif(uCap<.5)gl_FragColor.rgb=toneMapping(gl_FragColor.rgb);\n#endif';c.encodings_fragment='if(uCap<.5)gl_FragColor=linearToOutputTexel(gl_FragColor);else gl_FragColor=LinearToRGBE(gl_FragColor);'}
 const cena=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.03,30);cena.background=new T.Color('#0f1011');
 let pr=Math.min(devicePixelRatio||1,2);
+// console e televisão: o jogo é visto de longe, e a placa de vídeo pode precisar de uma imagem menor
+const XB=/Xbox/i.test(navigator.userAgent),TVX=XB||/SMART-?TV|Tizen|Web0S|WebOS|BRAVIA|Google ?TV|Android TV|AFT[A-Z]|CrKey/i.test(navigator.userAgent),PRM=TVX?.6:1;
 const tex=(w,h,f,rx,ry)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f(x,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry||rx)}return t};
 const lin=c=>new T.Color(c).convertSRGBToLinear(),mat=o=>{for(const k of['color','emissive'])if(o[k])o[k]=lin(o[k]);return new T.MeshStandardMaterial(o)},rnd=(a,b)=>a+Math.random()*(b-a);
 let palco=cena; // grupo que recebe as peças novas
@@ -4678,7 +4757,7 @@ const MUS=[{"f":"musica-salao.mp3","o":[1,2,3,2,4,5,3,1,5,0],"p":[[607,187199,14
       ouv.a.getByteTimeDomainData(ouv.b);let s=0;const n=1100,b=ouv.b;for(let i=b.length-n;i<b.length;i++){const x=(b[i]-128)/128;s+=x*x}const e=Math.sqrt(s/n);pico=Math.max(e,.04,pico*Math.exp(-dt/9));const x=Math.max(0,Math.min(1,(e/pico-.20)/.50));return ouv.u=x*x*(3-2*x)*Math.min(1,.4+v/70)},
     volume(){if(vol)vol.gain.setTargetAtTime(nivel(),cx.currentTime,.06)},
     abafa(v,s){if(v===abafo)return;abafo=v;if(vol)vol.gain.setTargetAtTime(nivel(),cx.currentTime,s)}, // abaixa durante a conversa por voz
-    acorda(){if(cx&&lig()&&!document.hidden&&cx.state!=='running')quieto(cx.resume())},instalado}
+    acorda(){if(cx&&lig()&&!document.hidden&&cx.state!=='running')quieto(cx.resume())},instalado,toque}
 })();
 /* ---------- som ---------- */
 let ac,ru;const audio=()=>{if(!P.som)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!ru){ru=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ac}catch(e){return null}};
@@ -4686,7 +4765,7 @@ const tom=(f,v,t,tp='sine',at=0)=>{const a=audio();if(!a)return;const o=a.create
 const chia=(f,v,t,at=0)=>{const a=audio();if(!a)return;const o=a.createBufferSource(),l=a.createBiquadFilter(),q=a.createGain(),n=a.currentTime+at;o.buffer=ru;l.type='lowpass';l.frequency.value=f;q.gain.setValueAtTime(v,n);q.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(l).connect(q).connect(a.destination);o.start(n);o.stop(n+t)};
 let sons=0;
 function toca(k,v,o,p){
-  if(k==='cai'){entraC(o,p);caiFx(o);chia(420,.34,.12);return}
+  if(k==='cai'){entraC(o,p);caiFx(o);CTL.cai();chia(420,.34,.12);return}
   if(k==='fora'){quedas.push({i:o.id,x:o.x,z:o.z,vx:o.vx,vz:o.vz,y:R+o.y,vy:o.vy,fora:0});return}
   if(k==='quica'){const g=cl(v/2,.05,1);tom(105,.4*g,.12);chia(340,.35*g,.1);return}
   if(sons>5)return;sons++;
@@ -4765,7 +4844,7 @@ let net=null,yFix=0;
 const humano=()=>g.modo==='pc'?g.vez===0:g.modo!=='rede'||!!net&&g.vez===net.eu,pode=()=>fase==='mirar'&&humano()&&!aberto&&(g.modo!=='rede'||net.ok);
 const anima=(ms,f)=>new Promise(r=>anims.push({t:0,ms,f,r}));
 const nomes=()=>g.modo==='pc'?['Você','Computador']:g.modo==='dois'?['Jogador 1','Jogador 2']:g.modo==='rede'?(net&&net.eu?[net.rival,'Você']:['Você',net&&net.rival||'Adversário']):['Treino livre','Tacadas'];
-let some=0;function fala(t,c='',fixo){clearTimeout(some);if(t&&!fixo)some=setTimeout(()=>fala(''),7000);const m=$('msg');m.className=c;m.textContent='';if(t){const s=document.createElement('span');s.textContent=t;m.append(s)}}
+let some=0,frase=t=>t;function fala(t,c='',fixo){clearTimeout(some);t=frase(t);if(t&&!fixo)some=setTimeout(()=>fala(''),7000);const m=$('msg');m.className=c;m.textContent='';if(t){const s=document.createElement('span');s.textContent=t;m.append(s)}}
 function placar(){veste();mobilia();
   const n=nomes();for(const k of[0,1]){const e=$('j'+k);e.classList.toggle('vez',g.modo!=='treino'&&g.vez===k);const q=e.children[1],im=e.children[2],tk=tacoDe(k),b=e.children[0],br=tk>5&&!(g.modo==='treino'&&k);b.textContent=n[k];b.classList.toggle('q',br);if(br){const v=1+Math.min(6,g.cal?g.cal[k]:0),s=document.createElement('span');s.className='nv'+['',' rz',' fl',' mg',' pl',' hk',' rc'][tk-6];s.dataset.n=v>5?3:v>1?2:1;s.title='Taco no nível '+v;s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M12.6 2c.8 3.6-1 5.2-2.700 7.200C8.200 11.200 6 13 6 16a6 6 0 0 0 12 0c0-2.600-1.200-4.400-2.200-5.800-.3 1.300-.9 2-1.700 2.400C14.600 8.900 14.900 4.600 12.600 2z','M13.500 2L5 13.500h5.500L9 22l9.500-12.500h-6z','M20.500 3.500C10 3.500 4 8 4 14.700c0 1.500.3 2.800.8 4C7.500 13.800 11 11 15.500 9.300 11.300 12.500 8.200 16 6.600 20.600c8 1.200 13.900-4.600 13.900-17.100z','M13.300 2.500a9.700 9.700 0 1 0 8.400 13.800A8.600 8.600 0 0 1 13.300 2.500zM18 3l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1z','M12 1.800l8.500 3v6.700c0 5.400-3.600 8.900-8.500 10.900-4.900-2-8.500-5.500-8.500-10.900V4.800z','M2.500 6L5 3.500l8.500 8.500L5 20.500 2.500 18l6-6zM12.500 17.500h9.500v3.200h-9.500z','M1.500 12C5 6 8.500 3.800 12 3.800S19 6 22.500 12C19 18 15.500 20.200 12 20.200S5 18 1.500 12zM12 5.500c-2.600 3-2.600 10 0 13 2.600-3 2.600-10 0-13z'][tk-6]}"/></svg>${v}`;b.prepend(s)}im.hidden=g.modo==='treino'&&k===1;if(im.dataset.t!==String(tk)){im.dataset.t=tk;im.src=foto(tk);im.alt='Taco '+TACOS[tk]}
     if(g.modo==='treino'){q.textContent=k?String(g.tac):balls.filter(o=>o.on&&o.id).length+' bolas';continue}
@@ -4793,7 +4872,7 @@ function vez(t,c){
   if(humano()){fase='mirar';$('ctl').classList.remove('off');$('forca').classList.remove('off')}
   else if(g.modo==='rede'){fase='assiste';net.mira=null;$('forca').classList.add('off')}
   else{fase='pensar';pens={g:pensa(),t:0,r:null};$('forca').classList.add('off')}
-  rotulo();Mn.vez();if(g.saida)dicaPasso(true);
+  rotulo();Mn.vez();if(g.saida)dicaPasso(true);CTL.vez();
 }
 async function joga(t){ // computador executa
   const f=ficha,o=balls[0];fase='ia';
@@ -4808,7 +4887,7 @@ async function tacada(v,sx,sy,vr){
   let q=vr;if(!q){const o={...balls[0]};bate(o,ang,v,sx,sy,salto);q=[o.vx,o.vz,o.wx,o.wy,o.wz];if(salto)q.push(o.vy);if(g.modo==='rede')envia({t:'tac',n:g.tac,a:ang,v:q,b:mesaB()})}else salto=q[5]>0;
   const vel={vx:q[0],vz:q[1],wx:q[2],wy:q[3],wz:q[4],y:0,vy:q[5]||0,m:true};pre=balls.map(o=>({...o}));voo=null;bat=null;plano=P.fx?preve(vel):null;
   if(plano&&!calmo&&!pe.on)await golpe(p,f);else await anima(70,k=>pux=p*(1-k*k));if(f!==ficha)return;if(bat&&bat.r)bat=null;
-  ev=evento();ev.s=toca;Object.assign(balls[0],vel);if(salto)chia(1500,.3,.06);g.tac++;tom(720,.12+v*.03,.05,'triangle');chia(2200,.1+v*.03,.03);
+  ev=evento();ev.s=toca;Object.assign(balls[0],vel);if(salto)chia(1500,.3,.06);g.tac++;if(!vr)CTL.bate(v);tom(720,.12+v*.03,.05,'triangle');chia(2200,.1+v*.03,.03);
   if(bat)ritmo=.12;fase='rolar';acum=0;tRol=0;passos=0;avanco=0;if(net)net.esp=0;await anima(bat?480:160,k=>avanco=k);
 }
 function devolve(i){if(!i)return;const br=balls[0],ok=(x,z)=>vaga(balls,x,z,'livre')&&!(br.on&&hy(br.x-x,br.z-z)<2*R+.001);balls[i].on=false;for(let d=0;d<.9;d+=.01)for(const k of[1,-1])for(const z of[0,d/2,-d/2])if(ok(A/2+d*k,z)){Object.assign(balls[i],nova(i,A/2+d*k,z));return}}
@@ -4824,7 +4903,7 @@ function parou(){
   if(j.grupo){g.grupo[eu]=j.grupo;g.grupo[1-eu]=outro(j.grupo)}
   const sa=g.saida;g.saida=false;let t='',c='';
   if(!j.falta){const m=ev.pot.filter(i=>i&&i!==8&&(sa||!g.grupo[eu]||(i<8?'lisas':'listradas')===g.grupo[eu])).length;if(m)g.cal=[0,1].map(k=>Math.min(7,(g.cal&&g.cal[k]||0)+(k===eu?m:0)))}
-  if(j.falta){g.mao=sa?'cozinha':'livre';g.vez=1-eu;c='ruim';t=j.falta+'. '+(humano()?(pc?'Bola na mão: arraste a branca para onde quiser.':n[g.vez]+' coloca a branca onde quiser.'):rede?n[g.vez]+' coloca a branca.':'O computador coloca a branca.');if(sa&&humano())t=j.falta+'. Coloque a branca atrás da linha.'}
+  if(j.falta){CTL.falta();g.mao=sa?'cozinha':'livre';g.vez=1-eu;c='ruim';t=j.falta+'. '+(humano()?(pc?'Bola na mão: arraste a branca para onde quiser.':n[g.vez]+' coloca a branca onde quiser.'):rede?n[g.vez]+' coloca a branca.':'O computador coloca a branca.');if(sa&&humano())t=j.falta+'. Coloque a branca atrás da linha.'}
   else{if(!j.fica)g.vez=1-eu;const q=g.vez,gr=g.grupo[q],pr=alvos(balls,q)[0]===8;
     if(j.grupo){c='bom';t=(pc&&eu===meu?'Você fica':n[eu]+' fica')+' com as '+doGrupo(j.grupo)+'. '}
     else if(j.fica)c='bom';
@@ -4833,7 +4912,7 @@ function parou(){
   vez(t,c);
 }
 /* fim da partida. r: 'v' vitória, 'd' derrota, 'm' mesa limpa, '' sem vencedor; w: quem ganhou; k: de quem é a melhor tacada mostrada */
-function fim(r,a,b,w,k){if(aberto)abre(false);fase='fim';limpaFeito();const rd=g.modo==='rede',q=$('fjoga');q.hidden=rd&&!net;q.className='';q.textContent=g.modo==='treino'?'Treinar de novo':r==='d'&&!rd?'Tentar de novo':'Jogar de novo';$('fmesa2').hidden=rd&&!(net&&net.papel==='dono');$('fmenu').textContent=rd&&net?'Sair da sala':'Menu principal';placar();fala('');PLACA.mostra(r,a,b,w,k);salvo=null;Mn.fim();
+function fim(r,a,b,w,k){if(aberto)abre(false);fase='fim';limpaFeito();const rd=g.modo==='rede',q=$('fjoga');q.hidden=rd&&!net;q.className='';q.textContent=g.modo==='treino'?'Treinar de novo':r==='d'&&!rd?'Tentar de novo':'Jogar de novo';$('fmesa2').hidden=rd&&!(net&&net.papel==='dono');$('fmenu').textContent=rd&&net?'Sair da sala':'Menu principal';placar();fala('');PLACA.mostra(r,a,b,w,k);salvo=null;Mn.fim();CTL.fim(r,w);
   // vitória: acorde que sobe junto com a bola; derrota: três notas que descem até ela parar
   (r==='d'?[[330,.10],[294,.30],[247,.52],[165,.88]]:r?[[523,.06],[659,.20],[784,.34],[1047,.72],[1319,1.06],[1568,1.12],[2093,1.18]]:[[523,0],[440,.14]]).forEach(([f,t],i)=>tom(f,r==='d'?.11:i>3?.07:.12,i>2?.8:.35,'triangle',t))}
 const escondeFim=()=>{PLACA.para();$('fim').hidden=true};
@@ -5489,7 +5568,7 @@ function levanta(){
 const nitidez=v=>{if(v&&v!==pr){pr=v;tela()}lento=.016;nq=0};
 function senta(){pe.k={};pe.jx=pe.jy=0;if(!pe.on)return;pe.on=false;pe.pr=pr;nitidez(pe.pr0);document.body.classList.remove('anda');if(pe.av&&$('msg').textContent===pe.av)fala('');pe.av=''}
 function passeia(dt){
-  const k=pe.k,livre=podeAndar();let ix=(k.KeyD?1:0)-(k.KeyA?1:0)+pe.jx,iy=(k.KeyW?1:0)-(k.KeyS?1:0)+pe.jy,m=hy(ix,iy);if(!livre)ix=iy=m=0;if(m>1){ix/=m;iy/=m;m=1}
+  const k=pe.k,livre=podeAndar();let ix=(k.KeyD?1:0)-(k.KeyA?1:0)+pe.jx+CTL.x,iy=(k.KeyW?1:0)-(k.KeyS?1:0)+pe.jy+CTL.y,m=hy(ix,iy);if(!livre)ix=iy=m=0;if(m>1){ix/=m;iy/=m;m=1}
   if(m>.01&&!pe.on)levanta();pe.w+=((pe.on?1:0)-pe.w)*(1-Math.exp(-dt*5));if(pe.br>=0&&(pe.br!==montada||pe.w<=.004)){ambientes.chega(pe.br,0,camera.position);pe.br=-1}if(pe.w>.004){ambientes.chega(montada,pe.w,camera.position);pe.br=montada}if(!pe.on)return;
   if(pe.sala!==montada){pe.sala=montada;ambientes.fora(montada);if(folga(pe.x,pe.z)<CORPO)[pe.x,pe.z]=perto(pe.x,pe.z)}
   if(livre){const g=(tecla.ArrowRight?1:0)-(tecla.ArrowLeft?1:0),u=(tecla.ArrowDown?1:0)-(tecla.ArrowUp?1:0);pe.yaw+=g*dt*1.9;pe.p=cl(pe.p+u*dt*1.1,-.8,1.2)}
@@ -5499,7 +5578,7 @@ function passeia(dt){
   pe.vx=(pe.x-x0)/dt;pe.vz=(pe.z-z0)/dt;const v=hy(pe.vx,pe.vz);if(v>V){pe.vx*=V/v;pe.vz*=V/v}pe.andou+=Math.min(v,V)*dt;pe.v=v;
 }
 /* telas de toque: a metade esquerda anda, com o analógico debaixo do dedo, e a direita vira a câmera, que na sua vez é a mira. O mouse e o teclado continuam como sempre */
-const mqT=matchMedia('(pointer:coarse)'),vesteT=()=>document.body.classList.toggle('toque',mqT.matches),telaT=()=>document.body.classList.contains('toque');vesteT();if(mqT.addEventListener)mqT.addEventListener('change',vesteT);
+const mqT=matchMedia('(pointer:coarse)'),vesteT=()=>document.body.classList.toggle('toque',mqT.matches&&!TVX),telaT=()=>document.body.classList.contains('toque');vesteT();if(mqT.addEventListener)mqT.addEventListener('change',vesteT);
 const pad=$('pad'),dedo=e=>e.pointerType!=='mouse',raioP=()=>Math.min(pad.offsetWidth*.32,68),
   poePad=()=>{pad.style.transform=`translate(${pe.ox-pad.offsetLeft-pad.offsetWidth/2}px,${pe.oy-pad.offsetTop-pad.offsetHeight/2}px)`},
   movePad=e=>{const r=raioP();let x=(GIRA.x(e)-pe.ox)/r,y=(GIRA.y(e)-pe.oy)/r,l=hy(x,y);pe.px=GIRA.x(e);pe.py=GIRA.y(e);
@@ -5514,7 +5593,7 @@ const pad=$('pad'),dedo=e=>e.pointerType!=='mouse',raioP=()=>Math.min(pad.offset
   // enquanto as bolas rolam e na vez do outro, o lado direito gira a câmera em volta da mesa; depois de solta, ela volta devagar
   giro={y:0,p:0,s:0},olha=(dx,dy,e)=>{const k=e.pointerType==='mouse'?.0034:.0052;pe.yaw+=dx*k;pe.p=cl(pe.p+dy*k*.85,-.8,1.2)};
 // quem nunca andou vê um aviso curto no começo da partida. Nas telas de toque, ele mostra para que serve cada lado
-let tPasso=0;function dicaPasso(on,ms){clearTimeout(tPasso);const t=telaT();if(!on||(t?P.lados:P.andou)||!podeAndar()){for(const i of['lados','passo'])$(i).classList.remove('on');return}$(t?'lados':'passo').classList.add('on');tPasso=setTimeout(()=>dicaPasso(false),ms||(t?9000:7000))}
+let tPasso=0;function dicaPasso(on,ms){clearTimeout(tPasso);if(on&&CTL.ligado()){CTL.comeco();on=false}const t=telaT();if(!on||(t?P.lados:P.andou)||!podeAndar()){for(const i of['lados','passo'])$(i).classList.remove('on');return}$(t?'lados':'passo').classList.add('on');tPasso=setTimeout(()=>dicaPasso(false),ms||(t?9000:7000))}
 // alguns aparelhos engolem o clique logo depois de um arrasto: se ele não vier, o toque vale do mesmo jeito
 $('mira').onclick=()=>senta();$('mira').addEventListener('pointerup',()=>{const n=pe.n;setTimeout(()=>{if(pe.n===n)senta()},350)});
 /* ---------- controles ---------- */
@@ -5582,7 +5661,7 @@ const Mn=(()=>{
     TIT={pc:'Contra o computador',dois:'Dois jogadores',treino:'Treino livre',rede:'Sua sala online'},ONDE=['no Salão','no Clube','na Cobertura','no Boteco'],PANOS=['Petróleo','Verde','Vinho','Grafite'],NIVEL=['fácil','médio','difícil'];
   let at='inicio',pilha=[],conv='',espera=0,antes=null,trava=!!(history.state&&history.state.sinuca),largo=0,mx=-1,my=-1,idS='';
   const vis=e=>e.getClientRects().length>0&&!e.disabled,caixa=e=>GIRA.caixa(e.type==='radio'?e.parentElement:e),
-    paradas=c=>[...c.querySelectorAll('button,a[href],input')].filter(e=>vis(e)&&!(e.type==='radio'&&!e.checked)),
+    paradas=c=>[...c.querySelectorAll('button,a[href],input,[tabindex="0"]')].filter(e=>vis(e)&&!(e.type==='radio'&&!e.checked)),
     camada=()=>!C.hidden?C:aberto?tl(at):!F.hidden?F:null,emJogo=()=>fase!=='menu'&&fase!=='fim';
   /* a bola branca rola até a opção em foco: ela gira o tanto que andou */
   for(const l of M.querySelectorAll('.lista')){const c=document.createElement('i');c.className='cur';c.setAttribute('aria-hidden','true');c.innerHTML='<i><b></b></i>';l.prepend(c)}
@@ -5600,7 +5679,7 @@ const Mn=(()=>{
   const focar=(e,som)=>{if(!e)return;const m=e!==document.activeElement;e.focus();if(som&&m)clique.foco()};
   // quanto da esquerda da tela as opções ocupam: a câmera centraliza a sala no que sobra
   const mede=()=>{let x=0;for(const q of tl(at).children)if(q.id!=='vitrine'&&vis(q))x=Math.max(x,GIRA.caixa(q).right);largo=x>GIRA.W*.72?0:x};
-  const padrao=n=>{const e=tl(n);return n==='inicio'?e.querySelector(`[data-modo="${P.modo}"]`):n==='tacos'?e.querySelector('[name=taco]:checked'):$({mesa:'joga',rede:conv?'entra':'cria',sala:net&&net.papel==='dono'?'copia':'sai',ajustes:'som',pausa:'volta'}[n])||e.querySelector('.vt')};
+  const padrao=n=>{const e=tl(n);return n==='inicio'?e.querySelector(`[data-modo="${P.modo}"]`):n==='tacos'?e.querySelector('[name=taco]:checked'):$({mesa:'joga',rede:conv?'entra':'cria',sala:net&&net.papel==='dono'?'copia':'sai',ajustes:'som',pausa:'volta',ctl:'cjs'}[n])||e.querySelector('.vt')};
   const mostra=(n,dir,foco)=>{
     at=n;M.dataset.t=n;solta_();fixas();for(const e of telas){e.hidden=e.id!=='tl-'+n;e.classList.remove('vem','vai')}
     atualiza();if(at!==n)return; // a situação da sala pediu outra tela
@@ -5618,8 +5697,8 @@ const Mn=(()=>{
     if(at==='pausa'){clique.volta();abre(false)}else if(at==='sala')$('sai').click()}
   const voltaFim=()=>{pilha=[];aberto=false;M.hidden=true;F.classList.add('pronto');F.hidden=false;atualiza();focar($('fjoga'))};
   /* o botão Voltar do aparelho, ou o gesto na beira da tela, faz o mesmo que o Voltar do menu em vez de sair do jogo */
-  const segura=()=>{if(trava||aberto&&fase==='menu'&&at==='inicio')return;try{history.pushState({sinuca:1},'');trava=true}catch(e){}};
-  addEventListener('popstate',()=>{if(!trava)return;trava=false;volta();segura()});
+  const segura=()=>{if(trava||!XB&&aberto&&fase==='menu'&&at==='inicio')return;try{history.pushState({sinuca:1},'');trava=true}catch(e){}};
+  addEventListener('popstate',()=>{if(!trava)return;trava=false;if(!CTL.noB())volta();segura()});
   /* textos e botões de cada tela, conforme o modo, a partida e a sala online */
   const taco=(b,n,i)=>{const e=$(b);e.children[0].textContent=n;const m=e.children[1];if(m.dataset.t!==String(i)){m.dataset.t=i;m.src=foto(i)}};
   function atualiza(){
@@ -5629,7 +5708,7 @@ const Mn=(()=>{
     // mesa da próxima partida
     txt_('tmesa',s?'Mudar a mesa':TIT[m]);txt_('fmesa2',s?'Mudar a mesa':'Trocar de sala');so('fn',!s&&m==='pc');txt_('joga',s?'Pronto':m==='rede'?'Abrir a sala':m==='treino'?'Começar treino':'Começar partida');txt_('npano',PANOS[ate(P.pano,3)]);
     for(const q of $('fmesa').querySelectorAll('label'))q.classList.toggle('on',q.firstElementChild.checked);marcas();
-    so('etaco2',dj);$('etaco1').parentElement.classList.toggle('dois',dj);taco('etaco1',dj?'Jogador 1':TACOS[ate(P.taco,MT)],ate(P.taco,MT));taco('etaco2','Jogador 2',ate(P.taco2,MT));
+    so('etaco2',dj);so('fctl',dj);$('etaco1').parentElement.classList.toggle('dois',dj);taco('etaco1',dj?'Jogador 1':TACOS[ate(P.taco,MT)],ate(P.taco,MT));taco('etaco2','Jogador 2',ate(P.taco2,MT));
     // tacos
     so('qualj',dj);if(!dj&&quemT!==1){quemT=1;marca()}{const i=ate(quemT===2?P.taco2:P.taco,MT),v=$('vitrine');if(v.dataset.t!==String(i)){v.dataset.t=i;v.children[0].src=foto(i);v.children[1].textContent=TACOS[i];v.children[2].textContent=TKD[i]}}
     // online
@@ -5654,7 +5733,7 @@ const Mn=(()=>{
     const r=c.querySelector('.rola');if(r&&r.scrollHeight>r.clientHeight+2&&!r.querySelector('.lista')){r.scrollBy({top:dy*r.clientHeight*.4,behavior:'smooth'});return}
     // no fim da lista, volta para o começo
     let m=null,v=dy>0?1e9:-1e9;for(const e of l){const y=caixa(e).top;if(dy>0?y<v-2:y>v+2){v=y;m=e}}if(m)focar(m,true)}
-  const modoT=v=>document.body.classList.toggle('tc',v); // só quem usa o teclado vê o contorno do que está em foco
+  const enche=b=>{if(!b)return;const s=b.style;s.setProperty('--px','50%');s.setProperty('--py','50%');s.setProperty('--rr',(hy(b.offsetWidth,b.offsetHeight)*1.04).toFixed(0)+'px')},modoT=v=>{const c=document.body.classList,a=document.activeElement;if(v&&!c.contains('tc')&&a)enche(a.closest(BT));c.toggle('tc',v)}; // só quem usa o teclado vê o contorno do que está em foco
   function tecla(e){const c=camada();if(!c||!$('tec').hidden||e.ctrlKey||e.metaKey||e.altKey)return false;if(/^(Arrow|Tab|Enter|Escape)/.test(e.key))modoT(true);
     const a=document.activeElement,dentro=c.contains(a),tx=dentro&&a.classList.contains('campo'),d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
     if(e.key==='Escape'||e.key==='Backspace'&&!tx){e.preventDefault();if(!e.repeat)volta();return true}
@@ -5687,11 +5766,12 @@ const Mn=(()=>{
   // logo que o resultado aparece, um toque que ainda era da jogada não aperta botão nenhum
   F.addEventListener('click',e=>{if(PLACA.cedo()&&e.isTrusted){e.stopImmediatePropagation();e.preventDefault()}},true);
   for(const q of[M,C,F])q.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b!==document.activeElement)b.focus();if(!b.classList.contains('vt'))clique.ok()},true); // alguns navegadores não põem o botão clicado em foco
+  for(const q of[M,C,F])q.addEventListener('focusin',e=>{if(document.body.classList.contains('tc'))enche(alvo_(e))});
   C.addEventListener('click',e=>{if(e.target===C)volta()});for(const b of M.querySelectorAll('.vt'))b.onclick=volta;
   // na escolha do modo, a bola é tacada e a tela nova entra logo atrás
   for(const b of tl('inicio').querySelectorAll('[data-modo]'))b.onclick=()=>{if(espera)return;P.modo=b.dataset.modo;grava();conv='';const l=b.parentElement,f=()=>{espera=0;l.classList.remove('tiro');if(aberto&&at==='inicio')vai(P.modo==='rede'?'rede':'mesa')};bola(b);if(calmo)f();else{const c=l.firstElementChild;l.style.setProperty('--vd',(l.offsetWidth-c.offsetWidth)+'px');l.classList.remove('puxa');void l.offsetWidth;l.classList.add('tiro');chia(1500,.10,.10);espera=setTimeout(f,235);setTimeout(()=>{if(espera){tom(1980,.10,.05,'triangle');chia(5200,.05,.014)}},165)}};
   for(const b of M.querySelectorAll('[data-ir]'))b.onclick=()=>vai(b.dataset.ir);
-  for(const k of[1,2])$('etaco'+k).onclick=()=>{quemT=k;marca();vai('tacos')};
+  for(const k of[1,2])$('etaco'+k).onclick=()=>{quemT=k;marca();vai('tacos')};$('ectl').onclick=()=>vai('ctl');
   $('binst').onclick=async()=>{if(!await INSTALA.pede())vai('inst')};
   $('cria').onclick=()=>{P.modo='rede';grava();vai('mesa')};$('mudam').onclick=()=>vai('mesa');
   $('joga').onclick=()=>{audio();if(net)volta();else if(P.modo==='rede')liga({papel:'dono',id:sorteia(5)});else comeca()};
@@ -5707,7 +5787,20 @@ const Mn=(()=>{
   /* fim da partida */
   $('fmesa2').onclick=()=>{PLACA.para();F.hidden=true;aberto=true;M.hidden=false;pilha=[{n:'fim'}];if(!net)P.modo=g.modo;mostra('mesa',1)};
   $('fmenu').onclick=()=>{if(net&&g.modo==='rede')pergunta('Sair da sala?',`Você e ${net.rival} não poderão jogar de novo com este convite.`,[['Ficar na sala','s'],['Sair','r',saiSala]]);else voltaMenu()};
-  return{get at(){return at},get largo(){return largo},vai,volta,raiz,atualiza,pergunta,tecla,muda:clique.muda,
+  /* o controle usa as mesmas opções do teclado */
+  function ctl(a,x,y){
+    const c=camada();if(!c)return;modoT(true);const e=document.activeElement,d=c.contains(e)&&vis(e),cedo=c===F&&PLACA.cedo();
+    if(a==='foco'){if(!d)move(0,0)}
+    else if(a==='move'){if(d&&e.type==='range'&&x){e.value=+e.value+x*(+e.step||1);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}else move(x,y)}
+    else if(a==='ok'){if(cedo||espera)return;if(!d){move(0,0);return}
+      if(e.classList.contains('campo')){abreT(e);return}
+      if(e.type==='radio'){if(at==='mesa')focar($('joga'),true);else if(e.name==='taco')volta();return}if(e.type==='range')return;
+      const b=e.closest('.sw')||e;b.classList.add('ap');setTimeout(()=>b.classList.remove('ap'),130);e.click()}
+    else if(a==='volta'){if(!cedo&&!espera)volta()}
+    // LB e RB: de quem é o taco, ou a sala
+    else if(a==='aba'){const l=c===F||c===C?[]:[...c.querySelectorAll(at==='tacos'?'[name=qualj]':at==='mesa'?'[name=mesa]':'.nada')].filter(vis),i=l.findIndex(q=>q.checked);if(!l.length)return;const n=l[(i+x+l.length)%l.length];if(l.includes(e))troca_(e,n);else{n.checked=true;n.dispatchEvent(new Event('change',{bubbles:true}));if(at==='tacos')focar(padrao(at))}}
+    else if(a==='rola'){const r=c.querySelector('.rola');if(r)r.scrollTop+=x}}
+  return{ctl,fechaC,camada,get at(){return at},get largo(){return largo},vai,volta,raiz,atualiza,pergunta,tecla,muda:clique.muda,
     entra(){if(aberto)mostra(at,1)}, // a tela de carregamento saiu da frente
     convite(id){conv=id;$('cod').value=id;raiz('rede','inicio')},
     fecha(){pilha=[];fechaC();const a=document.activeElement;if(a&&M.contains(a))a.blur();atualiza();segura()},
@@ -5716,11 +5809,11 @@ const Mn=(()=>{
     ajusta(){if(aberto&&!M.hidden){mede();fixas();marcas();const r=tl(at).querySelector('.rola');if(r)beira(r);const l=tl(at).querySelector('.lista .f');if(l)bola(l.querySelector('input')||l,true)}}}})();
 for(const i of['joga','fjoga','volta','reini'])$(i).addEventListener('click',()=>{saiuTela=false;if(!aberto)entraTela()});
 /* preferências */
-const marca=()=>{for(const[n,v]of[['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('nvmus').textContent=$('vmus').value+'%';$('vvoz').value=ate(P.vvoz,100,100);$('vvoz').style.setProperty('--v',$('vvoz').value+'%');$('nvvoz').textContent=$('vvoz').value+'%';$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
-const mudaMus=on=>{P.mus=on;musica.liga(on);marca()};for(const i of['vmus','vvoz']){let tVol=0;$(i).addEventListener('input',e=>{const v=P[i]=+e.target.value,o=$('n'+i);o.textContent=v+'%';o.parentElement.classList.add('mexe');clearTimeout(tVol);tVol=setTimeout(()=>o.parentElement.classList.remove('mexe'),260);e.target.style.setProperty('--v',v+'%');if(i==='vmus')musica.volume();else VOZ.volume()})}
+const marca=()=>{for(const[n,v]of[['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('nvmus').textContent=$('vmus').value+'%';$('vvoz').value=ate(P.vvoz,100,100);$('vvoz').style.setProperty('--v',$('vvoz').value+'%');$('nvvoz').textContent=$('vvoz').value+'%';$('vmira').value=ate(P.vmira,100,50);$('vmira').style.setProperty('--v',$('vmira').value+'%');$('nvmira').textContent=$('vmira').value+'%';$('vib').checked=P.vib!==false;$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
+const mudaMus=on=>{P.mus=on;musica.liga(on);marca()};for(const i of['vmus','vvoz','vmira']){let tVol=0;$(i).addEventListener('input',e=>{const v=P[i]=+e.target.value,o=$('n'+i);o.textContent=v+'%';o.parentElement.classList.add('mexe');clearTimeout(tVol);tVol=setTimeout(()=>o.parentElement.classList.remove('mexe'),260);e.target.style.setProperty('--v',v+'%');if(i==='vmus')musica.volume();else if(i==='vvoz')VOZ.volume()})}
 $('menu').addEventListener('change',e=>{const t=e.target,v=+t.value;if(['bolas','pano','mesa'].includes(t.name)&&fase!=='menu'&&fase!=='fim'){marca();return} // a mesa não muda no meio da partida
   if(t.name==='nivel')P.lvl=v;if(t.name==='bolas'){P.bolas=t.value;trocaBolas(P.bolas);envia({t:'bolas',v:P.bolas})}if(t.name==='pano'||t.name==='mesa'){P[t.name]=v;if(t.name==='mesa')corte();trocaMesa(ate(P.mesa,3),ate(P.pano,3));envia({t:'mesa',v:g.mesa,p:g.pano})}
-  if(t.name==='qualj'){quemT=v;marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=v;if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='mus')mudaMus(t.checked);if(t.id==='efx')P.fx=t.checked;if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}if(t.name==='pano'||t.name==='bolas')refazF(60);Mn.muda();Mn.atualiza();grava()});
+  if(t.name==='qualj'){quemT=v;marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=v;if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='mus')mudaMus(t.checked);if(t.id==='efx')P.fx=t.checked;if(t.id==='vib'){P.vib=t.checked;if(t.checked)CTL.testa()}if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}if(t.name==='pano'||t.name==='bolas')refazF(60);Mn.muda();Mn.atualiza();grava()});
 const corte=()=>{const c=$('corte');c.className='';void c.offsetWidth;c.className='on'}; // a sala troca atrás de um escuro rápido
 /* ---------- câmera ---------- */
 const cam={yaw:.6,p:.4,d:3,x:0,y:0,z:0,ox:0,oy:0};let yMenu=.6,tMenu=0,sMenu=-1,W=0,H=0,fovB=44;
@@ -5738,7 +5831,7 @@ function filma(dt,ja){
     if(n==='mesa'||po){const q=POSE[montada];tMenu+=dt;t.yaw=q.yaw+(calmo?0:.34*Math.sin(tMenu*.21));t.p=.25;t.y=.07;t.d=3.3;ky=kv=3.2;yMenu=cam.yaw}else tMenu=0;
     if(tk){Object.assign(t,{yaw:-PI/2+(calmo?0:Math.sin(performance.now()*.0003)*.45),p:.62,d:Math.max(1.15,.86/(tf*asp*(W-L)/W)),x:-.1,y:0,z:.3});ky=4;yMenu=cam.yaw}}
   else if(vista==='topo'){const e=.2,m=W<=700||H<=520;t=po?{yaw:0,d:Math.max((B+e)/(tf*asp*(W-(m?56:150))/W),(A+e)/(tf*(H-(m?164:230))/H)),ox:m?22:40,oy:m?-20:-20}:{yaw:-PI/2,d:Math.max((A+e)/(tf*asp*(W-(m?150:250))/W),(B+e)/(tf*(H-(m?66:150))/H)),ox:m?64:104,oy:m?20:18};t.d*=zoom;t.p=1.55;t.x=t.z=t.y=0}
-  else if((fase==='mirar'&&humano())||fase==='tacada'&&humano()||(fase==='rolar'&&tRol<.28&&humano())){const q=fase==='mirar'?o:cam.o||o;if(fase==='mirar')cam.o={x:o.x,z:o.z};const m=g.mao&&arr!=='gira'?Math.max(pit,.55):pit;t=salto?{yaw:ang-(po?.42:.6),p:Math.max(m,.4),d:(po?1.75:1.35)*zoom,x:q.x+Math.cos(ang)*.38,y:.05,z:q.z+Math.sin(ang)*.38,ox:0,oy:0}:{yaw:ang,p:m,d:(po?1.55:1.2)*zoom,x:q.x+Math.cos(ang)*.4,y:.04,z:q.z+Math.sin(ang)*.4,ox:0,oy:0};ky=arr==='gira'||tecla.ArrowLeft||tecla.ArrowRight?22:7}
+  else if((fase==='mirar'&&humano())||fase==='tacada'&&humano()||(fase==='rolar'&&tRol<.28&&humano())){const q=fase==='mirar'?o:cam.o||o;if(fase==='mirar')cam.o={x:o.x,z:o.z};const m=g.mao&&arr!=='gira'?Math.max(pit,.55):pit;t=salto?{yaw:ang-(po?.42:.6),p:Math.max(m,.4),d:(po?1.75:1.35)*zoom,x:q.x+Math.cos(ang)*.38,y:.05,z:q.z+Math.sin(ang)*.38,ox:0,oy:0}:{yaw:ang,p:m,d:(po?1.55:1.2)*zoom,x:q.x+Math.cos(ang)*.4,y:.04,z:q.z+Math.sin(ang)*.4,ox:0,oy:0};ky=arr==='gira'||tecla.ArrowLeft||tecla.ArrowRight||CTL.gira?22:7}
   else{t=geral(g.modo==='rede'&&!humano()?yFix:ang);kv=ky=2.6;if(giro.y||giro.p){t.yaw+=giro.y;t.p=cl(t.p+giro.p,.42,1.35);if(giro.s>.9){ky=14;kv=8}}}
   if((giro.y||giro.p)&&!(pts.size&&!pode()&&arr==='gira')&&(giro.s-=dt)<0){const k=Math.exp(-dt*(pode()?9:1.5));giro.y*=k;giro.p*=k;if(Math.abs(giro.y)+Math.abs(giro.p)<.003)giro.y=giro.p=0}
   const k=ja?1:1-Math.exp(-dt*kv),q=ja?1:1-Math.exp(-dt*ky),dy=Math.atan2(Math.sin(t.yaw-cam.yaw),Math.cos(t.yaw-cam.yaw));
@@ -5749,13 +5842,13 @@ function filma(dt,ja){
 }
 /* ---------- quadro ---------- */
 const eixo=new T.Vector3(),qt=new T.Quaternion();let ult=0,lento=0,nq=0;
-function quadro(agora){requestAnimationFrame(quadro);if(!parado){fotografa(agora);desenha(agora)}}
+let erroC=0;function quadro(agora){requestAnimationFrame(quadro);if(!parado){try{CTL.quadro(cl((agora-ult)/1000,.001,.05))}catch(e){if(!erroC++)console.error(e)}fotografa(agora);desenha(agora)}}
 // as fotos da escolha da mesa mostram o pano e as bolas de agora: cada uma é refeita em um quadro que não chega à tela, com um intervalo entre elas
 let filaF=[],tF=0;const refazF=ms=>{if(!leve&&pronto){filaF=[montada,...[0,1,2,3].filter(n=>n!==montada)];tF=performance.now()+ms}};
 function fotografa(t){if(!filaF.length||t<tF)return;if(!aberto||Mn.at!=='mesa'||querS>=0){filaF=[];return}tF=t+90;const n=filaF.shift(),m=montada,c={...cam};if(n!==m)mudaSala(n);retr={...POSE[n]};desenha(t);fotoS(n);retr=null;if(n!==m)mudaSala(m);Object.assign(cam,c)}
 function desenha(agora){
   const bruto=(agora-ult)/1000,dt=Math.min(.05,bruto||.016);ult=agora;sons=Math.max(0,sons-1);
-  if(bruto<.2&&++nq>30){lento=lento*.96+bruto*.04;if(lento>.03&&pr>1){pr=Math.max(1,pr-.5);lento=.016;nq=0;tela()}}
+  if(bruto<.2&&++nq>30){lento=lento*.96+bruto*.04;if(lento>.03&&pr>PRM){pr=Math.max(PRM,pr-(pr>1?.5:.2));lento=.016;nq=0;tela()}}
   const par=aberto&&fase!=='menu'&&g.modo!=='rede';redeQuadro(dt);
   if(!par){
     for(const a of[...anims]){a.t+=dt*1000;const k=Math.min(1,a.t/a.ms);a.f(k);if(k>=1){anims.splice(anims.indexOf(a),1);a.r()}}
@@ -5788,22 +5881,208 @@ function desenha(agora){
   passeia(dt);filma(dt);cinema(par?0:dt);if(montada===2)ambientes.la.antes();rd.render(cena,camera);
 }
 /* ---------- aparelho em pé com o jogo deitado: o teclado do sistema sairia de lado, então nome e ID da sala usam um teclado do próprio jogo ---------- */
-const campos=[$('nome'),$('cod')],abreT=(()=>{const q=$('tec'),[ro,v]=q.firstElementChild.children;let c=null,ac=0;
+const campos=[$('nome'),$('cod')],abreT=(()=>{const q=$('tec'),[ro,v]=q.firstElementChild.children,CT=()=>document.body.classList.contains('ctrl');let c=null,ac=0,fo=[1,0];
   const mostra=()=>{v.textContent=c.value},poe=t=>{const nome=c.id==='nome';if(nome&&c.value.length>=c.maxLength)return;c.value+=nome&&/\S$/.test(c.value)?t.toLowerCase():t;c.dispatchEvent(new Event('input',{bubbles:true}));mostra()},
     tecla_=(t,cl,f,r)=>{const b=document.createElement('button');b.type='button';if(cl)b.className=cl;if(t[0]==='<')b.innerHTML=t;else b.textContent=t;if(r)b.setAttribute('aria-label',r);b.onclick=f;return b},
     monta=()=>{const nome=c.id==='nome';ro.textContent=nome?'Seu nome':'ID da sala';while(q.children.length>1)q.lastElementChild.remove();
       const L=['1234567890',...(ac?['ÁÂÃÀÉÊÍ','ÓÔÕÚÜÇÑ']:['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'])];for(const l of L){const d=document.createElement('div');for(const t of l)d.append(tecla_(t,'',()=>poe(t)));if(l===L[L.length-1])d.append(tecla_('<svg viewBox="0 0 24 24"><path d="M9 5.500h11.500v13H9L3 12zM12 9.500l5 5M17 9.500l-5 5"/></svg>','f',()=>{c.value=c.value.slice(0,-1);c.dispatchEvent(new Event('input',{bubbles:true}));mostra()},'Apagar'));q.append(d)}
       const d=document.createElement('div');if(nome)d.append(tecla_(ac?'ABC':'ÁÃÇ','f',()=>{ac=ac?0:1;monta()}),tecla_('espaço','e',()=>{if(c.value)poe(' ')}));else d.append(tecla_('Colar','e',async()=>{try{c.value=await navigator.clipboard.readText();c.dispatchEvent(new Event('input',{bubbles:true}));mostra()}catch(e){}}));
-      d.append(tecla_('Pronto','p',()=>{const k=c;abre();k.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}));q.append(d);mostra()};
-  const abre=e=>{c=e||null;ac=0;q.hidden=!c;if(c)monta();else for(const k of campos)k.blur()};
+      d.append(tecla_('Pronto','p',()=>{const k=c;abre();k.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}));q.append(d);mostra();foca()},
+    // com o controle, uma das teclas fica em foco: linha e posição
+    linhas=()=>[...q.children].slice(1).map(d=>[...d.children]),foca=()=>{const l=linhas();fo[0]=cl(fo[0],0,l.length-1);fo[1]=cl(fo[1],0,l[fo[0]].length-1);l.forEach((r,i)=>r.forEach((b,j)=>b.classList.toggle('fo',CT()&&i===fo[0]&&j===fo[1])))},
+    bate=b=>{if(!b)return;b.classList.add('ap');setTimeout(()=>b.classList.remove('ap'),110);b.click()};
+  const abre=e=>{const a=c;c=e||null;ac=0;q.hidden=!c;if(c){fo=[1,0];monta()}else{for(const k of campos)k.blur();if(a&&CT()&&a.getClientRects().length)a.focus()}};
   for(const k of campos)k.addEventListener('click',()=>{if(GIRA.on)abre(k)});
   document.addEventListener('pointerdown',e=>{if(c&&!q.contains(e.target)&&!campos.includes(e.target))abre()},true);
-  abre.ve=()=>{const a=document.activeElement;for(const k of campos){k.readOnly=GIRA.on;k.inputMode=GIRA.on?'none':'text'}if(!GIRA.on){if(c)abre()}else if(!c&&campos.includes(a))abre(a)};return abre})();
+  abre.ve=()=>{const a=document.activeElement;for(const k of campos){k.readOnly=GIRA.on;k.inputMode=GIRA.on||CT()?'none':'text'}if(!GIRA.on){if(c&&!CT())abre()}else if(!c&&campos.includes(a))abre(a)};
+  addEventListener('keydown',e=>{if(e.isTrusted&&c&&!GIRA.on){c=null;q.hidden=true}},true); // quem passa a escrever no teclado de verdade não precisa deste
+  Object.assign(abre,{move(x,y){const l=linhas();if(y){const a=GIRA.caixa(l[fo[0]][fo[1]]),m=a.left+a.width/2;fo[0]=(fo[0]+y+l.length)%l.length;let v=1e9;l[fo[0]].forEach((b,j)=>{const r=GIRA.caixa(b),d=Math.abs(r.left+r.width/2-m);if(d<v){v=d;fo[1]=j}})}else{const n=l[fo[0]].length;fo[1]=(fo[1]+x+n)%n}foca()},
+    ok(){bate(linhas()[fo[0]][fo[1]])},apaga(){bate(q.querySelector('[aria-label=Apagar]'))},espaco(){if(c&&c.id==='nome')bate(q.querySelector('.e'))},pronto(){bate(q.querySelector('.p'))},fecha(){abre()}});return abre})();
 // com a página deitada, o navegador só aceita o arrasto da barra de volume no sentido da tela do aparelho: aqui ela segue o dedo no sentido da página
-for(const v of[$('vmus'),$('vvoz')]){let on=false;const poe=e=>{const r=GIRA.caixa(v);v.value=Math.round(cl((GIRA.x(e)-r.left-10)/(r.width-20),0,1)*20)*5;v.dispatchEvent(new Event('input',{bubbles:true}))};
+for(const v of[$('vmus'),$('vvoz'),$('vmira')]){let on=false;const poe=e=>{const r=GIRA.caixa(v);v.value=Math.round(cl((GIRA.x(e)-r.left-10)/(r.width-20),0,1)*20)*5;v.dispatchEvent(new Event('input',{bubbles:true}))};
 v.addEventListener('pointerdown',e=>{if(!GIRA.on||v.disabled)return;on=true;v.setPointerCapture(e.pointerId);poe(e)});v.addEventListener('pointermove',e=>{if(on)poe(e)});
 for(const t of['pointerup','pointercancel'])v.addEventListener(t,()=>{if(on){on=false;v.dispatchEvent(new Event('change',{bubbles:true}))}})}
 GIRA.muda=()=>{tela();abreT.ve();Mn.ajusta()};GIRA.muda();
+/* ---------- controles ----------
+   Vale o padrão do Xbox. Os botões chegam nesta ordem: 0 A, 1 B, 2 X, 3 Y, 4 LB, 5 RB, 6 LT, 7 RT, 8 Exibir, 9 Menu, 10 e 11 os analógicos
+   apertados, 12 a 15 o direcional. O primeiro controle em que alguém aperta um botão é o do Jogador 1, e o segundo é o do Jogador 2.
+   Com um controle só, ele serve aos dois. Mouse, teclado e toque continuam valendo ao mesmo tempo. */
+const CTL=(()=>{
+  const J=[null,null],falta=[0,0],E=new Map(),AV=$('avc'),corpo=document.body.classList,vai=p=>{if(p&&p.catch)p.catch(()=>{})},ag=()=>performance.now(),o_={x:0,y:0},ligado=()=>corpo.contains('ctrl');
+  let tinha=false,uso=null,tA=0,tVez=0,tB=-9e3,tPop=-9e3,pedal=null,dA=null,andaT=0,prox=0,visto='',espX=0,leg=0,gira=false,AC=null,viu=false;const seta={}; // setas do ajuste fino: quem está segurando cada uma
+  /* ---- letras e desenhos ---- */
+  const S_=(d,c='')=>`<svg viewBox="0 0 24 24"${c} aria-hidden="true">${d}</svg>`,gl=(c,t)=>`<em class="gl ${c}" aria-hidden="true">${t}</em>`,
+    G_={A:gl('gA','A'),B:gl('gB','B'),X:gl('gX','X'),Y:gl('gY','Y'),LB:gl('gK','LB'),RB:gl('gK','RB'),LT:gl('gK','LT'),RT:gl('gK','RT'),LS:gl('gS','L'),RS:gl('gS','R'),
+      D:gl('gD',S_('<path d="M9.400 4h5.200v5.400H20v5.200h-5.400V20H9.400v-5.400H4V9.400h5.400z"/>')),M:gl('gM',S_('<path d="M6 8h12M6 12h12M6 16h12"/>')),V:gl('gM',S_('<path d="M5.500 5.500h8.500V14H5.500zM10 14v4.500h8.500V10H14"/>'))},
+    ICO=S_('<path d="M7.500 6.500h9c2.700 0 4 2.200 4.700 5.600.6 3.200.6 5.900-1.200 5.900-1.700 0-2.600-3-5-3H9c-2.400 0-3.300 3-5 3-1.800 0-1.800-2.700-1.200-5.900.7-3.400 2-5.600 4.700-5.600z"/><path d="M8 9.300v3M6.500 10.800h3M15.200 11.900v.01M17.300 9.900v.01"/>'),
+    // controle da tela Controles: tudo o que tem data-i acende quando é apertado
+    PAD=n=>{const b=(i,d,c='')=>`<${d} class="bs_"/><${d} data-i="${i}"${c}/>`,bo=(i,x,y,l,c)=>b(i,`circle cx="${x}" cy="${y}" r="6.400"`,` style="fill:${c}"`)+`<text x="${x}" y="${y+2.700}">${l}</text>`,an=(i,x,y,c)=>`<circle cx="${x}" cy="${y}" r="15.500" class="fu"/><g class="${c}">${b(i,`circle cx="${x}" cy="${y}" r="10.500"`)}</g>`;
+      return`<svg class="pd" viewBox="0 0 200 134" aria-hidden="true">${b(6,'path d="M46 15c1-9 7-13 14-13 8 0 13 3 15 9l-1 4z"')}${b(7,'path d="M154 15c-1-9-7-13-14-13-8 0-13 3-15 9l1 4z"')}${b(4,'path d="M38 26c3-7 9-10 18-10h19c4 0 6 2 7 6z"')}${b(5,'path d="M162 26c-3-7-9-10-18-10h-19c-4 0-6 2-7 6z"')}
+<path class="cp" d="M50 25c9-4 20-4 30-2 3 .6 5 1 8 1h24c3 0 5-.4 8-1 10-2 21-2 30 2 15 6 25 26 32 53 7 28 6 51-8 54-13 2-22-14-32-24-5-5-10-7-17-7H75c-7 0-12 2-17 7-10 10-19 26-32 24-14-3-15-26-8-54 7-27 17-47 32-53z"/>
+${an(10,56,54,'aL')}${an(11,122,82,'aR')}<g class="dr"><path class="fu" d="M73.500 66.500h9v11h11v9h-11v11h-9v-11h-11v-9h11z"/>${b(12,'path d="M74.500 67.500h7v10l-3.500 3.500-3.500-3.500z"')}${b(13,'path d="M74.500 96.500h7v-10L78 83l-3.500 3.500z"')}${b(14,'path d="M63.500 78.500v7h10L77 82l-3.500-3.500z"')}${b(15,'path d="M92.500 78.500v7h-10L79 82l3.500-3.500z"')}</g>
+${bo(3,144,41,'Y','#ffc93c')}${bo(1,157.500,54,'B','#ff5a4a')}${bo(0,144,67,'A','#7ccf3f')}${bo(2,130.500,54,'X','#4da3ff')}${b(8,'circle cx="88" cy="54" r="4.200"')}${b(9,'circle cx="112" cy="54" r="4.200"')}<text class="nj" x="100" y="43">${n}</text></svg>`};
+  for(const k of[0,1])$('cj'+k).insertAdjacentHTML('afterbegin',PAD(k+1));
+  for(const[i,k]of[['abre','M'],['esq','LB'],['dir','RB'],['pulo','X'],['cam','Y'],['mira','A'],['mic','V'],['ef','D']])$(i).insertAdjacentHTML(i==='mira'?'afterbegin':'beforeend',G_[k].replace('gl ','gl hg ')); // em Voltar à mira, o texto continua por último
+  $('forca').firstElementChild.insertAdjacentHTML('beforeend',G_.RT.replace('gl ','gl hg '));
+  for(const e of document.querySelectorAll('[data-gl]'))e.innerHTML=e.dataset.gl.split(' ').map(k=>G_[k]).join('');for(const e of document.querySelectorAll('.gc'))e.insertAdjacentHTML('afterbegin',ICO);
+  /* ---- leitura ---- */
+  // o navegador do Xbox também pode entregar os botões como teclas, de 195 a 218
+  const KV=new Set(),TECX=[0,1,2,3,5,4,6,7,12,13,14,15,9,8,10,11],falso={index:99,id:'teclas',mapping:'teclas',connected:true,t:0};
+  for(const t of['keydown','keyup'])addEventListener(t,e=>{const c=e.keyCode;if(!(c>=195&&c<=218))return;e.preventDefault();e.stopImmediatePropagation();if(t==='keydown')KV.add(c);else KV.delete(c);falso.t=ag();tinha=true},true);
+  // alguns navegadores entregam o mesmo aperto como botão e como tecla: ele só vale uma vez
+  const PAR={ArrowUp:12,ArrowDown:13,ArrowLeft:14,ArrowRight:15,Enter:0,' ':0,Escape:1,Backspace:1,GoBack:1,BrowserBack:1},tK=Array(17).fill(-9e3),tBt=Array(17).fill(-9e3);
+  addEventListener('keydown',e=>{const i=PAR[e.key],t=ag();if(i===undefined||!e.isTrusted)return;if(t-tBt[i]<130||[...E.values()].some(q=>q.p[i]&&J.indexOf(q.i)>=0)){e.preventDefault();e.stopImmediatePropagation()}else tK[i]=t},true);
+  const lista=()=>{let l=[];try{l=navigator.getGamepads?Array.from(navigator.getGamepads()):[]}catch(e){}l=l.filter(q=>q&&q.connected!==false);if(!l.length&&falso.t)l.push(falso);return l},
+    botao=(q,i)=>{const z=q.buttons[i];return z===undefined?0:typeof z==='number'?z:z.value||(z.pressed?1:0)},conhece=q=>q===falso||q.mapping==='standard'||/xbox|x-box|xinput|045e/i.test(q.id)||!!(P.mapa&&P.mapa[q.id]),
+    // direcional que chega num eixo só: de -1 (cima), no sentido do relógio, até 1; fora disso, está solto
+    chapeu=(v,b)=>{if(!(v>=-1.01&&v<=1.01))return;const n=Math.round((v+1)*3.5)%8;b[12]=+(n===7||n<2);b[15]=+(n>0&&n<4);b[13]=+(n>2&&n<6);b[14]=+(n>4)};
+  // devolve 17 botões, de 0 a 1, e 4 eixos no padrão do Xbox, seja qual for a ordem em que o aparelho entrega
+  function traduz(q,e){
+    const b=e.b,x=e.x;b.fill(0);if(q===falso){const d=(p,n)=>(KV.has(p)?1:0)-(KV.has(n)?1:0);for(const c of KV)if(c<211)b[TECX[c-195]]=1;x[0]=d(213,214);x[1]=d(212,211);x[2]=d(217,218);x[3]=d(216,215);return}
+    const v=i=>botao(q,i),A_=q.axes,a=i=>A_[i]||0;if(!e.r0)e.r0=[...A_];
+    if(q.mapping!=='standard'){
+      const m=P.mapa&&P.mapa[q.id];
+      if(m){let h=null;const le=c=>c===null||c===undefined?0:typeof c==='number'?v(c):c[0]==='h'?(h=c[1],0):cl((a(c[0])-c[1])/(c[2]-c[1]),-1,1);for(let i=0;i<16;i++)b[i]=Math.max(0,le(m[i]));if(h!==null)chapeu(a(h),b);for(let i=0;i<4;i++)x[i]=le(m[16+i]);return}
+      if(A_.length>=8&&/xbox|x-box|xinput|045e/i.test(q.id)){ // Xbox no Linux e no Mac, em navegadores que não fazem a tradução
+        [0,1,2,3,4,5,8,9,16,10,11].forEach((p,i)=>{b[p]=v(i)});for(const[p,i]of[[6,2],[7,5]]){if(a(i))e.mx[p-6]=1;b[p]=e.mx[p-6]?(a(i)+1)/2:0}
+        x[0]=a(0);x[1]=a(1);x[2]=a(3);x[3]=a(4);b[12]=+(a(7)<-.5);b[13]=+(a(7)>.5);b[14]=+(a(6)<-.5);b[15]=+(a(6)>.5);return}
+      const n=i=>Math.abs(e.r0[i]||0)>.8?0:a(i);
+      if(A_.length>9){[2,1,3,0,4,5,6,7,8,9,10,11].forEach((i,p)=>{b[p]=v(i)});x[0]=n(0);x[1]=n(1);x[2]=n(2);x[3]=n(5);if(a(9))e.hv=1;if(e.hv)chapeu(a(9),b);return} // controles genéricos de computador
+      for(let i=0;i<17;i++)b[i]=v(i);for(let i=0;i<4;i++)x[i]=n(i);return}
+    for(let i=0;i<17;i++)b[i]=v(i);for(let i=0;i<4;i++)x[i]=a(i)}
+  const novo_=q=>({i:q.index,q,b:new Float32Array(17),p:new Uint8Array(17),a:new Uint8Array(17),x:[0,0,0,0],u:[0,0,0,0],c:[0,1].map(()=>({x:0,y:0,t:0,a:0,b:0})),mx:[0,0],ana:/xbox|x-box|xinput|045e|054c|dualsense|dualshock|wireless controller/i.test(q.id),d:'',td:0,uso:0,tp:-9e3,calma:0,gem:0,gv:0});
+  const ap=(e,i)=>e.p[i]&&!e.a[i],so=(e,i)=>!e.p[i]&&e.a[i];
+  // analógico gasto, que não volta para o meio: o ponto em que ele fica parado passa a ser o centro
+  const centro=(e,dt)=>{for(const k of[0,1]){const x=e.x[k*2],y=e.x[k*2+1],q=e.c[k],m=hy(x,y);if(hy(x-q.x,y-q.y)>.012){q.x=x;q.y=y;q.t=0}else if((q.t+=dt)>1.1&&m<.22||q.t>5&&m<.4){q.a=x;q.b=y}}},
+  // zona morta redonda: perto do centro não conta, e a força cresce a partir dali
+    st=(e,k)=>{const q=e.c[k],x=e.x[k*2]-q.a,y=e.x[k*2+1]-q.b,m=hy(x,y);if(m<.17)return[0,0,0];const f=Math.min(1,(m-.17)/.76);return[x/m*f,y/m*f,f]},curva=v=>Math.sign(v)*Math.abs(v)**2.3;
+  /* ---- vibração ---- */
+  const vibra=(i,ms,f,w=f)=>{if(P.vib===false||i===null||i===undefined)return;const q=lista().find(z=>z.index===i);if(!q||q===falso)return;try{const a=q.vibrationActuator,h=q.hapticActuators&&q.hapticActuators[0];if(a&&a.playEffect)vai(a.playEffect('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:cl(f,0,1),weakMagnitude:cl(w,0,1)}));else if(h&&h.pulse)vai(h.pulse(cl(Math.max(f,w),0,1),ms))}catch(e){}},
+    pulsa=(i,l)=>{let t=0;for(const[ms,f,p]of l){setTimeout(()=>vibra(i,ms,f),t);t+=ms+p}},UM=[[200,.7,0]],DOIS=[[130,.7,120],[130,.7,0]],BOM=[[140,.5,80],[140,.6,80],[420,.9,0]],
+    dois=()=>g.modo==='dois'&&J[0]!==null&&J[1]!==null,de=k=>g.modo==='dois'?(dois()?J[k]:J[0]!==null?J[0]:J[1]):uso!==null&&E.has(uso)?uso:J[0]!==null?J[0]:J[1],
+    local=()=>g.modo==='dois'?g.vez:humano()?0:-1,sente=(ms,f,w)=>{const k=local();if(k>=0&&ligado())vibra(de(k),ms,f,w)};
+  /* ---- avisos ---- */
+  function avisa(k,t,ms=3400){clearTimeout(tA);const i=AV.firstElementChild;i.innerHTML=k<0?'':ICO+`<b>${k+1}</b>`;i.hidden=k<0;AV.lastElementChild.innerHTML=t;AV.classList.toggle('alto',aberto);AV.classList.add('vi');tA=setTimeout(()=>AV.classList.remove('vi'),ms)}
+  const quieto=()=>{clearTimeout(tA);AV.classList.remove('vi')};
+  // as frases do jogo falam de mouse e de toque; com o controle na mão, elas falam dos botões dele
+  const FR=[['Arraste a branca para escolher o lugar.','Escolha o lugar da branca com o analógico esquerdo.'],['arraste a branca, mire e solte a força.','leve a branca com o analógico esquerdo e mire com o direito.'],['Arraste para recolocar.','Recoloque com o analógico esquerdo.'],['arraste a branca para onde quiser.','leve a branca para onde quiser com o analógico esquerdo.'],['Salto: puxe a força','Salto: aperte o gatilho direito']];
+  frase=t=>{if(!t||!ligado())return t;if(/olhar em volta|vira a câmera/.test(t))return'O analógico direito vira a câmera. Aperte A para voltar à mira.';for(const[a,b]of FR)t=t.replace(a,b);return t};
+  function modo(v){if(v===ligado())return;corpo.toggle('ctrl',v);for(const k of campos)k.inputMode=v||GIRA.on?'none':'text';if(v){for(const b of document.querySelectorAll('#menu .q,#conf .q,#fim .q'))b.classList.remove('q');dicaPasso(false);Mn.ctl('foco')}else{solta_();legenda(false)}Mn.atualiza()}
+  /* ---- quem é quem ---- */
+  function entra(e){
+    const k=falta[0]&&J[0]===null?0:falta[1]&&J[1]===null?1:J[0]===null?0:J[1]===null?1:-1;if(k<0){if(!e.x3){e.x3=1;avisa(-1,'Os dois controles já estão em uso.')}return}
+    const volta=falta[k];J[k]=e.i;falta[k]=0;pulsa(e.i,k?DOIS:UM);
+    if(!conhece(e.q))avisa(k,'Este controle não segue o padrão do Xbox. Se algum botão trocar de lugar, acerte em Controles.',7000);
+    else avisa(k,volta?`Controle do Jogador ${k+1} de volta`:`Controle ${k+1} conectado: Jogador ${k+1}${k&&g.modo!=='dois'&&fase!=='menu'?' no modo Dois jogadores':''}`,volta?2600:4200);
+    if(volta>1&&!$('conf').hidden)Mn.fechaC();if(!volta&&(P.ctl|0)<3&&!aberto&&fase!=='fim')legenda(true);ui()}
+  function sai(e){
+    E.delete(e.i);const k=J.indexOf(e.i);if(pedal&&pedal.e===e||dA===e.i)solta_();if(AC&&AC.e===e)AC=null;if(e.i===uso)uso=null;if(k<0)return;J[k]=null;ui();
+    if(fase==='menu'||fase==='fim'||!(ligado()||g.modo==='dois'&&ag()-e.uso<3e5)){avisa(k,`Controle ${k+1} desligado`);return}
+    falta[k]=1;Mn.fechaC();if(!aberto)abre(true);falta[k]=2;quieto();
+    Mn.pergunta(`Controle ${k+1} desconectado`,(g.modo==='dois'?`O Jogador ${k+1} ficou sem controle. `:'')+'Ligue de novo e aperte um botão, ou continue sem ele: mouse, teclado e toque também funcionam.',[['Continuar sem ele','',()=>{falta[k]=0;if(aberto&&Mn.at==='pausa')abre(false)}]])}
+  function troca_(){[J[0],J[1]]=[J[1],J[0]];falta[0]=falta[1]=0;for(const k of[0,1])pulsa(J[k],k?DOIS:UM);ui();avisa(J[0]!==null&&J[1]!==null?-1:J[0]!==null?0:1,J[0]!==null&&J[1]!==null?'Os controles trocaram de jogador':`Agora este é o controle do Jogador ${J[0]!==null?1:2}`,2600)}
+  /* ---- telas do jogo que falam dos controles ---- */
+  function ui(){
+    const n=J.filter(v=>v!==null).length,dj=g.modo==='dois'&&fase!=='menu',est=!!AC;
+    for(const k of[0,1]){const t=J[k]!==null;$('j'+k).classList.toggle('gcv',dj&&(t||n===1));const c=$('cj'+k);c.classList.toggle('tem',t);if(!est)c.querySelector('p').textContent=t?'Conectado':n?'Ligue outro, ou usem o mesmo':XB?'Segure ☰ até o cursor sumir':'Ligue e aperte um botão';$('ectl').children[1].children[k].classList.toggle('tem',t)}
+    $('ectl').firstElementChild.textContent=n===2?'Um para cada jogador':n?'Um para os dois':'Ligue um ou dois';$('ctroca').disabled=!n;$('cacerta').hidden=est||!J.some(i=>i!==null&&E.has(i)&&E.get(i).q!==falso&&E.get(i).q.mapping!=='standard')}
+  function legenda(v){clearTimeout(leg);const e=$('lctl');if(!v){e.classList.remove('on');return}if(aberto||fase==='menu'||fase==='fim')return;
+    e.innerHTML=(pe.on?[[G_.LS,'Andar'],[G_.RS,'Olhar'],[G_.A,'Voltar à mira']]:[[G_.RS,'Mirar'],[G_.RT,'Força: aperte e solte'],[G_.LS,pode()&&g.mao?'Levar a branca':'Andar'],[G_.LT,'Mira fina'],[G_.D,'Efeito'],[G_.X,'Salto'],[G_.Y,'Câmera'],[G_.M,'Pausa']]).map(([a,t])=>`<span>${a}${t}</span>`).join('');
+    e.classList.add('on');leg=setTimeout(()=>legenda(false),12000)}
+  /* ---- mira, força e passeio ---- */
+  function solta_(){if(pedal||dA!==null){pedal=null;dA=null;carga=null;if(fase==='mirar'){pux=0;mostraF(0)}}for(const k in seta){delete tecla[k];delete seta[k]}o_.x=o_.y=0}
+  // com a bola na mão, o analógico esquerdo leva a branca na direção em que a câmera olha; ao encostar em outra bola, ela escorrega
+  function leva(lx,ly,m,dt,fino){const o=balls[0],y=cam.yaw,v=(fino?.12:.8)*m**1.4*dt/(m||1),dx=(Math.cos(y)*-ly-Math.sin(y)*lx)*v,dz=(Math.sin(y)*-ly+Math.cos(y)*lx)*v,X=cl(o.x+dx,-A+R,g.mao==='cozinha'?-A/2:A-R),Z=cl(o.z+dz,-B+R,B-R);
+    for(const[a,b]of[[X,Z],[X,o.z],[o.x,Z]])if(vaga(balls,a,b,g.mao)){o.x=a;o.z=b;break}if(g.saida)ang=Math.atan2(-o.z,A/2-o.x)}
+  // gatilho: a força é o quanto ele está apertado. Quando o dedo sai, vale o que estava antes de ele começar a voltar
+  function gatilho(e,dt){
+    const v=e.b[7];if(v>.06&&v<.94)e.ana=true;const y=cl((v-.07)/.88,0,1);
+    if(!pedal){if(y>.03&&!e.gv&&carga===null){e.gv=1;someFeito();legenda(false);if(!e.ana&&v>.94){carga=0;pedal={e,dig:1}}else pedal={e,f:0,y:0,cai:0}}if(!pedal)return}
+    if(pedal.e!==e)return;
+    if(pedal.dig){if(e.ana){carga=null;pedal={e,f:y,y,cai:0};return}if(v<.5){const p=pux;pedal=null;carga=null;solta(p)}return} // gatilho sem meio-termo: a força sobe e desce sozinha
+    const p=pedal,vel=(y-p.y)/Math.max(dt,.004);p.y=y;p.cai=vel<-2.6?.12:Math.max(0,p.cai-dt);
+    if(y<=.03){pedal=null;if(p.cai||p.f>.15)solta(p.f);else{pux=0;mostraF(0)}return} // quem afrouxa o dedo devagar até o fim desiste da tacada
+    if(!p.cai)p.f+=(y-p.f)*(1-Math.exp(-dt*22));pux=p.f;mostraF(pux)}
+  function jogo(e,dt){
+    if(ap(e,9)){solta_();abre(true);return}
+    if(dois()&&J[g.vez]!==e.i){if([0,1,2,3,5,7].some(i=>ap(e,i))&&ag()>tVez){tVez=ag()+2600;avisa(g.vez,`Agora é a vez do Jogador ${g.vez+1}`,1900);vibra(e.i,70,.25)}return}
+    if(VOZ.vale()){if(ap(e,8))VOZ.tecla();if(so(e,8))VOZ.solta()}else if(ap(e,8))legenda(!$('lctl').classList.contains('on'));
+    if(ap(e,0)||ap(e,1)){if(emCine()){pula();return}if(segueMsg())return}
+    const[lx,ly,lm]=st(e,0),[rx,ry]=st(e,1),m=pode()&&!pe.on,fino=e.b[6]>.3,vm=2**((ate(P.vmira,100,50)-50)/36),carr=carga!==null||!!pedal;
+    // analógico esquerdo: anda pela sala ou, com a bola na mão, leva a branca
+    if(ap(e,10)&&!carr){if(pe.on)senta();else levanta()}
+    if(m&&g.mao){andaT=0;if(lm&&!carr){someFeito();leva(lx,ly,lm,dt,fino)}}else if(!carr){if(lm<=(m?.6:.3))andaT=0;else andaT+=dt;if(pe.on||andaT>(m?.18:.1)){o_.x=lx;o_.y=-ly}}
+    // analógico direito: mira na sua vez; fora dela, gira a câmera
+    if(rx||ry){if(pe.on){pe.yaw+=curva(rx)*2.7*vm*dt;pe.p=cl(pe.p+curva(ry)*1.7*dt,-.8,1.2)}
+      else if(m){if(Math.abs(rx)>.1)someFeito();const d=curva(rx)*1.75*vm*(fino?.14:1)*(carr?.3:1)*dt;if(d){ang+=d;gira=true}if(vista==='topo')zoom=cl(zoom*Math.exp(curva(ry)*1.1*dt),.55,1.7);else if(!fino)pit=cl(pit+curva(ry)*.95*dt,.13,1.15)}
+      else if(vista!=='topo'){giro.y+=curva(rx)*1.9*dt;giro.p=cl(giro.p+curva(ry)*1.1*dt,-.5,.6);giro.s=1.1}}
+    if(pe.on){if(ap(e,0)||ap(e,1)||ap(e,3))senta();return}
+    if(ap(e,3)&&!carr)troca();if(!m){if((pedal||dA!==null)&&!pode())solta_();return}
+    for(const[i,k]of[[4,'ArrowLeft'],[5,'ArrowRight']])if(ap(e,i)&&!tecla[k]){tecla[k]=1e-4;seta[k]=[e,i]}
+    // direcional: ponto em que o taco bate na branca
+    const ex=e.p[15]-e.p[14],ey=e.p[12]-e.p[13],t0=[12,13,14,15].some(i=>ap(e,i));if(ex||ey){const t=t0?.13:(e.te=(e.te||0)+dt)>.28?1.2*dt:0;if(t0)e.te=0;if(t){let x=ef[0]+ex*t*LIM,y=ef[1]+ey*t*LIM;const l=hy(x,y)/LIM;if(l>1){x/=l;y/=l}ef=[x,y];if(hy(x,y)<.02)ef=[0,0];mostraEf()}}
+    if(ap(e,11)){ef=[0,0];mostraEf()}
+    if(ap(e,2)&&!carr)pula9();
+    if(ap(e,1)){if(carr){solta_();return}if(salto)poeSalto(false);else if(vista==='topo')troca()}
+    // A: a força sobe e desce enquanto ele está apertado
+    if(ap(e,0)&&!carr){someFeito();legenda(false);carga=0;dA=e.i}if(so(e,0)&&dA===e.i){const p=pux;dA=null;carga=null;solta(p);return}
+    if(dA===null)gatilho(e,dt)}
+  /* ---- menus ---- */
+  function menu(e,dt){
+    // direcional ou analógico esquerdo, com repetição para quem segura
+    const[lx,ly,lm]=st(e,0);let dx=e.p[15]-e.p[14],dy=e.p[13]-e.p[12],anda=false;if(!dx&&!dy&&lm>.55&&!(aberto&&Mn.at==='ctl'&&$('conf').hidden)){if(Math.abs(lx)>Math.abs(ly))dx=Math.sign(lx);else dy=Math.sign(ly)}if(dx&&dy)dx=0;
+    const d=dx||dy?dx+','+dy:'';if(d!==e.d){e.d=d;e.td=.4;anda=!!d}else if(d&&(e.td-=dt)<0){e.td=.1;anda=true}
+    if(!$('tec').hidden){if(anda)abreT.move(dx,dy);if(ap(e,0))abreT.ok();if(ap(e,1))abreT.fecha();if(ap(e,2))abreT.apaga();if(ap(e,3))abreT.espaco();if(ap(e,9))abreT.pronto();return}
+    if(anda)Mn.ctl('move',dx,dy);if(ap(e,0))Mn.ctl('ok');if(ap(e,1)&&ag()-tPop>350)Mn.ctl('volta');if(!Mn.camada())return;
+    if(ap(e,9)&&aberto&&fase!=='menu'&&fase!=='fim'){abre(false);return}if(ap(e,4)||ap(e,5))Mn.ctl('aba',ap(e,5)?1:-1);if(VOZ.vale()){if(ap(e,8))VOZ.tecla();if(so(e,8))VOZ.solta()}
+    const[,ry]=st(e,1);if(ry)Mn.ctl('rola',ry*900*dt)}
+  /* ---- controle fora do padrão: cada botão do desenho acende, e a pessoa aperta o mesmo no controle dela ---- */
+  const PASSOS=['A','B','X','Y','LB','RB','LT','RT','Exibir (à esquerda do Menu)','Menu','direcional para cima','direcional para baixo','direcional para a esquerda','direcional para a direita','analógico esquerdo para a direita','analógico esquerdo para baixo','analógico direito para a direita','analógico direito para baixo'],ONDE_=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,18,19];
+  function acerta(q,e,dt){
+    const a=AC,x=q.axes;let c=null;a.t+=dt;if(Mn.at!=='ctl'||!aberto){AC=null;ui();mostraC();return}
+    for(let i=0;i<q.buttons.length&&c===null;i++)if(botao(q,i)>.5)c=i;for(let i=0;i<x.length&&c===null;i++){const r=e.r0[i]||0,v=x[i],h=Math.abs(r)>1.01;if(h?Math.abs(v)<=1.01:Math.abs(v-r)>.55)c=h?['h',i]:[i,+r.toFixed(2),v>r?1:-1]}
+    if(!a.solto){if(c===null)a.solto=true;return}const eixo=ONDE_[a.n]>15;if(c===null&&a.t<(eixo?12:8))return;
+    a.m[ONDE_[a.n]]=eixo&&typeof c==='number'?null:c; // sem analógico: qualquer botão passa adiante
+    if(c&&c[0]==='h'){for(let i=12;i<16;i++)a.m[i]=c;a.n=14}else a.n++;a.t=0;a.solto=false;if(c!==null)Mn.muda();
+    if(a.n<18){mostraA();return}(P.mapa=P.mapa||{})[q.id]=a.m;grava();AC=null;e.calma=1;ui();mostraC();avisa(a.k,'Pronto: este controle agora segue o padrão do Xbox',3600)}
+  function mostraA(){const c=$('cj'+AC.k),i=ONDE_[AC.n];for(const q of c.querySelectorAll('.pede'))q.classList.remove('pede','px','py');const a=i>15?c.querySelector(i<18?'.aL':'.aR'):c.querySelector(`[data-i="${i}"]`);a.classList.add('pede');if(i>15)a.classList.add(i%2?'py':'px');c.querySelector('p').textContent=`Aperte: ${PASSOS[AC.n]} (${AC.n+1} de 18). Se não tiver, ${i>15?'aperte um botão':'espere'}.`}
+  /* ---- a cada quadro ---- */
+  function quadro(dt){
+    const t=ag();gira=false;if(!tinha&&t<prox)return;prox=t+240;if(document.hasFocus())viu=true;if(document.hidden||viu&&!TVX&&!document.hasFocus()){ // em outra janela, o controle é do outro programa
+      for(const e of E.values())e.calma=1;solta_();return}
+    const l=lista();if(l.length)tinha=true;else if(!E.size){tinha=false;if(XB&&!espX&&fase==='menu'&&$('carga').hidden){espX=1;avisa(-1,'Para jogar com o controle, segure o botão '+G_.M+' até o cursor sumir.',15000)}return}
+    for(const e of[...E.values()])if(!l.some(q=>q.index===e.i))sai(e);
+    for(const q of l){let e=E.get(q.index);if(!e)E.set(q.index,e=novo_(q));e.q=q;e.a.set(e.p);traduz(q,e);for(let i=0;i<17;i++)e.p[i]=e.b[i]>(i===6||i===7?.35:.5)?1:0;centro(e,dt);
+      for(const i of[0,1,12,13,14,15])if(ap(e,i)){if(t-tK[i]>130)tBt[i]=t;else if(Mn.camada()){e.a[i]=1;if(i>11){e.d=['0,-1','0,1','-1,0','1,0'][i-12];e.td=.4}}else for(const k in PAR)if(PAR[k]===i)delete tecla[k]}
+      const x=e.x,botoes=e.p.some(v=>v),mexe=botoes||hy(x[0],x[1])>.5||hy(x[2],x[3])>.5;if(e.p.some((v,i)=>v&&!e.a[i]))e.tp=t;if(ap(e,1)||so(e,1))tB=t;if(AC&&AC.e===e){acerta(q,e,dt);continue}
+      if(botoes&&J.indexOf(e.i)<0){ // alguns programas mostram o mesmo controle duas vezes: se outro apertou os mesmos botões na mesma hora, é ele
+        if(e.gem||[...E.values()].some(o=>o!==e&&J.indexOf(o.i)>=0&&t-o.tp<120&&o.p.some(v=>v)&&o.p.every((v,i)=>v===e.p[i]))){e.gem=1;continue}
+        entra(e);e.calma=1}
+      if(!botoes)e.gem=0;if(J.indexOf(e.i)<0)continue;if(e.calma){e.a.set(e.p);if(!mexe)e.calma=0;else if(t-e.tp<60)modo(true);continue} // o primeiro aperto só apresenta o controle
+      const u=e.u,vivo=e.tp===t||hy(x[0]-u[0],x[1]-u[1])>.2||hy(x[2]-u[2],x[3]-u[3])>.2;if(vivo){for(let i=0;i<4;i++)u[i]=x[i];modo(true);uso=e.i;e.uso=t;if(e.tp===t){audio();musica.toque()}}}
+    o_.x=o_.y=0;for(const e of[...E.values()]){if(J.indexOf(e.i)<0||e.calma||AC&&AC.e===e)continue;
+      if(Mn.camada()||!$('tec').hidden){if(pedal||dA!==null)solta_();menu(e,dt)}else if(fase!=='menu')jogo(e,dt);if(e.b[7]<.05)e.gv=0;else if(e.b[7]>.0964&&(!pedal||pedal.e!==e))e.gv=1}
+    for(const k in seta){const[e,i]=seta[k];if(!e.p[i]||!E.has(e.i)||!pode()||pe.on){delete tecla[k];delete seta[k]}}
+    if(aberto&&Mn.at==='ctl')mostraC();const c=g.modo+(fase==='menu'?0:1);if(c!==visto){visto=c;ui()}}
+  // tela Controles: cada botão apertado acende no desenho
+  function mostraC(){for(const k of[0,1]){const e=E.get(J[k]),c=$('cj'+k),a=AC&&AC.k===k;if(!a)for(const q of c.querySelectorAll('.pede'))q.classList.remove('pede','px','py');for(const q of c.querySelectorAll('[data-i]')){const v=e&&!a?e.b[+q.dataset.i]:0,s=v>.06?Math.max(.3,v).toFixed(2):'0';if(q.v_!==s)q.style.opacity=q.v_=s}
+    for(const[s,n]of[['.aL',0],['.aR',1]]){const q=c.querySelector(s),[x,y]=e&&!a?st(e,n):[0,0],m=x||y?`translate(${(x*5.5).toFixed(1)}px,${(y*5.5).toFixed(1)}px)`:'';if(q.v_!==m)q.style.transform=q.v_=m}}}
+  /* ---- arranjos ---- */
+  try{if(XB||'gamepadInputEmulation'in navigator)navigator.gamepadInputEmulation='gamepad'}catch(e){} // no Xbox, pede os botões em vez do cursor
+  if(TVX)document.documentElement.classList.add('tv');
+  let mx=null,my=0;addEventListener('pointermove',e=>{const m=mx!==null&&hy(e.screenX-mx,e.screenY-my);if(mx!==null&&m<5)return;mx=e.screenX;my=e.screenY;if(m&&e.pointerType==='mouse')modo(false)},{passive:true,capture:true});
+  for(const t of['pointerdown','keydown'])addEventListener(t,e=>{if(e.isTrusted)modo(false)},{passive:true,capture:true});
+  addEventListener('gamepadconnected',()=>{tinha=true});addEventListener('blur',solta_);
+  $('ctroca').onclick=troca_;$('cacerta').onclick=()=>{const k=J.findIndex(i=>i!==null&&E.has(i)&&E.get(i).q!==falso&&E.get(i).q.mapping!=='standard');if(k<0)return;AC={k,e:E.get(J[k]),n:0,t:0,m:Array(20).fill(null),solto:false};quieto();ui();mostraC();mostraA()};ui();
+  return{quadro,ligado,legenda,troca:troca_,get x(){return o_.x},get y(){return o_.y},get gira(){return gira},
+    comeco(){if((P.ctl|0)<3){P.ctl=(P.ctl|0)+1;grava();legenda(true)}},testa(){for(const k of[0,1])pulsa(J[k],k?DOIS:UM)},
+    // o navegador do Xbox pode transformar o B em Voltar: o mesmo aperto só vale uma vez
+    noB(){const t=ag();if(t-tB<600||lista().some(q=>q!==falso&&botao(q,1)>.5))return true;tPop=t;return false},
+    bate(v){sente(90+v*9,.15+v*.11,.2+v*.08)},cai(){sente(150,.5,.25)},falta(){const k=local();if(k>=0&&ligado())pulsa(de(k),[[120,.35,90],[120,.35,0]])},
+    vez(){if(dois()&&ligado()){const k=g.vez;setTimeout(()=>{if(dois()&&!aberto)vibra(J[k],120,.45)},350);if(g.saida)avisa(k,`Jogador ${k+1} dá a saída`,3000)}},
+    fim(r,w){if(!ligado())return;if(dois()&&w>=0){pulsa(J[w],BOM);vibra(J[1-w],380,.3)}else pulsa(de(0),r==='d'?[[380,.3,0]]:BOM)},
+    get estado(){return{J:[...J],falta:[...falta],uso,ctrl:ligado(),pedal:!!pedal,f:pedal&&pedal.f,n:E.size,ac:AC&&AC.n}}}
+})();
 /* ---------- carregamento ----------
    Tudo o que aparece no jogo é montado e mandado para a placa de vídeo antes do menu: as quatro salas, os treze tacos e os efeitos.
    Depois disso, começar a partida, andar e trocar de sala não montam mais nada. */

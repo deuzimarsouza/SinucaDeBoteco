@@ -1,6 +1,6 @@
 # Sinuca 3D
 
-Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. É bola 8: lisas contra listradas, e a preta por último.
+Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou no console. É bola 8: lisas contra listradas, e a preta por último.
 
 ## Colocar no ar com o GitHub Pages
 
@@ -27,11 +27,13 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Falar com o amigo, no online | Botão do microfone, ao lado do placar | V |
 | Pausar | Botão de pausa, no canto de cima | Esc |
 
+Para jogar com um ou dois controles, veja [Jogar com controle](#jogar-com-controle).
+
 ## Menu
 
 Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco.
 
-- **Menu principal:** contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Como jogar** e **Instalar**.
+- **Menu principal:** contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
 - **Antes de começar:** você escolhe a sala, a dificuldade, as bolas, o pano e o taco. As fotos das salas mostram o pano e as bolas escolhidos.
 - **Pausa:** traz só o que vale durante o jogo.
 
@@ -104,7 +106,7 @@ No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela 
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões 46, 47 e 48 jogam juntas normalmente. A conversa por voz precisa da 48 nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões de 46 a 49 jogam juntas normalmente. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -125,11 +127,49 @@ A voz vai direto de um aparelho para o outro. Quando a rede não deixa, ela pass
 - **Microfone bloqueado:** toque no ícone ao lado do endereço do site e libere o microfone. No aplicativo instalado no Android, a permissão fica nas informações do app.
 - **iPhone e iPad:** o sistema pede a permissão de novo de tempos em tempos, e sempre que o jogo instalado é aberto. É assim com todos os sites.
 
+## Jogar com controle
+
+O jogo segue o padrão do Xbox. Ligue o controle, por cabo ou Bluetooth, e aperte um botão: ele é reconhecido na hora. Mouse, teclado e toque continuam valendo, e as letras dos botões aparecem na tela só enquanto o controle está em uso.
+
+| Botão | Na mesa |
+| --- | --- |
+| Analógico direito | Mira e vira a câmera |
+| RT | Força: aperte até onde quiser e solte para tacar |
+| A | Força que sobe e desce: segure e solte para tacar |
+| B | Cancela a tacada, ou volta |
+| LT, segurado | Mira fina |
+| LB e RB | Ajuste fino da mira |
+| Direcional | Efeito na bola branca |
+| X | Salto |
+| Y | Troca a câmera |
+| Analógico esquerdo | Anda pela sala. Com a bola na mão, leva a branca |
+| Exibir | Microfone, no online. Nos outros modos, mostra os botões na tela |
+| Menu | Pausa |
+
+Apertar o analógico esquerdo levanta para andar, e apertar o direito centraliza o efeito. Soltar o gatilho bem devagar, até o fim, desiste da tacada. Nos menus, o direcional ou o analógico esquerdo navega, A escolhe, B volta, e LB e RB trocam a sala ou o jogador do taco. Para escrever o nome ou o ID da sala, o jogo abre um teclado na tela.
+
+### Dois controles
+
+- O primeiro controle em que alguém aperta um botão é o do **Jogador 1**, e o segundo é o do **Jogador 2**. O jogo avisa na tela, e o controle vibra uma vez para o 1 e duas para o 2.
+- Em **Dois jogadores**, cada controle só comanda na vez do dono. Os dois podem pausar.
+- Com um controle só, ele serve aos dois. Nos outros modos, qualquer controle joga por você.
+- **Controles**, no menu e na pausa, mostra o que cada um está apertando, troca os jogadores e ajusta a velocidade da mira e a vibração.
+- Se um controle desligar no meio da partida, o jogo pausa. Ao ligar de novo, ele volta para o mesmo jogador.
+
+### Onde funciona
+
+- **Computador:** Chrome, Edge, Firefox e Safari. No Firefox e no Safari, o som pode esperar um clique, um toque ou uma tecla, porque eles não contam o controle.
+- **Celular e tablet:** controles por Bluetooth ou de encaixe, no Android e no iPhone.
+- **Xbox:** abra o endereço do jogo no Microsoft Edge do console. O navegador começa com um cursor: segure o botão Menu (☰) até ele sumir, e o controle passa a comandar o jogo.
+- **Televisão:** as que têm um navegador com suporte a controles. As letras ficam maiores, com uma margem nas beiras.
+
+Se o controle não seguir o padrão do Xbox, como alguns genéricos de computador, a tela **Controles** mostra **Acertar os botões**: cada botão do desenho acende, e você aperta o mesmo no seu. O jogo guarda a escolha.
+
 ## Modos
 
 - Contra o computador: fácil, médio ou difícil
 - Online, com convite por link ou ID de sala
-- Dois jogadores, no mesmo aparelho
+- Dois jogadores, no mesmo aparelho, com um controle para cada um se você quiser
 - Treino livre
 
 ## Salas, pano e tacos
