@@ -451,6 +451,30 @@ background:radial-gradient(80% 78% at 50% 50%,rgba(11,13,15,.92),rgba(11,13,15,.
 /* revanche no online: o botão chama quando o amigo quer jogar e, na espera, a bola vai e volta */
 #fim .go #fjoga.chama,#fim.pronto .go #fjoga.chama{animation:chama 1.4s ease-out infinite!important;background:#fff}@keyframes chama{0%{box-shadow:inset 0 -.17em 0 #0000002b,0 0 0 0 #fff6e0c0}75%,100%{box-shadow:inset 0 -.17em 0 #0000002b,0 0 0 1.1em #fff6e000}}
 #fim .go #fjoga.espera{color:#fff;background:var(--pano,#12656e)}#fim .go #fjoga.espera::before{content:none}#fim .go #fjoga.espera::after{animation:vaivem 1.15s cubic-bezier(.45,.05,.55,.95) infinite alternate}@keyframes vaivem{from{left:.52em;transform:none}to{left:calc(100% - 1.60em);transform:rotate(720deg)}}
+/* ---------- voz dos jogadores ---------- */
+#voz{position:fixed;z-index:3;top:var(--gt);right:calc(var(--gr) + var(--lw) + 9px);display:grid;justify-items:end;gap:9px;pointer-events:none;transition:opacity .25s}
+.acabou:not(.pausa) #voz,.jogando:not(.pausa) #voz{right:var(--gr)}body.cine #voz{opacity:0}body.cine #voz *{pointer-events:none!important}
+#mic{position:relative;width:var(--b);height:var(--b);padding:0;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:var(--pn);border:1px solid var(--li);touch-action:none;-webkit-touch-callout:none;transition:transform .4s cubic-bezier(.2,1.9,.35,1),background-color .2s,color .2s,border-color .2s}
+#mic::after{content:"";position:absolute;left:-8px;top:-8px;right:-8px;bottom:-8px}
+#micn{position:absolute;left:calc(var(--b)*-.25 - 1px);top:calc(var(--b)*-.25 - 1px);width:calc(var(--b)*1.5);height:calc(var(--b)*1.5);pointer-events:none}
+@media(hover:hover){#mic:hover{background:#2b2f33e6}}#mic.ap{transform:scale(.9);transition-duration:.08s}#mic.nao svg{opacity:.5}
+#mic svg{position:relative;width:56%;height:56%}
+#mic .rm{stroke-dasharray:23.200 70;stroke-dashoffset:0;transition:stroke-dashoffset .3s cubic-bezier(.3,.7,.3,1)}#mic[aria-pressed=true] .rm{stroke-dashoffset:25}
+#mic[aria-pressed=true]{background:var(--mf);color:var(--ink);border-color:var(--mf)}
+#mic i{display:none}#mic.liga i{display:block;position:absolute;left:-5px;top:-5px;right:-5px;bottom:-5px;border-radius:50%;border:2.5px solid #ffffff2e;border-top-color:var(--mf);animation:rodaM .8s linear infinite}@keyframes rodaM{to{transform:rotate(1turn)}}
+#vozm{margin:0;max-width:min(440px,calc(56*var(--vw)));padding:9px 15px;border-radius:14px;background:var(--pn);border:1px solid var(--li);font-weight:600;line-height:1.3;opacity:0;visibility:hidden;transform:translateY(-7px) scale(.96);transform-origin:100% 0;transition:opacity .2s,transform .34s cubic-bezier(.2,1.6,.4,1),visibility 0s .2s}
+.vl{display:flex;align-items:center;gap:9px}
+/* sem o placar na tela, o nome de quem fala fica ao lado do botão */
+#vozd{display:none;align-items:center;gap:9px;height:calc(var(--b) - 8px);padding:0 14px;border-radius:99px;background:var(--pn);border:1px solid var(--li);transition:box-shadow .18s}#vozd b{font-weight:600;max-width:calc(30*var(--vw));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vozd .vz{position:static;display:block}#vozd.falando{box-shadow:0 0 0 2.5px #35c97a}
+.acabou:not(.pausa) #vozd,.jogando:not(.pausa) #vozd{display:flex}
+#vozm.vi{opacity:1;visibility:visible;transform:none;transition-delay:0s}#vozm.chama{pointer-events:auto;cursor:pointer;background:var(--mf);border-color:var(--mf);color:var(--ink)}#vozm.chama:active{transform:scale(.95)}
+/* quem está com o microfone ligado e quem está falando */
+.jog{position:relative;transition:background .25s,color .25s,box-shadow .18s}.vz{position:absolute;right:11px;top:11px;width:16px;height:15px;display:none}.jog.mic .vz{display:block}.jog.mic b{padding-right:25px}
+.jog.falando{box-shadow:0 0 0 2.5px #35c97a}
+.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 24px)}.comvoz #msg span{max-width:480px}
+@media(max-width:700px),(max-height:520px){#voz{right:calc(var(--gr) + var(--lw) + 8px);gap:13px}#vozd{font-size:13px;padding:0 11px;gap:7px}#vozm{font-size:13px;padding:6px 11px;border-radius:11px}.vz{right:7px;top:7px;width:13px;height:12px}.jog.mic b{padding-right:18px}.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 20px)}}
+@media(max-width:640px){.acabou:not(.pausa) .vl{flex-direction:column-reverse;gap:8px}.acabou:not(.pausa) #vozd{width:var(--b);padding:0;justify-content:center}.acabou:not(.pausa) #vozd b{display:none}}
+@media(prefers-reduced-motion:reduce){#mic.liga i{animation-duration:2.4s}}
 </style>
 </head>
 <body class="carrega">
@@ -504,7 +528,7 @@ const CARGA=(()=>{
     erro(s){g.livre=true;clearInterval(vem);c.hidden=false;c.classList.add('erro');g.diz(s);parou=true}};
   $('cde').onclick=()=>location.reload();
   // enquanto a página ainda está chegando pela internet, a bola já anda: o texto do jogo é medido conforme chega
-  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7184991*12),220);if(n>=7041291||document.readyState!=='loading')clearInterval(vem)},160);
+  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7214595*12),220);if(n>=7070303||document.readyState!=='loading')clearInterval(vem)},160);
   addEventListener('error',e=>{if(!g.livre&&e.message)g.erro('Algo deu errado ao abrir o jogo. Tente de novo.')});
   return g})();
 </script>
@@ -513,7 +537,7 @@ const CARGA=(()=>{
 <div id="hud" hidden>
   <button type="button" id="abre" aria-label="Pausar" title="Pausa (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.600"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button>
   <div id="msg" role="status"></div>
-  <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""></div></div>
+  <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""><canvas class="vz" aria-hidden="true"></canvas></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""><canvas class="vz" aria-hidden="true"></canvas></div></div>
   <div id="pad" aria-hidden="true"><i></i></div>
   <div id="passo" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar pela sala</div>
   <div id="lados" aria-hidden="true"><div class="e"><b>Movimentação</b><i></i><span>Deslize<br>para andar</span></div><div class="d"><b>Câmera</b><svg viewBox="0 0 64 30"><path d="M4 15h56M12 7l-8 8 8 8M52 7l8 8-8 8"/></svg><span>Deslize para<br>mirar e olhar</span></div></div>
@@ -600,7 +624,8 @@ const CARGA=(()=>{
     <section class="gr" aria-labelledby="gsom"><h3 id="gsom">Som</h3>
       <label class="sw"><span><b>Sons do jogo</b><small>Tacadas, caçapas e menu</small></span><input type="checkbox" role="switch" id="som" checked></label>
       <label class="sw"><span><b>Música da sala</b><small>Cada sala tem a sua</small></span><input type="checkbox" role="switch" id="mus" checked></label>
-      <label class="sw"><b>Volume da música</b><span class="vol"><input type="range" id="vmus" min="0" max="100" step="5" value="60"><output id="nvmus" for="vmus">60%</output></span></label></section>
+      <label class="sw"><b>Volume da música</b><span class="vol"><input type="range" id="vmus" min="0" max="100" step="5" value="60"><output id="nvmus" for="vmus">60%</output></span></label>
+      <label class="sw"><span><b>Voz do amigo</b><small>Volume da conversa</small></span><span class="vol"><input type="range" id="vvoz" min="0" max="100" step="5" value="100"><output id="nvvoz" for="vvoz">100%</output></span></label></section>
     <section class="gr" aria-labelledby="gjogo"><h3 id="gjogo">Jogo</h3>
       <label class="sw"><span><b>Linha de mira</b><small>Mostra o caminho das bolas</small></span><input type="checkbox" role="switch" id="guia" checked></label>
       <label class="sw"><span><b>Efeitos nas tacadas</b><small>Câmera de perto nas jogadas bonitas</small></span><input type="checkbox" role="switch" id="efx" checked></label>
@@ -615,10 +640,12 @@ const CARGA=(()=>{
       <div><h3>Efeito e salto</h3><p>Toque na bola branca grande, ao lado dos botões, para escolher onde o taco bate.</p><p>O botão de salto passa por cima de uma bola. A força decide a distância, e a mira mostra o arco.</p></div>
       <div class="so-pc"><h3>Andar pela sala</h3><p>Use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> e arraste com o mouse para olhar em volta. <kbd>Espaço</kbd> volta para a mira.</p></div>
       <div class="so-t"><h3>Andar pela sala</h3><p>Deslize o polegar no lado esquerdo da tela: o analógico aparece debaixo dele. O lado direito vira a câmera. Toque em Voltar à mira para jogar.</p></div>
-      <div class="so-pc"><h3>Teclas</h3><p><span><kbd>P</kbd> salto</span> <span><kbd>C</kbd> câmera</span> <span><kbd>M</kbd> música</span> <span><kbd>Esc</kbd> pausa</span></p></div>
+      <div class="so-pc"><h3>Conversar por voz</h3><p>Nas partidas online, clique no microfone ao lado do placar, ou aperte <kbd>V</kbd>, para falar com o seu amigo. Repita para desligar.</p><p>Segure <kbd>V</kbd> para falar só enquanto aperta.</p></div>
+      <div class="so-t"><h3>Conversar por voz</h3><p>Nas partidas online, toque no microfone ao lado do placar para falar com o seu amigo. Toque de novo para desligar.</p><p>Segure o botão para falar só enquanto aperta. Com fones, o som fica mais limpo.</p></div>
+      <div class="so-pc"><h3>Teclas</h3><p><span><kbd>P</kbd> salto</span> <span><kbd>C</kbd> câmera</span> <span><kbd>M</kbd> música</span> <span><kbd>V</kbd> microfone</span> <span><kbd>Esc</kbd> pausa</span></p></div>
       <div class="so-t"><h3>Tela</h3><p>O jogo fica sempre na horizontal: é só virar o aparelho.</p></div>
       <div><h3>Tacos com poder</h3><p>Sete tacos mudam a cada bola que você mata, até o nível 7. O que cada um faz está em Tacos.</p></div>
-      <div><h3>Sobre</h3><p id="versao">Versão 47</p></div>
+      <div><h3>Sobre</h3><p id="versao">Versão 48</p></div>
     </div></div>
   </div>
   <div class="tl" id="tl-inst" hidden>
@@ -642,6 +669,7 @@ const CARGA=(()=>{
   <div id="teclas" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>Navegar</span><span><kbd>Enter</kbd>Escolher</span><span><kbd>Esc</kbd><em>Voltar</em></span></div>
 </section>
 <section id="fim" aria-labelledby="tfim" aria-describedby="dfim" hidden><canvas class="rs" aria-hidden="true"></canvas><div class="fc"><div class="tf"><h2 id="tfim" class="ttl"></h2><span id="tkfim" class="tkf" aria-hidden="true" hidden><img alt=""></span></div><p id="dfim" role="status"></p><table id="rfim" hidden></table><p id="mfim" class="mt" hidden></p><div class="go"><button type="button" id="fjoga">Jogar de novo</button><button type="button" class="s" id="fmesa2">Mudar a mesa</button><button type="button" class="s" id="fmenu">Menu principal</button></div></div><canvas class="cf" aria-hidden="true"></canvas></section>
+<div id="voz" hidden><div class="vl"><span id="vozd" aria-hidden="true" hidden><b></b><canvas class="vz"></canvas></span><button type="button" id="mic" aria-pressed="false"><canvas id="micn" aria-hidden="true"></canvas><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="2.600" width="7" height="11.800" rx="3.500"/><path d="M5.200 11.200a6.800 6.800 0 0 0 13.600 0M12 18v3.200"/><path class="rm" d="M4.200 3.600l15.600 16.800"/></svg><i aria-hidden="true"></i></button></div><p id="vozm" role="status"></p></div>
 <section id="conf" role="alertdialog" aria-modal="true" aria-labelledby="tconf" aria-describedby="dconf" hidden><div><h2 id="tconf"></h2><p id="dconf"></p><div class="go"></div></div></section>
 <section id="tec" aria-label="Teclado" hidden><p><span></span><output></output></p></section>
 </div>
@@ -797,7 +825,7 @@ const PANO=['#12656e','#1a7450','#84243a','#5b6068'],COR=['#fbf6e9','#f5b400','#
 const DUAS=['#c3141b','#eea010'],cor=i=>g.bolas==='cor'&&i&&i!==8?DUAS[i<8?0:1]:i>8?COR[i-8]:COR[i];
 const MT=12, // número do último taco da lista TACOS
   doGrupo=t=>g.bolas==='cor'?(t==='lisas'?'vermelhas':'amarelas'):t,novo=()=>({...NOVO(),bolas:P.bolas==='cor'?'cor':'num',mesa:ate(P.mesa,3),pano:ate(P.pano,3),tpc:(ate(P.taco,MT)+1+Math.floor(Math.random()*MT))%(MT+1)}),ate=(v,m,o=0)=>Number.isInteger(v)&&v>=0&&v<=m?v:o;
-let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'pc',lvl:1,vmus:60};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;
+let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'pc',lvl:1,vmus:60,vvoz:100};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;
 const grava=()=>{try{localStorage.setItem('sinuca3d',JSON.stringify(P))}catch(e){}};
 if(!window.THREE){CARGA.erro('Não foi possível carregar o motor 3D. Confira a internet.');throw new Error('three.js não carregou')}
 const T=THREE,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fraco=Math.min(innerWidth,innerHeight)<600;
@@ -4612,15 +4640,17 @@ function miraSalto(){
   const h=r.hit||{x:r.fim[0],z:r.fim[1]},dx=h.x-ca[0],dz=h.z-ca[1];barra(l3,ca[0],ca[1],Math.atan2(dz,dx),r.cai?hy(dx,dz):0);l2.visible=false;
   if(r.hit){const q=balls[r.hit.id],a=r.hit.a;barra(l2,q.x+Math.cos(a)*R,q.z+Math.sin(a)*R,a,.26)}
 }
+// modo do som no iPhone: junto com outros aplicativos, ou de chamada enquanto o microfone está aberto
+let sessaoA='ambient';const poeSessao=t=>{sessaoA=t;try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}};
 /* ---------- música de cada ambiente ----------
    Cada música vem num arquivo, dividida em partes. Toda parte traz a própria cauda (o que ainda está soando), e a seguinte entra por
    cima dela na hora exata: não há emenda, e a ordem das partes muda, então a mesma volta demora a se repetir.
    O arquivo só é baixado quando o ambiente aparece com a música ligada. */
 const MUS=[{"f":"musica-salao.mp3","o":[1,2,3,2,4,5,3,1,5,0],"p":[[607,187199,14.11765,0.44118],[187199,567144,28.23529,0.44118],[567144,947235,28.23529,0.44118],[947235,1328083,28.23529,0.44118],[1328083,1730795,28.23529,0.44118],[1730795,2125607,28.23529,0.44118]]},{"f":"musica-clube.mp3","o":[1,3,2,4,5,1,4,2,3,0],"p":[[621,122330,8.89406,1.4636],[122330,579301,35.38308,1.4636],[579301,1086141,35.38308,1.4636],[1086141,1577507,35.38308,1.4636],[1577507,2101333,35.38308,1.4636],[2101333,2356170,17.70032,1.4636]]},{"f":"musica-cobertura.mp3","o":[1,2,3,4,5,3,2,1,4,5],"p":[[619,158609,13.33333,0.83333],[158609,601847,26.66667,0.83333],[601847,1060676,26.66667,0.83333],[1060676,1510802,26.66667,0.83333],[1510802,1968590,26.66667,0.83333],[1968590,2263908,26.66667,0.83333]]},{"f":"musica-boteco.mp3","o":[1,2,3,4,5,2,3,1,4,3,2,5],"p":[[633,234314,16.55172,0.51724],[234314,815891,33.10345,0.51724],[815891,1400854,33.10345,0.51724],[1400854,1988824,33.10345,0.51724],[1988824,2569741,33.10345,0.51724],[2569741,2858985,16.55172,0.51724]]}],musica=(()=>{
-  let cx=null,vol=null,m=null,quero=-1,hora=0,falha=0,ouv=null,pico=0,hg=0;const arq={},ENTRA=2.4,VER='?1';
-  const lig=()=>P.mus!==false,nivel=()=>1.1*Math.pow(ate(P.vmus,100,60)/100,1.5),quieto=p=>{if(p&&p.catch)p.catch(()=>{})};
+  let cx=null,vol=null,m=null,quero=-1,hora=0,falha=0,ouv=null,pico=0,hg=0,abafo=1;const arq={},ENTRA=2.4,VER='?1';
+  const lig=()=>P.mus!==false,nivel=()=>1.1*Math.pow(ate(P.vmus,100,60)/100,1.5)*abafo,quieto=p=>{if(p&&p.catch)p.catch(()=>{})};
   const instalado=()=>!!navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(d=>matchMedia(`(display-mode: ${d})`).matches);
-  const abre=()=>{try{if(!cx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){} // no iPhone, toca junto com outros aplicativos
+  const abre=()=>{try{if(!cx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;poeSessao(sessaoA); // no iPhone, toca junto com outros aplicativos
       cx=new C({latencyHint:'playback'});vol=cx.createGain();vol.gain.value=nivel();vol.connect(cx.destination)}
     if(cx.state!=='running'&&!document.hidden)quieto(cx.resume());return true}catch(e){return false}};
   // ouvido da caixa de som do boteco: fica só com o grave e espera o mesmo tempo que o som leva para sair no aparelho
@@ -4646,7 +4676,9 @@ const MUS=[{"f":"musica-salao.mp3","o":[1,2,3,2,4,5,3,1,5,0],"p":[[607,187199,14
     // força do grave que está saindo agora, de 0 a 1; zero sem música ou sem volume
     grave(){if(!ouv||!m||m.fim||m.n!==3||m.t0===undefined||!lig()||cx.state!=='running')return 0;const v=ate(P.vmus,100,60);if(!v)return 0;const t=cx.currentTime,dt=Math.max(0,Math.min(1,t-hg));if(!dt)return ouv.u||0;hg=t;const at=Math.min(.6,cx.outputLatency||cx.baseLatency||0);if(Math.abs(at-ouv.d.delayTime.value)>.02)ouv.d.delayTime.value=at;
       ouv.a.getByteTimeDomainData(ouv.b);let s=0;const n=1100,b=ouv.b;for(let i=b.length-n;i<b.length;i++){const x=(b[i]-128)/128;s+=x*x}const e=Math.sqrt(s/n);pico=Math.max(e,.04,pico*Math.exp(-dt/9));const x=Math.max(0,Math.min(1,(e/pico-.20)/.50));return ouv.u=x*x*(3-2*x)*Math.min(1,.4+v/70)},
-    volume(){if(vol)vol.gain.setTargetAtTime(nivel(),cx.currentTime,.06)}}
+    volume(){if(vol)vol.gain.setTargetAtTime(nivel(),cx.currentTime,.06)},
+    abafa(v,s){if(v===abafo)return;abafo=v;if(vol)vol.gain.setTargetAtTime(nivel(),cx.currentTime,s)}, // abaixa durante a conversa por voz
+    acorda(){if(cx&&lig()&&!document.hidden&&cx.state!=='running')quieto(cx.resume())},instalado}
 })();
 /* ---------- som ---------- */
 let ac,ru;const audio=()=>{if(!P.som)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(!ru){ru=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ac}catch(e){return null}};
@@ -4838,7 +4870,7 @@ function linha(sv,topicos,pega,muda){
   let ws=null,buf=new Uint8Array(0),ult=0,esp=1000,tr=0,fim=false;
   const str=s=>{const b=txt.encode(s);return[b.length>>8,b.length&255,...b]};
   const manda=(tipo,partes)=>{let n=partes.reduce((t,p)=>t+p.length,0);const c=[tipo];do{let d=n%128;n>>=7;if(n)d|=128;c.push(d)}while(n);const t=[c,...partes],r=new Uint8Array(t.reduce((k,p)=>k+p.length,0));let i=0;for(const p of t){r.set(p,i);i+=p.length}try{ws.send(r)}catch(e){}};
-  const l={url,pronta:false,
+  const l={url,pronta:false,cheia:()=>ws?ws.bufferedAmount:0,
     publica(t,d,fica){if(l.pronta&&ws&&ws.readyState===1)manda(fica?0x31:0x30,[str(t),d])},
     acorda(){if(fim)return;if(!ws||ws.readyState>1){esp=1000;clearTimeout(tr);abre()}else if(ws.readyState===1){const q=ult;manda(0xC0,[]);setTimeout(()=>{if(ult===q)cai(200)},3500)}},
     fecha(){fim=true;clearTimeout(tr);clearInterval(bate);solta()}};
@@ -4875,12 +4907,13 @@ function publica(n,sub,o,so){ // mantém a ordem mesmo com a cifra assíncrona
     const l=so&&so.pronta?[so]:n.linhas;for(const x of l)x.publica(n.top+sub,d,sub==='/s')}).catch(e=>console.error(e));
 }
 function recebe(n,l,t,d){
+  if(t===n.top+'/x'||t===n.top+'/y'){if(net===n)VOZ.chega(n,d);return}
   n.chegando=n.chegando.then(async()=>{if(net!==n)return;const pres=t===n.top+'/s';let o=null;
     if(d.length>28)try{o=JSON.parse(les.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},n.chave,d.slice(12))))}catch(e){return}
     if(net!==n)return;if(pres){n.pres=o&&num(o.ts)&&Math.abs(Date.now()-o.ts)<108e5?limpaNome(o.nome)||'Jogador':'';situacao(n)}else if(o&&o.m&&typeof o.s==='string')pacote(n,l,o)}).catch(e=>console.error(e));
 }
 /* canal entre os dois jogadores: numera, confirma e reenvia o que não chegou */
-const VER=13,SOLTAS=['oi','ok','pi','mira','quem','cheia'];
+const VER=14,SOLTAS=['oi','ok','pi','mira','quem','cheia'];
 function canal(n,s){
   const sub=n.papel==='dono'?'/v':'/d',c={s,open:true,i:0,rec:0,u:0,ur:0,ok:0,boa:null,fora:[],vao:new Map(),
     send(m){if(!c.open)return;const p={s,u:++c.u,a:c.rec,m};if(!SOLTAS.includes(m.t)){p.i=++c.i;c.fora.push({p,q:Date.now()})}publica(n,sub,p,m.t==='mira'?c.boa:null)},
@@ -4909,14 +4942,14 @@ const guardaSala=()=>{try{if(net)sessionStorage.setItem('sinuca3d-sala',JSON.str
 function mostraModo(){Mn.atualiza()}
 const linkSala=()=>location.href.split(/[?#]/)[0]+'?sala='+net.id,convite=()=>`Bora jogar sinuca? Entra na minha sala: ${linkSala()} (ID ${net.id})`;
 function desmonta(n){clearTimeout(n.t);for(const l of n.linhas)l.fecha();n.linhas=[]}
-function desliga(){const n=net;net=null;if(n)desmonta(n)}
+function desliga(){VOZ.fecha();const n=net;net=null;if(n)desmonta(n)}
 async function liga(o){
   desliga();salvo=o.salvo?valida(o.salvo):null;
   const n=net={papel:o.papel,eu:o.papel==='dono'?0:1,id:o.id,k:o.k||(o.papel==='dono'?'':sorteia(12)),rival:limpaNome(o.rival),saida:o.saida?1:0,np:salvo?salvo.np:'',ok:false,fila:[],fins:{},mira:null,rv:[false,false],ult:0,esp:0,env:0,conn:null,t:0,pend:null,linhas:[],saindo:Promise.resolve(),chegando:Promise.resolve(),ini:Date.now(),procura:0,pres:'',cheias:0,top:'',chave:null};
   P.modo='rede';grava();marca();Mn.raiz('sala');guardaSala();estado('Conectando…');
   let q;try{q=await deriva(n.id)}catch(e){if(net===n){desliga();guardaSala();mostraModo();estado('O modo online precisa de um navegador atualizado e de um endereço https, como o do GitHub Pages.')}return}
   if(net!==n)return;Object.assign(n,q);
-  const ouve=n.papel==='dono'?['/d']:['/v','/s'];
+  const ouve=n.papel==='dono'?['/d','/x']:['/v','/s','/y']; // x e y levam a voz quando a ligação direta não é possível
   n.linhas=SERVIDORES.map(u=>linha(u,ouve.map(t=>n.top+t),(l,t,d)=>recebe(n,l,t,d),l=>{if(net!==n)return;if(l.pronta){if(n.papel==='dono')avisa(n);else{if(!n.procura)n.procura=Date.now();if(!n.ok&&!n.conn)conecta(n)}}situacao(n)}));
 }
 const avisa=n=>publica(n,'/s',{nome:meuNome(),ts:Date.now()}); // deixa um recado na sala: ela existe, mesmo com o celular do dono em outra tela
@@ -4950,7 +4983,8 @@ function trata(n,c,m){
   else if(m.t==='cheia'){if(n.ok)return;c.close();n.conn=null;clearTimeout(n.t);
     if(++n.cheias<4){estado('Essa sala já tem dois jogadores. Tentando de novo…');n.t=setTimeout(()=>conecta(n),4000)}
     else{desliga();guardaSala();if(g.modo==='rede'){voltaMenu();Mn.vai('rede')}else mostraModo();estado('Essa sala já tem dois jogadores. Peça outro convite ou crie a sua.')}}
-  else if(m.t==='estado'&&n.papel==='visita'){const s=valida(m.s);if(!s)return;clearTimeout(n.t);n.rival=limpaNome(m.nome)||'Adversário';n.ver=m.ver|0;n.tc=ate(m.tc,MT);n.ok=true;n.cheias=0;estado('');retoma(s)}
+  else if(m.t==='estado'&&n.papel==='visita'){const s=valida(m.s);if(!s)return;clearTimeout(n.t);n.rival=limpaNome(m.nome)||'Adversário';n.ver=m.ver|0;n.tc=ate(m.tc,MT);n.ok=true;n.cheias=0;estado('');retoma(s);VOZ.volta(n)}
+  else if(m.t==='voz'||m.t==='vs'||m.t==='vc')VOZ.trata(n,m)
   else if(m.t==='mira'){if(m.n===g.tac&&[m.a,m.x,m.z,m.p].every(num))n.mira={a:m.a,x:cl(m.x,-A+R,A-R),z:cl(m.z,-B+R,B-R),p:cl(m.p,0,1),e:!!m.e}}
   else if(m.t==='tac'){if(num(m.n)&&num(m.a)&&bolasOk(m.b)&&Array.isArray(m.v)&&(m.v.length===5||m.v.length===6&&m.v[5]>=0&&m.v[5]<4)&&m.v.every(num)&&hy(m.v[0],m.v[1])<9)n.fila.push(m)}
   else if(m.t==='fim'){if(num(m.n)&&bolasOk(m.b)&&Array.isArray(m.pot))n.fins[m.n]=m}
@@ -4959,14 +4993,14 @@ function trata(n,c,m){
   else if(m.t==='bolas'){if(n.papel==='visita')trocaBolas(m.v)}
   else if(m.t==='desiste'){if(m.np===n.np&&g.modo==='rede'&&fase!=='menu'&&fase!=='fim'){paraTudo();fimRede(n.eu,'Vitória por desistência.')}}
   else if(m.t==='rev'){n.rv[1-n.eu]=true;revanche()}
-  else if(m.t==='tchau'){const q=n.rival;c.send({t:'ok'});net=null;setTimeout(()=>desmonta(n),900);guardaSala();ficha++;anims=[];quedas=[];fim('',q+' saiu da sala','A partida online terminou.')}
+  else if(m.t==='tchau'){VOZ.fecha();const q=n.rival;c.send({t:'ok'});net=null;setTimeout(()=>desmonta(n),900);guardaSala();ficha++;anims=[];quedas=[];fim('',q+' saiu da sala','A partida online terminou.')}
 }
 function aceita(n,c,m){ // dono recebe a visita, na primeira vez ou depois de uma queda
   const v=n.conn,s=valida(m.s),volta=!!(salvo&&salvo.np);n.conn=c;if(v&&v!==c)v.close();
-  n.k=String(m.k).slice(0,20);n.rival=limpaNome(m.nome)||'Adversário';n.ver=m.ver|0;n.tc=ate(m.tc,MT);n.ok=true;n.ult=Date.now();estado('');
-  if(!volta){tom(880,.15,.2,'triangle');tom(1175,.15,.3,'triangle',.12);novaRede(n);return}
+  const k9=n.k;n.k=String(m.k).slice(0,20);n.rival=limpaNome(m.nome)||'Adversário';if(k9&&k9!==n.k)VOZ.outro();n.ver=m.ver|0;n.tc=ate(m.tc,MT);n.ok=true;n.ult=Date.now();estado('');
+  if(!volta){tom(880,.15,.2,'triangle');tom(1175,.15,.3,'triangle',.12);novaRede(n);VOZ.volta(n);return}
   if(s&&s.np===salvo.np&&(s.n>salvo.n||s.fim&&!salvo.fim))retoma(s);else if(fase==='menu')retoma(salvo);else{placar();fala('Conectado de novo.','bom')}
-  envia({t:'estado',ver:VER,tc:ate(P.taco,MT),nome:meuNome(),s:salvo});guardaSala();
+  envia({t:'estado',ver:VER,tc:ate(P.taco,MT),nome:meuNome(),s:salvo});guardaSala();VOZ.volta(n);
 }
 function limpaMesa(){limpaFx();ficha++;anims=[];quedas=[];pens=null;if(net){net.fila=[];net.fins={};net.mira=null;net.rv=[false,false]}escondeFim();$('hud').hidden=false}
 function novaRede(n){limpaMesa();n.np=sorteia(8);g={...novo(),modo:'rede',lvl:P.lvl,vez:n.saida};n.saida=1-n.saida;arma();abre(false);pit=.3;zoom=1;vez(textoSaida());envia({t:'estado',ver:VER,tc:ate(P.taco,MT),nome:meuNome(),s:salvo})}
@@ -4979,7 +5013,7 @@ const textoSaida=()=>humano()?'Você dá a saída. Arraste a branca para escolhe
 function fimRede(w,c){fase='fim';salvo={np:net.np,n:g.tac,g:JSON.parse(JSON.stringify(g)),b:mesaB(),fim:{w,c}};const s=salvo;acaba(w,c);salvo=s;guardaSala()}
 function revanche(){const n=net;if(!n||fase!=='fim')return;const eu=n.rv[n.eu],el=n.rv[1-n.eu],p=$('dfim'),q=$('fjoga');if(eu&&el){if(n.papel==='dono')novaRede(n);return}
   p.textContent=eu?`Esperando ${n.rival} aceitar…`:`${n.rival} quer jogar de novo.`;q.className=eu?'espera':'chama';q.textContent=eu?'Esperando…':'Aceitar'}
-function saiSala(){envia({t:'tchau'});const n=net;net=null;if(n){clearTimeout(n.t);if(n.papel==='dono')for(const l of n.linhas)l.publica(n.top+'/s',[],true);setTimeout(()=>{if(n.conn)n.conn.renova();setTimeout(()=>desmonta(n),700)},1600)}guardaSala();estado('');salvo=null;if(g.modo==='rede')voltaMenu();else mostraModo();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function saiSala(){VOZ.fecha();envia({t:'tchau'});const n=net;net=null;if(n){clearTimeout(n.t);if(n.papel==='dono')for(const l of n.linhas)l.publica(n.top+'/s',[],true);setTimeout(()=>{if(n.conn)n.conn.renova();setTimeout(()=>desmonta(n),700)},1600)}guardaSala();estado('');salvo=null;if(g.modo==='rede')voltaMenu();else mostraModo();try{history.replaceState(null,'',location.pathname)}catch(e){}}
 function recebeTacada(m){balls=bolasOk(m.b).map((o,i)=>nova(i,o[0],o[1],o[2]));ang=m.a;if(pux<.1)pux=.1;tacada(hy(m.v[0],m.v[1]),0,0,m.v)}
 function aplicaFim(m){bolasOk(m.b).forEach((o,i)=>{balls[i]=nova(i,o[0],o[1],o[2])});ev.first=num(m.first)?m.first|0:null;ev.rail=!!m.rail;const ids=l=>(Array.isArray(l)?l:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<16);ev.pot=ids(m.pot);ev.fora=ids(m.fora)}
 function redeQuadro(dt){
@@ -5007,6 +5041,212 @@ function comecaRede(){ // volta para a sala depois de recarregar, ou abre um con
   if(s&&s.id&&(!id||id===s.id)){liga({papel:s.papel==='dono'?'dono':'visita',id:String(s.id).slice(0,5),k:String(s.k||''),rival:s.rival,saida:s.saida,salvo:s.salvo});return}
   if(id)Mn.convite(id);
 }
+/* ---------- voz dos jogadores ----------
+   A voz vai direto de um aparelho para o outro (WebRTC), cifrada pelo navegador. Quando a rede não deixa fazer a ligação direta, ela passa
+   pelos mesmos servidores das jogadas, em pedaços curtos, cifrados com uma chave que só os dois aparelhos conhecem.
+   O microfone só abre quando o jogador pede, e fecha quando ele desliga, sai da sala ou fecha o jogo.
+   Para usar também um servidor TURN seu, acrescente {urls:'turn:meu.servidor.com:3478',username:'nome',credential:'senha'}. */
+const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+const TRAB=`class Taxa{
+  constructor(de,para,bits){this.r=de/para;const c=Math.min(1,1/this.r)*.94,h=this.h=Math.ceil(12/c),n=this.n=2*h;this.T=new Float32Array(129*n);
+    for(let f=0;f<129;f++){let s=0;for(let i=0;i<n;i++){const x=i-h+1-f/128,a=Math.PI*c*x;s+=this.T[f*n+i]=(a?Math.sin(a)/a:1)*(Math.abs(x)<h?.5+.5*Math.cos(Math.PI*x/h):0)}for(let i=0;i<n;i++)this.T[f*n+i]/=s}
+    this.m=(1<<bits)-1;this.b=new Float32Array(1<<bits);this.w=0;this.p=0}
+  poe(d){for(let i=0;i<d.length;i++)this.b[this.w++&this.m]=d[i]}
+  em(){const i=Math.floor(this.p),k=Math.round((this.p-i)*128)*this.n,q=i-this.h+1;let s=0;for(let j=0;j<this.n;j++)s+=this.T[k+j]*this.b[q+j&this.m];return s}
+}
+registerProcessor('vz-ida',class extends AudioWorkletProcessor{
+  constructor(o){super();const f=o.processorOptions.f;this.x=f===sampleRate?null:new Taxa(sampleRate,f,13);this.n=f/50;this.q=new Float32Array(this.n);this.k=0;this.port.onmessage=()=>{this.fim=true}}
+  poe(v){this.q[this.k++]=v;if(this.k===this.n){this.port.postMessage(this.q,[this.q.buffer]);this.q=new Float32Array(this.n);this.k=0}}
+  process(e){const c=e[0][0],x=this.x;if(c)if(x){x.poe(c);while(x.p+x.h<x.w){this.poe(x.em());x.p+=x.r}}else for(let i=0;i<c.length;i++)this.poe(c[i]);return !this.fim}
+});
+registerProcessor('vz-volta',class extends AudioWorkletProcessor{
+  constructor(){super();this.alvo=.12;this.boa=0;this.u=0;this.g=0;this.port.onmessage=e=>{const m=e.data;if(m===0){this.fim=true;return}if(m.f)this.zera(m.f);if(m.d&&this.x){this.x.poe(m.d);this.ult=!!m.z}}}
+  zera(f){this.f=f;this.x=new Taxa(f,sampleRate,17);this.toca=false;this.ult=false}
+  process(_,o){const s=o[0][0],x=this.x;if(!x)return !this.fim;
+    let tem=(x.w-x.h-x.p)/this.f;if(tem>1.6){x.p=x.w-x.h-Math.round(this.alvo*this.f);tem=this.alvo;this.g=0}
+    if(!this.toca&&(tem>=this.alvo||this.ult&&tem>.005))this.toca=true;
+    const vel=tem>this.alvo+.32?1.09:tem>this.alvo+.13?1.035:1;
+    for(let i=0;i<s.length;i++){
+      if(this.toca&&x.p+x.h<x.w){this.g=Math.min(1,this.g+1/200);s[i]=this.u=x.em()*this.g;x.p+=x.r*vel}
+      else{if(this.toca){this.toca=false;this.g=0;this.boa=0;if(!this.ult)this.alvo=Math.min(.5,this.alvo+.06)}s[i]=this.u*=.98}}
+    if(this.toca&&(this.boa+=s.length/sampleRate)>15){this.boa=0;this.alvo=Math.max(.08,this.alvo-.02)}
+    return !this.fim}
+});`;
+const VOZ=(()=>{
+  const CX=$('voz'),VD=$('vozd'),B=$('mic'),BL=$('vozm'),EU=sorteia(8),RTC=window.RTCPeerConnection||window.webkitRTCPeerConnection,CTX=window.AudioContext||window.webkitAudioContext,
+    vai=p=>{if(p&&p.catch)p.catch(()=>{})},nivelDe=r=>r>0?cl((20*Math.log10(r)+50)/36,0,1):0;
+  let n=null,quer=false,pausa=false,pede=0,fimP=0,teve=false,fluxo=null,faixa=null,tSolta=0,         // sala e microfone
+    dele={on:false,j:'',k:'',o:false},prep=null,eu=null,par=null,chave=null,ordem=Promise.resolve(), // o outro jogador
+    pc=null,pid='',tx=null,rx=null,direta=false,desde=0,tent=0,fila=[],lote=[],tLote=0,som=null,     // ligação direta
+    cx=null,mudo=null,mM=null,gV=null,mV=null,gI=null,                                              // áudio
+    res=null,reserva=false,semD=0,tRes=0,usou=false,avisou=false,ida=null,volta_=null,cod=null,dec=null,seq=0,ultS=0,sai=Promise.resolve(),entra=Promise.resolve(), // caminho reserva
+    ap=false,seg=0,tratou=false,largou=false,nc=0,nEu=0,nEle=0,rast=[[0,0,0],[0,0,0]],falou=[0,0],tA=0,cha=false,vig=0,lig0='',parado_=false;
+  const pode_=()=>!!n&&n.ver>13,nome=()=>n&&n.rival||'o outro jogador',ligado=()=>quer&&!pausa,toque=()=>telaT()?'Toque':'Clique';
+  /* ---- avisos e botão ---- */
+  function aviso(t,ms=2600,chama){clearTimeout(tA);BL.textContent=t;cha=!!chama;BL.classList.toggle('chama',cha);BL.classList.add('vi');tA=setTimeout(some_,ms)}
+  function some_(){clearTimeout(tA);cha=false;BL.classList.remove('vi')}
+  function ui(){
+    const v=ligado(),esp=!!pede||v&&!direta&&!reserva;B.setAttribute('aria-pressed',v);B.classList.toggle('liga',esp);B.classList.toggle('nao',!pode_());
+    const t=v?'Desligar o microfone':'Ligar o microfone';if(B.title!==t+' (V)'){B.title=t+' (V)';B.setAttribute('aria-label',t)}
+    if(!v)desenhaM(0);
+    const eu_=n?n.eu:0;for(const k of[0,1])$('j'+k).classList.toggle('mic',!!n&&(k===eu_?v:dele.on&&(n.ok||direta)));VD.hidden=!(n&&dele.on&&(n.ok||direta));if(n)VD.firstChild.textContent=nome()}
+  /* a força da voz aparece em telas pequenas: assim ela não obriga a página inteira a se refazer */
+  const mqP=matchMedia('(max-width:700px),(max-height:520px)'),MN=$('micn'),tela_=(c,w,h)=>{const d=Math.min(3,devicePixelRatio||1),W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return x};
+  function barras(c,r,cor){const p=mqP.matches,w=p?13:16,h=p?12:15,l=p?3:3.5,k=r.map(a=>Math.round(a*30)).join()+cor+p;if(c.k===k)return;c.k=k;const x=tela_(c,w,h);x.strokeStyle=cor;x.lineWidth=l;x.lineCap='round';x.beginPath();for(let i=0;i<3;i++){const X=l/2+i*(w-l)/2,m=Math.max(.01,(h*(.24+.76*r[i])-l)/2);x.moveTo(X,h/2-m);x.lineTo(X,h/2+m)}x.stroke()}
+  function desenhaM(n_){const b=mqP.matches?38:44,k=Math.round(n_*40)+'/'+b;if(MN.k===k)return;MN.k=k;const S=b*1.5,x=tela_(MN,S,S),c=S/2,s=b*.56/24;if(n_<.013)return;x.fillStyle='#35c97a';x.globalAlpha=.42;x.beginPath();x.arc(c,c,b/2+(b>40?8:6.5)*n_,0,7);x.arc(c,c,b/2-1,0,7,true);x.fill('evenodd');x.globalAlpha=1;
+    x.save();x.beginPath();x.arc(c,c+(6.1-12)*s,3.5*s,Math.PI,0);x.arc(c,c+(10.9-12)*s,3.5*s,0,Math.PI);x.closePath();x.clip();x.fillRect(c-4*s,c+(14.4-12-11.8*n_)*s,8*s,11.8*n_*s);x.restore()}
+  const bip=on=>{if(on){tom(620,.05,.09);tom(930,.05,.12,'sine',.07)}else{tom(620,.045,.09);tom(415,.045,.12,'sine',.07)}};
+  /* ---- microfone ---- */
+  async function pega(){
+    const md=navigator.mediaDevices;if(!md||!md.getUserMedia)throw{name:'SemApoio'};
+    poeSessao('auto'); // no iPhone, o som do jogo muda de modo enquanto o microfone está aberto
+    const f=await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:{ideal:1}}});
+    if(fluxo)larga();fluxo=f;faixa=f.getAudioTracks()[0];const x=faixa;poeSessao('play-and-record');
+    x.onended=()=>{if(faixa!==x)return;larga();if(quer){quer=false;conta();ui();aviso('O microfone foi desconectado.',4000)}}}
+  function larga(){clearTimeout(tSolta);paraIda();if(mM){try{mM.s.disconnect()}catch(e){}mM=null}const f=fluxo;fluxo=faixa=null;if(f)for(const t of f.getTracks()){t.onended=null;t.stop()}if(tx)vai(tx.replaceTrack(null));modoSom()}
+  // sem microfone, a voz do amigo toca mesmo com o iPhone no silencioso; fora da conversa, o jogo volta a tocar junto com outros aplicativos
+  function modoSom(){poeSessao(fluxo?'play-and-record':dele.on?'playback':'ambient');setTimeout(()=>{if(cx&&n&&cx.state!=='running')vai(cx.resume());musica.acorda();if(ac&&ac.state!=='running'&&!document.hidden)vai(ac.resume())},250)}
+  async function falhou(e,t0){
+    const q=e&&e.name;let neg=false;try{neg=(await navigator.permissions.query({name:'microphone'})).state==='denied'}catch(x){}
+    if(['SemApoio','NotSupportedError','TypeError','SecurityError'].includes(q))aviso('Este navegador não libera o microfone. Abra o jogo no Chrome ou no Safari.',6500);
+    else if(q==='NotFoundError'||q==='OverconstrainedError')aviso(`Não achei um microfone neste aparelho. Você continua ouvindo ${nome()}.`,5500);
+    else if(q==='NotReadableError'||q==='AbortError')aviso('O microfone está em uso em outro aplicativo.',5000);
+    else if(neg||performance.now()-t0<350){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,and=/Android/.test(navigator.userAgent),ins=musica.instalado();
+      if(emTela()){saiuTela=true;deixaTela()}some_();
+      Mn.pergunta('Microfone bloqueado',ios?'Feche o jogo, abra de novo e toque em Permitir. No Safari, a permissão fica no botão ao lado do endereço, em Ajustes do Site.':and?(ins?'Segure o ícone do jogo, abra Informações do app, depois Permissões, e libere o microfone.':'Toque no ícone ao lado do endereço, abra Permissões e libere o microfone.'):'Clique no ícone ao lado do endereço, libere o microfone e recarregue a página. A partida continua de onde parou.',[['Entendi','']])}
+    else aviso('Sem a permissão, o microfone fica desligado.',4500)}
+  async function liga_(on){
+    if(!n||pede)return;n.dica=1;
+    if(!on){if(!quer)return;quer=false;if(faixa)faixa.enabled=false;clearTimeout(tSolta);tSolta=setTimeout(()=>{if(!quer)larga()},10000);conta();bip(false);some_();ui();return}
+    if(quer)return;
+    if(!pode_()){aviso(n.ok?`Para conversar, ${nome()} precisa abrir a versão nova do jogo.`:`Espere ${nome()} voltar para a sala.`,5000);return}
+    if(!RTC&&!window.AudioWorkletNode){aviso('Este navegador não tem chamada de voz. Tente no Chrome ou no Safari.',5500);return}
+    const N=n;audio();contexto();
+    if(!faixa||faixa.readyState!=='live'){const t0=performance.now();pede=t0;largou=false;some_();const t=setTimeout(()=>{if(pede===t0)aviso(toque()+' em Permitir no aviso do navegador.',20000)},450);ui();
+      try{await pega()}catch(e){pede=0;fimP=Date.now();clearTimeout(t);some_();modoSom();ui();if(n===N)falhou(e,t0);return}
+      pede=0;fimP=Date.now();clearTimeout(t);some_();if(n!==N||net!==N){larga();ui();return}
+      if(largou){largou=false;faixa.enabled=false;tSolta=setTimeout(()=>{if(!quer)larga()},10000);ui();return}} // soltou o botão antes de o microfone abrir
+    clearTimeout(tSolta);quer=true;teve=true;pausa=false;faixa.enabled=true;if(!direta)semD=usou?1:Date.now();lig0='';if(tx)vai(tx.replaceTrack(faixa));medeMic();conta();bip(true);ui();vigia()}
+  /* ---- o que cada um conta para o outro ---- */
+  const prepara_=()=>prep||(prep=(async()=>{const r={k:'',c:false,d:false};
+    try{par=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']);r.k=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',par.publicKey))))}catch(e){}
+    try{const c={codec:'opus',sampleRate:48000,numberOfChannels:1};r.d=(await AudioDecoder.isConfigSupported(c)).supported===true;r.c=(await AudioEncoder.isConfigSupported({...c,bitrate:24000})).supported===true}catch(e){}
+    return eu=r})());
+  async function conta(){const N=n;if(!N)return;const r=await prepara_();if(n===N&&net===N&&N.ok&&pode_())envia({t:'voz',e:ligado()?1:0,j:EU,k:r.k,o:r.d?1:0})}
+  async function acordo(k){try{const b=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),{name:'ECDH',namedCurve:'P-256'},false,[]);await prepara_();const z=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:b},par.privateKey,256)),t=txt.encode('sinuca3d-voz'+n.top),q=new Uint8Array(32+t.length);q.set(z);q.set(t,32);
+    const c=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',q),'AES-GCM',false,['encrypt','decrypt']);if(dele.k===k){chave=c;ultS=0}}catch(e){}}
+  function trata_(N,m){
+    if(n!==N)abre_(N);
+    if(m.t==='voz'){const on=!!m.e,antes=dele.on,j=String(m.j).slice(0,12),k=String(m.k||'').slice(0,120);
+      if(dele.j&&j!==dele.j){fechaPc();tent=0;semD=Date.now()} // a página dele recarregou, ou ele voltou por outro aparelho
+      if(k!==dele.k){chave=null;if(k)acordo(k)}
+      dele={on,j,k,o:!!m.o};if(on!==antes){modoSom();if(on){bip(true);if(P.vvoz===0)aviso(`${nome()} ligou o microfone, mas o volume da voz está em zero.`,5000);else if(ligado())aviso(`${nome()} ligou o microfone.`,2600);else aviso(`${nome()} ligou o microfone. ${toque()} para responder.`,8000,true)}else if(cha)some_()}
+      ui();vigia();return}
+    ordem=ordem.then(async()=>{if(n!==N||net!==N)return;
+      if(m.t==='vs'&&m.d&&typeof m.d.sdp==='string'&&m.d.sdp.length<3e4){
+        if(m.d.type==='offer'&&N.papel==='visita')await atende(String(m.i).slice(0,12),m.d);
+        else if(m.d.type==='answer'&&pc&&m.i===pid&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription({type:'answer',sdp:poupa(m.d.sdp)});await poeFila()}}
+      else if(m.t==='vc'&&pc&&m.i===pid&&Array.isArray(m.c)){for(const c of m.c.slice(0,40))if(c&&typeof c==='object')fila.push(c);await poeFila()}}).catch(e=>console.warn('voz',e&&e.message))}
+  /* ---- ligação direta: quem abriu a sala propõe, o outro responde ---- */
+  const poupa=s=>s.replace(/(a=fmtp:\d+ [^\r\n]*useinbandfec=1)(?![^\r\n]*usedtx)/g,'$1;usedtx=1'), // no silêncio, quase nada é enviado
+    estadoPc=p=>p.connectionState||({checking:'connecting',completed:'connected'}[p.iceConnectionState]||p.iceConnectionState);
+  async function poeFila(){const p=pc;if(!p||!p.remoteDescription)return;for(const c of fila.splice(0))try{await p.addIceCandidate(c)}catch(e){}}
+  function cria(id){
+    fechaPc();const p=pc=new RTC({iceServers:ICE,bundlePolicy:'max-bundle'});pid=id;desde=Date.now();fila=[];lote=[];
+    p.onicecandidate=e=>{if(pc!==p||!e.candidate||!e.candidate.candidate)return;lote.push(e.candidate.toJSON?e.candidate.toJSON():{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex});clearTimeout(tLote);tLote=setTimeout(()=>{const c=lote;lote=[];if(pc===p&&c.length)envia({t:'vc',i:pid,c})},90)};
+    p.ontrack=e=>{if(pc!==p)return;rx=e.receiver;ouve(new MediaStream([e.track]))};
+    p.onconnectionstatechange=p.oniceconnectionstatechange=()=>{if(pc!==p)return;const s=estadoPc(p);
+      if(s==='connected'){if(!direta){direta=true;tent=0;semD=0;paraIda();vigia();ui()}}
+      else if(direta&&s!=='connecting'&&s!=='checking'){direta=false;desde=Date.now()-(s==='failed'?2e4:5e3);semD=Date.now()-2300;ui()}else if(s==='failed')desde=Date.now()-2e4};
+    return p}
+  function fechaPc(){const p=pc;pc=tx=rx=null;pid='';direta=false;clearTimeout(tLote);if(p){p.onicecandidate=p.ontrack=p.onconnectionstatechange=p.oniceconnectionstatechange=null;try{p.close()}catch(e){}}if(som)som.srcObject=null;if(gI){gI.s.disconnect();gI=null}}
+  async function propoe(){const p=cria(sorteia(8));tx=p.addTransceiver('audio',{direction:'sendrecv'}).sender;if(faixa)vai(tx.replaceTrack(faixa));await p.setLocalDescription(await p.createOffer());if(pc===p)envia({t:'vs',i:pid,d:{type:'offer',sdp:p.localDescription.sdp}})}
+  async function atende(id,d){const p=cria(id);if(ligado()&&!semD)semD=Date.now();await p.setRemoteDescription({type:'offer',sdp:poupa(d.sdp)});if(pc!==p)return;const t=p.getTransceivers()[0];t.direction='sendrecv';tx=t.sender;if(faixa)vai(tx.replaceTrack(faixa));await p.setLocalDescription(await p.createAnswer());if(pc===p){envia({t:'vs',i:id,d:{type:'answer',sdp:p.localDescription.sdp}});await poeFila()}}
+  function ouve(s){if(!som){som=document.createElement('audio');som.autoplay=true;som.setAttribute('playsinline','');som.style.display='none';document.body.append(som)}som.srcObject=s;volume();toca_()}
+  // sem um toque antes, o navegador segura o som: ele sai no próximo toque
+  const toca_=()=>{if(som&&som.srcObject&&som.paused){const p=som.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&dele.on)aviso(`${toque()} na tela para ouvir ${nome()}.`,7000)})}};
+  const mudaVol=(()=>{try{const a=document.createElement('audio');a.volume=.5;return a.volume===.5}catch(e){return false}})(); // no iPhone, a página não controla o volume desse som
+  function volume(){const v=ate(P.vvoz,100,100)/100;if(gV)gV.gain.value=v;if(!som)return;if(mudaVol)som.volume=v;
+    else if(v>0&&v<1&&som.srcObject&&cx&&cx.state==='running'){if(!gI){const s=cx.createMediaStreamSource(som.srcObject),g=cx.createGain();s.connect(g);g.connect(cx.destination);gI={s,g}}gI.g.gain.value=v}else if(gI)gI.g.gain.value=0;
+    som.muted=!v||!mudaVol&&!!gI&&v<1}
+  /* ---- áudio ---- */
+  function contexto(){if(!cx&&CTX)try{cx=new CTX({latencyHint:'interactive'});mudo=cx.createGain();mudo.gain.value=0;mudo.connect(cx.destination)}catch(e){cx=null}if(cx&&cx.state!=='running')vai(cx.resume());return cx}
+  function ouvido(fonte){const a=cx.createAnalyser();a.fftSize=1024;fonte.connect(a);a.connect(mudo);const f=new Float32Array(1024),b=new Uint8Array(1024);return()=>{let s=0;if(a.getFloatTimeDomainData){a.getFloatTimeDomainData(f);for(const v of f)s+=v*v}else{a.getByteTimeDomainData(b);for(const v of b)s+=((v-128)/128)**2}return nivelDe(Math.sqrt(s/1024))}}
+  function medeMic(){if(!cx||!fluxo||mM)return;try{const s=cx.createMediaStreamSource(fluxo);mM={s,v:ouvido(s)}}catch(e){}}
+  function nivelDele(){if(!dele.on)return 0;let v=0;if(direta&&rx){try{const s=rx.getSynchronizationSources();if(s.length){const t=s[0].timestamp;if(Date.now()-(t>1e12?t:performance.timeOrigin+t)<600)v=nivelDe(s[0].audioLevel||0)}}catch(e){}}if(mV&&volta_)v=Math.max(v,mV());return v}
+  /* ---- caminho reserva: pedaços de 100 ms, só enquanto alguém fala ---- */
+  const TX=48000,TA=16000,PAS=Array.from({length:89},(_,i)=>Math.floor(7*1.1**i+.5)),IND=[-1,-1,-1,-1,2,4,6,8];
+  function encolhe(f){const st=encolhe.s||(encolhe.s={p:0,i:0}),q=new Uint8Array(5+Math.ceil(f.length/2)),d=new DataView(q.buffer);d.setInt16(0,st.p);d.setUint8(2,st.i);d.setUint16(3,f.length);
+    for(let k=0;k<f.length;k++){const x=Math.round(cl(f[k],-1,1)*32767);let s=PAS[st.i],e=x-st.p,c=0,m=s>>3;if(e<0){c=8;e=-e}if(e>=s){c|=4;e-=s;m+=s}s>>=1;if(e>=s){c|=2;e-=s;m+=s}s>>=1;if(e>=s){c|=1;m+=s}st.p=cl(st.p+(c&8?-m:m),-32768,32767);st.i=cl(st.i+IND[c&7],0,88);q[5+(k>>1)]|=k&1?c<<4:c}return q}
+  function estica(q){const d=new DataView(q.buffer,q.byteOffset,q.length);let p=d.getInt16(0),i=Math.min(88,d.getUint8(2));const n_=Math.min(d.getUint16(3),(q.length-5)*2),f=new Float32Array(n_);
+    for(let k=0;k<n_;k++){const b=q[5+(k>>1)],c=k&1?b>>4:b&15,s=PAS[i];let m=s>>3;if(c&4)m+=s;if(c&2)m+=s>>1;if(c&1)m+=s>>2;p=cl(p+(c&8?-m:m),-32768,32767);i=cl(i+IND[c&7],0,88);f[k]=p/32768}return f}
+  const modulo=()=>res||(res=(async()=>{const c=contexto();if(!c||!c.audioWorklet)throw 0;const u=URL.createObjectURL(new Blob([TRAB],{type:'text/javascript'}));try{await c.audioWorklet.addModule(u)}finally{URL.revokeObjectURL(u)}return c})());
+  function manda(tipo,fim,pl){const N=n,k=chave;if(!k||!N||!N.ok)return;const c=N.conn&&N.conn.boa,l=c&&c.pronta?c:N.linhas.find(x=>x.pronta);if(!l||l.cheia()>2e4)return;const p=new Uint8Array(5+pl.length);p[0]=tipo|(fim?8:0);new DataView(p.buffer).setUint32(1,++seq);p.set(pl,5);
+    sai=sai.then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12)),q=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new Uint8Array([N.eu])},k,p)),d=new Uint8Array(12+q.length);d.set(iv);d.set(q,12);if(net===N)l.publica(N.top+(N.eu?'/x':'/y'),d)}).catch(()=>{})}
+  async function abreIda(){
+    if(ida||!fluxo)return;const vez_=ida={},ops=!!(eu&&eu.c&&dele.o);let c;try{c=await modulo()}catch(e){if(ida===vez_)ida=null;if(ligado()&&!direta){quer=false;if(faixa)faixa.enabled=false;larga();conta();ui();aviso('Esta rede não deixou a voz passar.',5500)}return}
+    if(ida!==vez_||!fluxo)return;medeMic();if(!mM){ida=null;return}
+    const no=new AudioWorkletNode(c,'vz-ida',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],processorOptions:{f:ops?TX:TA}});let piso=.004,viva=0,junta=[],ante=[],t=0,pac=[];
+    const fecha=fim=>{if(!pac.length&&!fim)return;let k=0;for(const x of pac)k+=2+x.length;const q=new Uint8Array(k);k=0;for(const x of pac){q[k]=x.length>>8;q[k+1]=x.length&255;q.set(x,k+2);k+=2+x.length}pac=[];manda(1,fim,q)};
+    if(ops){cod=new AudioEncoder({output:x=>{const b=new Uint8Array(x.byteLength);x.copyTo(b);pac.push(b);if(pac.length>4)fecha(false)},error:()=>{if(ida===vez_){eu.c=false;paraIda()}}});cod.configure({codec:'opus',sampleRate:TX,numberOfChannels:1,bitrate:24000})}
+    const poe=f=>{if(ops){cod.encode(new AudioData({format:'f32',sampleRate:TX,numberOfFrames:f.length,numberOfChannels:1,timestamp:t,data:f}));t+=20000}else{junta.push(f);if(junta.length>4){const q=new Float32Array(junta.length*f.length);junta.forEach((x,i)=>q.set(x,i*f.length));junta=[];manda(0,false,encolhe(q))}}};
+    no.port.onmessage=e=>{if(ida!==vez_)return;const f=e.data;let s=0;for(const v of f)s+=v*v;s=Math.sqrt(s/f.length);piso=s<piso?piso*.8+s*.2:Math.min(.03,piso*1.006+1e-6);
+      const era=viva>0;if(s>Math.max(.0045,piso*2.4)*(nEle>.2?2:1))viva=22;else if(viva)viva--; // com o amigo falando, só uma voz mais forte passa: o resto é eco
+      if(viva){if(!era){for(const x of ante)poe(x);ante=[]}poe(f)}
+      else{if(era){if(ops)vai(cod.flush().then(()=>{if(ida===vez_&&!viva)fecha(true)}));else{const m=junta;junta=[];const q=new Float32Array(m.length*f.length);m.forEach((x,i)=>q.set(x,i*f.length));manda(0,true,encolhe(q))}}ante.push(f);if(ante.length>5)ante.shift()}};
+    mM.s.connect(no);no.connect(mudo);vez_.no=no;reserva=true;usou=true;ui()}
+  function paraIda(){const i=ida;ida=null;reserva=false;if(i&&i.no){i.no.port.onmessage=null;i.no.port.postMessage(0);try{mM&&mM.s.disconnect(i.no)}catch(e){}i.no.disconnect()}if(cod){const c=cod;cod=null;try{c.close()}catch(e){}}encolhe.s=null}
+  async function abreVolta(){if(volta_)return volta_;const c=await modulo();if(volta_)return volta_;const no=volta_=new AudioWorkletNode(c,'vz-volta',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});gV=c.createGain();no.connect(gV);gV.connect(c.destination);mV=ouvido(no);volume();return no}
+  function chega(N,d){
+    if(N!==n||!chave||d.length<34||d.length>4000)return;const k=chave;
+    entra=entra.then(async()=>{let p;try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:new Uint8Array([1-N.eu])},k,d.slice(12)))}catch(e){return}
+      const i=new DataView(p.buffer).getUint32(1);if(n!==N||k!==chave||i<=ultS)return;ultS=i;tRes=Date.now();const no=await abreVolta(),fim=!!(p[0]&8);contexto();
+      if((p[0]&7)===1){if(!dec||dec.state!=='configured'){let ps=0;const z=dec=new AudioDecoder({output:a=>{const f=new Float32Array(a.numberOfFrames);try{a.copyTo(f,{planeIndex:0,format:'f32-planar'})}catch(e){}const tx_=a.sampleRate;a.close();if(ps!==tx_){ps=tx_;no.port.postMessage({f:tx_})}no.port.postMessage({d:f},[f.buffer])},error:()=>{if(dec===z)dec=null}});z.configure({codec:'opus',sampleRate:TX,numberOfChannels:1});z.t=0}
+        for(let q=5;q+2<=p.length;){const l=p[q]<<8|p[q+1];q+=2;if(!l||q+l>p.length)break;dec.decode(new EncodedAudioChunk({type:'key',timestamp:dec.t,data:p.slice(q,q+l)}));dec.t+=20000;q+=l}
+        if(fim){const z=dec;vai(z.flush().then(()=>no.port.postMessage({d:new Float32Array(0),z:1})))}}
+      else{const f=p.length>10?estica(p.subarray(5)):new Float32Array(0);if(chega.f!==no){chega.f=no;no.port.postMessage({f:TA})}no.port.postMessage({d:f,z:fim?1:0},[f.buffer])}}).catch(()=>{})}
+  /* ---- vigia: mantém a melhor ligação possível ---- */
+  const ESP=[11e3,18e3,3e4,6e4,9e4];
+  function vigia(){
+    if(!n||net!==n||!n.ok||!pode_()||!dele.j)return;const conversa=ligado()||dele.on,t=Date.now();
+    if(conversa&&RTC&&n.papel==='dono'&&(!pc||!direta&&t-desde>ESP[Math.min(tent,4)])&&tent<9){if(pc)tent++;desde=t;propoe().catch(e=>console.warn('voz',e&&e.message))}
+    if(ligado()&&!direta&&chave){if(!semD)semD=t;if(!ida&&(t-semD>(RTC?3300:0)||t-tRes<4000))abreIda().then(()=>{if(reserva&&!direta&&lig0!=='r'){lig0='r';aviso(avisou?`Microfone ligado. ${nome()} ouve você.`:'Microfone ligado. Nesta rede, a voz chega com um pequeno atraso.',avisou?2600:5000);avisou=true}})}
+    else if(ida&&(direta||!ligado()))paraIda();
+    if(direta&&ligado()&&lig0!=='d'){lig0='d';aviso(`Microfone ligado. ${nome()} ouve você.`,2600)}}
+  /* ---- sala ---- */
+  function abre_(N){fecha();n=N;prepara_()}
+  function fecha(){const era=n;n=null;quer=pausa=false;ap=false;seg=0;larga();fechaPc();if(som){som.remove();som=null}if(volta_){volta_.port.postMessage(0);volta_.disconnect();volta_=gV=mV=null;chega.f=null}if(dec){try{dec.close()}catch(e){}dec=null}
+    dele={on:false,j:'',k:'',o:false};chave=null;seq=ultS=tent=semD=tRes=0;usou=teve=false;lig0='';nEu=nEle=0;rast=[[0,0,0],[0,0,0]];falou=[0,0];some_();ui();if(era){poeSessao('ambient');musica.abafa(1,.4)}if(cx)vai(cx.suspend())}
+  let bat=0;setInterval(()=>{
+    const v=!!net&&g.modo==='rede'&&fase!=='menu';if(n&&n!==net)fecha();if(v&&!n)abre_(net);
+    if(CX.hidden===v){CX.hidden=!v;document.body.classList.toggle('comvoz',v);if(v)ui()}if(!v||!n)return;
+    if(!(++bat%7)){vigia();const s=[pode_(),n.ok].join();if(s!==vig){vig=s;ui()}
+      if(!n.dica&&pode_()&&n.ok&&!aberto&&!ligado()&&!pede&&!emCine()){n.dica=1;if(!dele.on)aviso(`Falar com ${nome()}`,7000,true)}}
+    if(!ligado()&&!dele.on&&nEu<.01&&nEle<.01){if(parado_)return;parado_=true}else parado_=false;
+    const u=ligado()&&mM?mM.v():0,e=nivelDele();nEu+=(u-nEu)*(u>nEu?.6:.24);nEle+=(e-nEle)*(e>nEle?.6:.24);
+    desenhaM(ligado()?nEu:0);const t=Date.now();
+    for(const k of[0,1]){const x=k===n.eu?nEu:nEle,r=rast[k],j=$('j'+k);r.unshift(x);r.pop();if(x>.2)falou[k]=t;j.classList.toggle('falando',t-falou[k]<420&&j.classList.contains('mic'));const q=[r[2],r[0],r[1]];if(j.classList.contains('mic'))barras(j.lastElementChild,q,j.classList.contains('vez')?'#15844a':'#35c97a');if(k!==n.eu&&!VD.hidden){barras(VD.lastChild,q,'#35c97a');VD.classList.toggle('falando',j.classList.contains('falando'))}}
+    // a música abaixa enquanto vocês conversam, e mais um pouco quando um dos dois fala
+    musica.abafa(ligado()||dele.on?t-Math.max(...falou)<900?.26:.5:1,t-Math.max(...falou)<900?.12:.7)},66);
+  /* ---- botão e tecla: um toque liga ou desliga; segurando, fala só enquanto aperta ---- */
+  const aperta=()=>{if(ap)return;ap=true;tratou=false;seg=0;B.classList.add('ap');if(!quer&&teve&&!pede&&pode_()){tratou=true;seg=Date.now();liga_(true)}},
+    solta_=()=>{if(!ap)return;ap=false;B.classList.remove('ap');if(seg&&Date.now()-seg>480){if(pede)largou=true;else liga_(false)}seg=0};
+  B.addEventListener('pointerdown',e=>{if(e.button>0)return;try{B.setPointerCapture(e.pointerId)}catch(x){}aperta();if(e.pointerType!=='mouse'&&P.som&&navigator.vibrate)try{navigator.vibrate(8)}catch(x){}});
+  for(const t of['pointerup','pointercancel'])B.addEventListener(t,solta_);
+  B.addEventListener('pointerup',e=>{const k=nc,r=GIRA.caixa(B),x=GIRA.x(e),y=GIRA.y(e);if(tratou||x<r.left-14||x>r.right+14||y<r.top-14||y>r.bottom+14)return;setTimeout(()=>{if(nc===k&&!tratou){nc++;liga_(!quer)}},350)}); // alguns aparelhos engolem o clique depois de um toque demorado
+  B.addEventListener('contextmenu',e=>e.preventDefault());
+  B.onclick=e=>{nc++;if(e.detail)B.blur();if(tratou){tratou=false;return}liga_(!quer)};
+  BL.onclick=()=>{if(cha){some_();liga_(true)}};
+  addEventListener('blur',()=>{if(ap&&seg)solta_();ap=false;B.classList.remove('ap')});
+  for(const t of['pointerup','touchend','keydown'])addEventListener(t,()=>{toca_();if(n&&cx&&(quer||dele.on)&&cx.state!=='running')vai(cx.resume())},{capture:true,passive:true});
+  // no celular, o microfone fica mudo enquanto o jogo está em outra tela
+  document.addEventListener('visibilitychange',()=>{if(!n||!quer||!telaT())return;if(document.hidden){if(!pausa){pausa=true;if(faixa)faixa.enabled=false;conta()}}else if(pausa){pausa=false;if(faixa&&faixa.readyState==='live'){faixa.enabled=true;contexto()}else{quer=false;larga()}conta()}ui()});
+  addEventListener('pagehide',()=>fecha());addEventListener('online',()=>{tent=0});
+  return{trata:trata_,chega,volume,fecha,volta(N){if(n!==N)abre_(N);if(pode_()){conta();ui()}},
+    outro(){if(quer){liga_(false);larga();aviso(`${nome()} entrou por outro aparelho. Seu microfone foi desligado.`,6000)}}, // quem entrou agora pode não ser a mesma pessoa
+    tecla(){aperta();if(!tratou)liga_(!quer)},solta:solta_,vale:()=>!CX.hidden,pediu:()=>!!pede||Date.now()-fimP<2500,
+    get estado(){return{quer,pausa,direta,reserva,tent,dele,mic:!!fluxo,pc:pc&&estadoPc(pc),nEu,nEle,sessao:sessaoA}}}
+})();
 
 /* ---------- cenas ---------- */
 /* prevê a jogada inteira no instante da tacada e decide se ela merece efeito */
@@ -5310,9 +5550,10 @@ $('cam').onclick=troca;const pula9=()=>{if(!pode()||pe.on)return;poeSalto(!salto
 addEventListener('keydown',e=>{if(!aberto&&!e.repeat&&['Enter',' '].includes(e.key)&&segueMsg()){e.preventDefault();return}if(emCine()&&!aberto&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();pula();return}
   if(Mn.tecla(e))return;if(e.key==='Escape'&&fase!=='menu'&&fase!=='fim'){if(carga!==null){carga=null;pux=0;mostraF(0)}else abre(true);return}
   if((e.key==='m'||e.key==='M')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('.campo')){mudaMus(!P.mus);grava();if(!aberto)fala(P.mus?'Música ligada':'Música desligada');return}
+  if((e.key==='v'||e.key==='V')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&VOZ.vale()&&!e.target.closest?.('.campo')){if(!e.repeat)VOZ.tecla();return}
   if(aberto||fase==='fim'||e.target.closest?.('input'))return;if(/^Key[WASD]$/.test(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){pe.k[e.code]=1;return}if(pe.on&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();if(!e.repeat)senta();return}if(e.key.startsWith('Arrow')){e.preventDefault();if(!tecla[e.key])tecla[e.key]=1e-4;tecla.f=e.shiftKey}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat&&pode()){audio();carga=0}}if(e.key==='c'||e.key==='C')troca();if(e.key==='p'||e.key==='P')pula9()});
-addEventListener('keyup',e=>{delete tecla[e.key];delete pe.k[e.code];if(e.code==='Space'&&carga!==null){const p=pux;carga=null;if(pode())solta(p)}});addEventListener('blur',()=>{tecla={};pe.k={};soltaPad()});
+addEventListener('keyup',e=>{if(e.key==='v'||e.key==='V')VOZ.solta();delete tecla[e.key];delete pe.k[e.code];if(e.code==='Space'&&carga!==null){const p=pux;carga=null;if(pode())solta(p)}});addEventListener('blur',()=>{tecla={};pe.k={};soltaPad()});
 /* ---------- tela cheia ---------- */
 const raiz=document.documentElement,abreTela=raiz.requestFullscreen||raiz.webkitRequestFullscreen,fechaTela=document.exitFullscreen||document.webkitExitFullscreen,emTela=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const appCheio=matchMedia('(display-mode:fullscreen)').matches&&!emTela(),podeTela=!!abreTela&&!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!appCheio,celular=matchMedia('(pointer:coarse)').matches;
@@ -5322,7 +5563,7 @@ function entraTela(){if(!querTela()||saiuTela||emTela())return;try{const p=abreT
 // em tela cheia, o próprio aparelho vira para a horizontal, onde ele deixa
 function travaTela(){try{const o=screen.orientation;if(celular&&o&&o.lock){const p=o.lock('landscape');if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
 function deixaTela(){if(!emTela())return;fechando=true;try{const p=fechaTela.call(document);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-const mudouTela=()=>{setTimeout(GIRA.ve,60);setTimeout(GIRA.ve,400);if(emTela()){fechando=false;travaTela();return}if(fechando){fechando=false;return}const t=Date.now();setTimeout(()=>{if(!emTela()&&!document.hidden&&ocultou<t-1500)saiuTela=true},800)}; // quem sai por conta própria não é puxado de volta
+const mudouTela=()=>{setTimeout(GIRA.ve,60);setTimeout(GIRA.ve,400);if(emTela()){fechando=false;travaTela();return}if(fechando){fechando=false;return}const t=Date.now();setTimeout(()=>{if(!emTela()&&!document.hidden&&ocultou<t-1500&&!VOZ.pediu())saiuTela=true},800)}; // quem sai por conta própria não é puxado de volta
 for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,mudouTela);
 document.addEventListener('visibilitychange',()=>{ocultou=Date.now()});
 document.addEventListener('pointerup',()=>{if(!aberto)entraTela()},true); // volta à tela cheia no toque seguinte, por exemplo depois do WhatsApp
@@ -5475,8 +5716,8 @@ const Mn=(()=>{
     ajusta(){if(aberto&&!M.hidden){mede();fixas();marcas();const r=tl(at).querySelector('.rola');if(r)beira(r);const l=tl(at).querySelector('.lista .f');if(l)bola(l.querySelector('input')||l,true)}}}})();
 for(const i of['joga','fjoga','volta','reini'])$(i).addEventListener('click',()=>{saiuTela=false;if(!aberto)entraTela()});
 /* preferências */
-const marca=()=>{for(const[n,v]of[['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('nvmus').textContent=$('vmus').value+'%';$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
-const mudaMus=on=>{P.mus=on;musica.liga(on);marca()};let tVol=0;$('vmus').addEventListener('input',e=>{P.vmus=+e.target.value;const o=$('nvmus');o.textContent=P.vmus+'%';o.parentElement.classList.add('mexe');clearTimeout(tVol);tVol=setTimeout(()=>o.parentElement.classList.remove('mexe'),260);e.target.style.setProperty('--v',P.vmus+'%');musica.volume()});
+const marca=()=>{for(const[n,v]of[['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}$('guia').checked=P.guia;$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('nvmus').textContent=$('vmus').value+'%';$('vvoz').value=ate(P.vvoz,100,100);$('vvoz').style.setProperty('--v',$('vvoz').value+'%');$('nvvoz').textContent=$('vvoz').value+'%';$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
+const mudaMus=on=>{P.mus=on;musica.liga(on);marca()};for(const i of['vmus','vvoz']){let tVol=0;$(i).addEventListener('input',e=>{const v=P[i]=+e.target.value,o=$('n'+i);o.textContent=v+'%';o.parentElement.classList.add('mexe');clearTimeout(tVol);tVol=setTimeout(()=>o.parentElement.classList.remove('mexe'),260);e.target.style.setProperty('--v',v+'%');if(i==='vmus')musica.volume();else VOZ.volume()})}
 $('menu').addEventListener('change',e=>{const t=e.target,v=+t.value;if(['bolas','pano','mesa'].includes(t.name)&&fase!=='menu'&&fase!=='fim'){marca();return} // a mesa não muda no meio da partida
   if(t.name==='nivel')P.lvl=v;if(t.name==='bolas'){P.bolas=t.value;trocaBolas(P.bolas);envia({t:'bolas',v:P.bolas})}if(t.name==='pano'||t.name==='mesa'){P[t.name]=v;if(t.name==='mesa')corte();trocaMesa(ate(P.mesa,3),ate(P.pano,3));envia({t:'mesa',v:g.mesa,p:g.pano})}
   if(t.name==='qualj'){quemT=v;marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=v;if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia')P.guia=t.checked;if(t.id==='som')P.som=t.checked;if(t.id==='mus')mudaMus(t.checked);if(t.id==='efx')P.fx=t.checked;if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}if(t.name==='pano'||t.name==='bolas')refazF(60);Mn.muda();Mn.atualiza();grava()});
@@ -5559,7 +5800,7 @@ const campos=[$('nome'),$('cod')],abreT=(()=>{const q=$('tec'),[ro,v]=q.firstEle
   document.addEventListener('pointerdown',e=>{if(c&&!q.contains(e.target)&&!campos.includes(e.target))abre()},true);
   abre.ve=()=>{const a=document.activeElement;for(const k of campos){k.readOnly=GIRA.on;k.inputMode=GIRA.on?'none':'text'}if(!GIRA.on){if(c)abre()}else if(!c&&campos.includes(a))abre(a)};return abre})();
 // com a página deitada, o navegador só aceita o arrasto da barra de volume no sentido da tela do aparelho: aqui ela segue o dedo no sentido da página
-{const v=$('vmus');let on=false;const poe=e=>{const r=GIRA.caixa(v);v.value=Math.round(cl((GIRA.x(e)-r.left-10)/(r.width-20),0,1)*20)*5;v.dispatchEvent(new Event('input',{bubbles:true}))};
+for(const v of[$('vmus'),$('vvoz')]){let on=false;const poe=e=>{const r=GIRA.caixa(v);v.value=Math.round(cl((GIRA.x(e)-r.left-10)/(r.width-20),0,1)*20)*5;v.dispatchEvent(new Event('input',{bubbles:true}))};
 v.addEventListener('pointerdown',e=>{if(!GIRA.on||v.disabled)return;on=true;v.setPointerCapture(e.pointerId);poe(e)});v.addEventListener('pointermove',e=>{if(on)poe(e)});
 for(const t of['pointerup','pointercancel'])v.addEventListener(t,()=>{if(on){on=false;v.dispatchEvent(new Event('change',{bubbles:true}))}})}
 GIRA.muda=()=>{tela();abreT.ve();Mn.ajusta()};GIRA.muda();

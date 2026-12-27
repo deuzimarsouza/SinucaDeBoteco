@@ -24,6 +24,7 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Olhar em volta, andando | Deslize o lado direito da tela, ou arraste com o mouse | Setas |
 | Voltar à mira, depois de andar | Botão **Voltar à mira** | Espaço |
 | Ligar e desligar a música | **Ajustes > Música da sala** | M |
+| Falar com o amigo, no online | Botão do microfone, ao lado do placar | V |
 | Pausar | Botão de pausa, no canto de cima | Esc |
 
 ## Menu
@@ -103,7 +104,26 @@ No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela 
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões 46 e 47 jogam juntas normalmente: quem está na 46 só vê as mensagens e o resultado antigos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões 46, 47 e 48 jogam juntas normalmente. A conversa por voz precisa da 48 nos dois aparelhos.
+
+## Conversar por voz
+
+Nas partidas online, os dois jogadores podem conversar enquanto jogam. O botão do microfone fica ao lado do placar.
+
+- **Falar:** toque no microfone e, na primeira vez, permita o uso dele no aviso do navegador. No computador, a tecla V faz o mesmo.
+- **Desligar:** toque de novo.
+- **Falar só enquanto aperta:** segure o botão ou a tecla V. Vale depois da primeira permissão.
+- **Ouvir:** a voz do amigo toca assim que ele liga o microfone, mesmo com o seu desligado. O volume fica em **Ajustes > Voz do amigo**; em 0%, ela fica muda.
+- **Quem está falando:** o nome ganha um contorno verde no placar.
+
+O microfone sempre começa desligado. O aparelho solta o microfone 10 segundos depois que você desliga, ou na hora se você sair da sala ou fechar o jogo. No celular, ele fica mudo enquanto o jogo está em outra tela. A música abaixa durante a conversa.
+
+A voz vai direto de um aparelho para o outro. Quando a rede não deixa, ela passa pelos mesmos servidores das jogadas, com cerca de meio segundo de atraso. O jogo escolhe o caminho sozinho e troca no meio da conversa, se precisar.
+
+- **Eco:** com fones, o som fica mais limpo.
+- **Internet:** uma hora de conversa gasta de 25 a 50 MB.
+- **Microfone bloqueado:** toque no ícone ao lado do endereço do site e libere o microfone. No aplicativo instalado no Android, a permissão fica nas informações do app.
+- **iPhone e iPad:** o sistema pede a permissão de novo de tempos em tempos, e sempre que o jogo instalado é aberto. É assim com todos os sites.
 
 ## Modos
 
@@ -339,7 +359,9 @@ O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodon
 
 O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do ID da sala.
 
-Esses servidores são de teste e não têm garantia de funcionamento. Para divulgar o jogo para muita gente, crie um servidor MQTT próprio e acrescente o endereço na constante `SERVIDORES` do `index.html`.
+A conversa por voz usa WebRTC, que já cifra o som. Para os dois aparelhos se acharem, o jogo consulta os servidores STUN públicos do Google e da [Cloudflare](https://developers.cloudflare.com/realtime/turn/). Nessa ligação direta, cada aparelho fica sabendo o endereço IP do outro, como em outras chamadas pela internet. Quando a voz passa pelos servidores das jogadas, ela vai cifrada com uma chave que só os dois aparelhos conhecem. Quem tiver um servidor TURN pode acrescentar na constante `ICE` do `index.html`.
+
+Os servidores MQTT são de teste e não têm garantia de funcionamento. Para divulgar o jogo para muita gente, crie um servidor MQTT próprio e acrescente o endereço na constante `SERVIDORES` do `index.html`.
 
 ## Instrumentos das músicas
 
