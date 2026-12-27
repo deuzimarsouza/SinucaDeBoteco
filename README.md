@@ -44,6 +44,8 @@ A sala, o pano e as bolas não mudam no meio da partida nem do treino. O taco po
 
 Quem desiste dá a vitória ao outro lado. No online, os dois continuam na sala e podem jogar de novo. O jogo pergunta antes de encerrar uma partida em andamento.
 
+Os botões respondem como uma tacada: apertar uma opção recua a bola branca, e soltar atira a bola pela linha de mira. O botão principal de cada tela é uma mesa em miniatura, com o pano escolhido e a bola 8 rolando de um lado para o outro. As fotos das salas se inclinam para o mouse, e a bola branca marca a sala escolhida.
+
 No teclado, as setas navegam, Enter escolhe e Esc volta. No Android, o botão Voltar do aparelho faz o mesmo que o Voltar do menu.
 
 ## Carregamento
@@ -101,7 +103,7 @@ No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela 
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-Os dois jogadores precisam estar na mesma versão do jogo. O número aparece no fim de **Como jogar**. Se um dos dois ainda estiver na versão 45, a partida funciona, mas desistir também fecha a sala.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões 46 e 47 jogam juntas normalmente: quem está na 46 só vê as mensagens e o resultado antigos.
 
 ## Modos
 
@@ -304,13 +306,23 @@ No instante da tacada, o jogo calcula a jogada inteira e já sabe quais bolas v�
 2. A câmera acompanha a bola chegando à caçapa.
 3. Na preta, na última bola de cada grupo e nas tacadas lendárias, a câmera olha de cima e mostra a bola caindo até o fundo.
 
-Quais tacadas contam:
+A mensagem no meio da tela mostra as bolas que caíram, e elas repetem a jogada: de tabela, a bola bate na borda; no salto, a branca pula a outra; na dupla, as duas se encontram. Os losangos, iguais aos da borda da mesa, mostram a raridade:
 
-- **Bonita:** tiro longo, corte fino ou puxada. Mostra só a cena do taco.
-- **Rara:** de tabela, combinação, carambola, branca na tabela, dupla, salto perfeito ou saída de mestre.
-- **Lendária:** tripla, três tabelas ou várias dessas jogadas juntas.
+- **Bonita (um losango, marfim):** tiro longo, corte fino ou puxada. Mostra só a cena do taco.
+- **Rara (dois losangos, azul):** de tabela, combinação, carambola, branca na tabela, dupla, salto perfeito ou saída de mestre.
+- **Lendária (três losangos, ouro):** tripla, três tabelas ou várias dessas jogadas juntas.
 
-Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos nas tacadas**. Quem ativou a redução de movimento no aparelho vê só o nome da tacada.
+Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos nas tacadas**. Mexer na mira tira a mensagem da tela. Quem ativou a redução de movimento no aparelho vê a mensagem parada, sem a cena.
+
+Na última bola do grupo, as sete aparecem em fila, com a preta ao lado. No treino, limpar a mesa junta as quinze no triângulo.
+
+## Resultado da partida
+
+- **Vitória:** a bola 8 rola até virar a letra O da palavra, e o taco de quem ganhou desce como acento.
+- **Derrota:** a bola 8 cai da palavra e para em cima do seu taco.
+- **Mesa limpa:** é o resultado do treino. A bola branca, a única que sobrou, vira o ponto final.
+
+Embaixo aparecem os números de cada lado: bolas, acertos, maior sequência e faltas, mais a sua melhor tacada. No online, quando o seu amigo pede outra partida, o botão muda para **Aceitar**.
 
 ## Sobre o código
 
