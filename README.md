@@ -26,6 +26,22 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador ou no celular. 
 | Ligar e desligar a música | **Ajustes > Música** | M |
 | Abrir o menu | Botão do menu | Esc |
 
+## Carregamento
+
+Ao abrir, uma tela de carregamento prepara as quatro salas, os tacos e os efeitos. A foto de cada sala aparece quando ela fica pronta. Depois disso, começar a partida e trocar de sala é imediato.
+
+- **Pouca memória:** em aparelhos com menos de 3 GB, ou se o navegador fechar a página por falta de memória, o jogo guarda na placa de vídeo só as imagens da sala em uso. Nesse caso, uma cobertura rápida aparece ao trocar de sala.
+- **Música:** a de cada sala só é baixada quando você entra nela, para economizar internet.
+
+## Sempre na horizontal
+
+No celular e no tablet, o jogo fica sempre deitado.
+
+- **Aparelho em pé:** a página é desenhada de lado. É só virar o aparelho. O nome e o ID da sala usam um teclado do próprio jogo, porque o do aparelho sairia na vertical.
+- **Android, em tela cheia:** a tela do aparelho passa sozinha para a horizontal.
+- **iPhone e iPad:** o sistema não deixa a página virar a tela, então vale o primeiro jeito.
+- **Computador:** continua como era.
+
 ## Andar pela sala
 
 Dá para sair da mesa e passear pelos quatro ambientes, em primeira pessoa e sem personagem na tela.
