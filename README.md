@@ -39,19 +39,19 @@ Quem ativou a redução de movimento no aparelho vê as demonstrações paradas.
 
 ## Linha de mira
 
-A linha mostra o caminho da branca e da bola acertada. No online, ela é uma regra da sala:
+A linha mostra o caminho da branca e da bola acertada. No online, ela é combinada antes da partida e vale para os dois até o fim:
 
-- **Quem abre a sala escolhe**, junto com a mesa, em **Mira**: com linha ou sem linha. Em **Jogar**, quem esperou mais tempo é o dono da mesa.
-- **Vale para os dois até o fim da partida.** Sem linha, ninguém consegue ligar. Com linha, os dois têm; quem preferir esconde só a sua em **Ajustes > Linha de mira**.
-- **Entre uma partida e outra**, quem abriu a sala pode trocar em **Mudar a mesa**.
+- **Em Jogar**, você escolhe **Com linha** ou **Sem linha** antes de procurar, e o jogo junta você com quem fez a mesma escolha.
+- **Em Online com um amigo**, quem abre a sala escolhe em **Mira**, junto com a mesa. Entre uma partida e outra, dá para trocar em **Mudar a mesa**.
+- **Sem linha**, ninguém consegue ligar. **Com linha**, os dois têm; quem preferir esconde só a sua em **Ajustes > Linha de mira**.
 
-A escolha fica guardada para as próximas salas que você abrir. Contra o computador, em dois jogadores e no treino, a chave **Ajustes > Linha de mira** continua valendo a qualquer hora.
+O jogo guarda a sua escolha para o online. A chave **Ajustes > Linha de mira** é separada: ela vale contra o computador, em dois jogadores e no treino, a qualquer hora.
 
 ## Menu
 
 Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco.
 
-- **Menu principal:** jogar com quem estiver procurando adversário, contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
+- **Menu principal:** procurar um adversário, contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
 - **Antes de começar:** você escolhe a sala, a dificuldade, as bolas, o pano e o taco. As fotos das salas mostram o pano e as bolas escolhidos.
 - **Pausa:** traz só o que vale durante o jogo.
 
@@ -81,7 +81,7 @@ Ao abrir, uma tela de carregamento prepara as quatro salas, os tacos e os efeito
 
 No celular e no tablet, o jogo fica sempre deitado.
 
-- **Aparelho em pé:** a página é desenhada de lado. É só virar o aparelho. O nome e o ID da sala usam um teclado do próprio jogo, porque o do aparelho sairia na vertical.
+- **Aparelho em pé:** a página é desenhada de lado. É só virar o aparelho. O nome e o código da sala usam um teclado do próprio jogo, porque o do aparelho sairia na vertical.
 - **Android, em tela cheia:** a tela do aparelho passa sozinha para a horizontal.
 - **iPhone e iPad:** o sistema não deixa a página virar a tela, então vale o primeiro jeito.
 - **Computador:** continua como era.
@@ -123,28 +123,33 @@ Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, 
 
 ### Jogar: achar um adversário
 
-1. No menu, escolha **Jogar**. Seu nome já aparece escrito, e dá para trocar ali mesmo. Quem nunca escreveu um nome recebe um pronto, como Jogador 482.
-2. Espere. Quando outra pessoa também estiver procurando, a partida começa sozinha. Não precisa de convite nem de ID.
+1. No menu, escolha **Jogar**. Confira seu nome, escolha o taco e, em **Linha de mira**, marque **Com linha** ou **Sem linha**. Quem nunca escreveu um nome recebe um pronto, como Jogador 482.
+2. Toque em **Começar a procurar**. Quando aparecer outra pessoa com a mesma escolha, a partida começa sozinha. Não precisa de convite nem de código.
 
-- **Mesa:** vale a sala, o pano, as bolas e a linha de mira de quem esperou mais tempo. A tela avisa se a partida é com ou sem linha. Quem dá a primeira saída é sorteado.
-- **Sair da espera:** toque em **Cancelar**, ou volte.
+- **Quando só há gente com a outra escolha:** o jogo avisa e pergunta se você quer jogar assim mesmo ou **Continuar procurando**. A pergunta aparece dos dois lados, e basta um aceitar: a partida segue a escolha de quem não mudou. Se os dois aceitarem ao mesmo tempo, vale a do dono da mesa. Quem continua procurando só é perguntado de novo quando chega outra pessoa, e pode mudar de ideia pelo botão que fica na tela.
+- **Mesa:** vale a sala, o pano e as bolas de quem esperou mais tempo. A tela avisa se a partida é com ou sem linha. Quem dá a primeira saída é sorteado.
+- **Sair da espera:** toque em **Cancelar**, ou volte. Seu nome, seu taco e sua escolha continuam lá.
 - **Enquanto espera:** no computador, você pode usar outra aba, e o jogo toca um sinal e muda o título da aba quando alguém chega. No celular, deixe o jogo aberto: a tela não apaga durante a espera, e em outro aplicativo você sai da fila até voltar.
 - **Quem sai no meio perde:** quem some da partida tem 40 segundos para voltar, contados depois que o jogo percebe a ausência. Se a sua própria internet cair, o jogo espera você voltar.
 - **Quem não joga também:** na sua vez, 90 segundos sem mexer na mira encerram a partida. O jogo avisa os dois quando faltam 30.
 - **No resultado:** dá para jogar de novo com a mesma pessoa, procurar **Outro adversário** ou voltar ao menu.
 - **Sem conversa por voz:** com desconhecidos, o microfone não aparece. A voz liga um aparelho direto ao outro, e isso mostraria o endereço de internet de cada um.
 
-Os dois precisam estar na versão 51 ou mais nova. Seu nome aparece para o adversário: prefira um apelido.
+Os dois precisam estar na versão 52 ou mais nova. Seu nome aparece para o adversário: prefira um apelido.
 
 ### Online com um amigo
 
-1. No menu, escolha **Online com um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e a linha de mira, e toque em **Abrir a sala**.
-2. Mande o convite por **WhatsApp** ou **Copiar convite**, ou dite o ID de 5 caracteres da sala.
-3. A outra pessoa abre o link, ou escolhe **Online com um amigo** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
+A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
+
+1. Em **Chamar um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e a linha de mira, e toque em **Abrir a sala**.
+2. Mande o código ou o convite. **Copiar código** copia só o código, de cinco letras ou números; **Copiar convite** copia a mensagem inteira, com o link do jogo. O convite também vai direto por **WhatsApp** ou **Compartilhar**.
+3. A outra pessoa abre o link e toca em **Entrar**. Se recebeu só o código, ela escolhe **Online com um amigo > Entrar em uma sala**, escreve ou toca em **Colar**, e depois em **Entrar**. A partida começa sozinha.
+
+**Colar** entende o código, o link ou a mensagem inteira do convite.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 51 jogam juntas, mas só a 51 segue a regra da linha de mira: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 52 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -184,7 +189,7 @@ O jogo segue o padrão do Xbox. Ligue o controle, por cabo ou Bluetooth, e apert
 | Exibir | Microfone, em Online com um amigo. Nos outros modos, mostra os botões na tela |
 | Menu | Pausa |
 
-Apertar o analógico esquerdo levanta para andar, e apertar o direito centraliza o efeito. Soltar o gatilho bem devagar, até o fim, desiste da tacada. Nos menus, o direcional ou o analógico esquerdo navega, A escolhe, B volta, e LB e RB trocam a sala ou o jogador do taco. Para escrever o nome ou o ID da sala, o jogo abre um teclado na tela.
+Apertar o analógico esquerdo levanta para andar, e apertar o direito centraliza o efeito. Soltar o gatilho bem devagar, até o fim, desiste da tacada. Nos menus, o direcional ou o analógico esquerdo navega, A escolhe, B volta, e LB e RB trocam a sala, a aba ou o jogador do taco. Para escrever o nome ou o código da sala, o jogo abre um teclado na tela.
 
 ### Dois controles
 
@@ -205,9 +210,9 @@ Se o controle não seguir o padrão do Xbox, como alguns genéricos de computado
 
 ## Modos
 
-- Jogar: online, com quem estiver procurando adversário
+- Jogar: online, com quem estiver procurando adversário e fez a mesma escolha de linha de mira
 - Contra o computador: fácil, médio ou difícil
-- Online com um amigo, com convite por link ou ID de sala
+- Online com um amigo, com convite por link ou código de sala
 - Dois jogadores, no mesmo aparelho, com um controle para cada um se você quiser
 - Treino livre
 
@@ -436,9 +441,9 @@ As posições das partes de cada música estão na constante `MUS` do `index.htm
 
 O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda, Hanken Grotesk e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
-O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do ID da sala.
+O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do código da sala.
 
-O jogo não tem um servidor próprio que junte as pessoas. Quem escolhe **Jogar** entra em um canal que todas as cópias do jogo conhecem, avisa que está livre e ouve quem mais está lá. As duplas combinam entre si uma sala só delas, com um ID sorteado, e saem do canal. Como a chave desse canal está no código, trate o nome que passa por ele como público. Para ter uma fila só do seu site, troque `fila-1` por outra palavra no `index.html`.
+O jogo não tem um servidor próprio que junte as pessoas. Quem escolhe **Jogar** entra em um canal que todas as cópias do jogo conhecem, avisa que está livre e se joga com ou sem linha de mira, e ouve quem mais está lá. As duplas combinam entre si uma sala só delas, com um código sorteado, e saem do canal. Como a chave desse canal está no código, trate o nome que passa por ele como público. Para ter uma fila só do seu site, troque `fila-3` por outra palavra no `index.html`.
 
 A conversa por voz usa WebRTC, que já cifra o som. Para os dois aparelhos se acharem, o jogo consulta os servidores STUN públicos do Google e da [Cloudflare](https://developers.cloudflare.com/realtime/turn/). Nessa ligação direta, cada aparelho fica sabendo o endereço IP do outro, como em outras chamadas pela internet. Quando a voz passa pelos servidores das jogadas, ela vai cifrada com uma chave que só os dois aparelhos conhecem. Quem tiver um servidor TURN pode acrescentar na constante `ICE` do `index.html`.
 
