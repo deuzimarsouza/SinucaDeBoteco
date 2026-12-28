@@ -29,6 +29,24 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou 
 
 Para jogar com um ou dois controles, veja [Jogar com controle](#jogar-com-controle).
 
+No jogo, a tela **Como jogar** abre do menu e da pausa, e tem três abas:
+
+- **Como jogar:** oito assuntos, do objetivo às partidas online. Cada um tem uma demonstração em movimento, feita com a mesma física da mesa. Os textos mudam conforme você joga com mouse, toque ou controle.
+- **Atalhos:** o teclado e o mouse, a tela do celular ou o controle, com o que cada parte faz. O jogo mostra primeiro o que você está usando.
+- **Sobre o jogo:** a versão, as novidades, o que fica guardado no aparelho e os créditos.
+
+Quem ativou a redução de movimento no aparelho vê as demonstrações paradas.
+
+## Linha de mira
+
+A linha mostra o caminho da branca e da bola acertada. No online, ela é uma regra da sala:
+
+- **Quem abre a sala escolhe**, junto com a mesa, em **Mira**: com linha ou sem linha. Em **Jogar**, quem esperou mais tempo é o dono da mesa.
+- **Vale para os dois até o fim da partida.** Sem linha, ninguém consegue ligar. Com linha, os dois têm; quem preferir esconde só a sua em **Ajustes > Linha de mira**.
+- **Entre uma partida e outra**, quem abriu a sala pode trocar em **Mudar a mesa**.
+
+A escolha fica guardada para as próximas salas que você abrir. Contra o computador, em dois jogadores e no treino, a chave **Ajustes > Linha de mira** continua valendo a qualquer hora.
+
 ## Menu
 
 Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco.
@@ -108,7 +126,7 @@ Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, 
 1. No menu, escolha **Jogar**. Seu nome já aparece escrito, e dá para trocar ali mesmo. Quem nunca escreveu um nome recebe um pronto, como Jogador 482.
 2. Espere. Quando outra pessoa também estiver procurando, a partida começa sozinha. Não precisa de convite nem de ID.
 
-- **Mesa:** vale a sala, o pano e as bolas de quem esperou mais tempo. Quem dá a primeira saída é sorteado.
+- **Mesa:** vale a sala, o pano, as bolas e a linha de mira de quem esperou mais tempo. A tela avisa se a partida é com ou sem linha. Quem dá a primeira saída é sorteado.
 - **Sair da espera:** toque em **Cancelar**, ou volte.
 - **Enquanto espera:** no computador, você pode usar outra aba, e o jogo toca um sinal e muda o título da aba quando alguém chega. No celular, deixe o jogo aberto: a tela não apaga durante a espera, e em outro aplicativo você sai da fila até voltar.
 - **Quem sai no meio perde:** quem some da partida tem 40 segundos para voltar, contados depois que o jogo percebe a ausência. Se a sua própria internet cair, o jogo espera você voltar.
@@ -116,17 +134,17 @@ Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, 
 - **No resultado:** dá para jogar de novo com a mesma pessoa, procurar **Outro adversário** ou voltar ao menu.
 - **Sem conversa por voz:** com desconhecidos, o microfone não aparece. A voz liga um aparelho direto ao outro, e isso mostraria o endereço de internet de cada um.
 
-Os dois precisam estar na versão 50 ou mais nova. Seu nome aparece para o adversário: prefira um apelido.
+Os dois precisam estar na versão 51 ou mais nova. Seu nome aparece para o adversário: prefira um apelido.
 
 ### Online com um amigo
 
-1. No menu, escolha **Online com um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e toque em **Abrir a sala**.
+1. No menu, escolha **Online com um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e a linha de mira, e toque em **Abrir a sala**.
 2. Mande o convite por **WhatsApp** ou **Copiar convite**, ou dite o ID de 5 caracteres da sala.
 3. A outra pessoa abre o link, ou escolhe **Online com um amigo** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões de 46 a 50 jogam juntas normalmente. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 51 jogam juntas, mas só a 51 segue a regra da linha de mira: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -266,7 +284,7 @@ Com ela, cada tacada solta uma onda de choque no pano, mais forte conforme o ní
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 
-Na sala online, quem criou a sala escolhe a mesa e o pano, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. No modo de dois jogadores, cada um também tem o seu.
+Na sala online, quem criou a sala escolhe a mesa, o pano e a linha de mira, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. No modo de dois jogadores, cada um também tem o seu.
 
 ## Mesas
 
