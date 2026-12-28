@@ -24,7 +24,7 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou 
 | Olhar em volta, andando | Deslize o lado direito da tela, ou arraste com o mouse | Setas |
 | Voltar à mira, depois de andar | Botão **Voltar à mira** | Espaço |
 | Ligar e desligar a música | **Ajustes > Música da sala** | M |
-| Falar com o amigo, no online | Botão do microfone, ao lado do placar | V |
+| Falar com o amigo, em Online com um amigo | Botão do microfone, ao lado do placar | V |
 | Pausar | Botão de pausa, no canto de cima | Esc |
 
 Para jogar com um ou dois controles, veja [Jogar com controle](#jogar-com-controle).
@@ -33,7 +33,7 @@ Para jogar com um ou dois controles, veja [Jogar com controle](#jogar-com-contro
 
 Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco.
 
-- **Menu principal:** contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
+- **Menu principal:** jogar com quem estiver procurando adversário, contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
 - **Antes de começar:** você escolhe a sala, a dificuldade, as bolas, o pano e o taco. As fotos das salas mostram o pano e as bolas escolhidos.
 - **Pausa:** traz só o que vale durante o jogo.
 
@@ -41,7 +41,8 @@ Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opçã
 | --- | --- |
 | Contra o computador e dois jogadores | Continuar, reiniciar a partida ou desistir dela |
 | Treino | Continuar, reiniciar o treino ou sair dele |
-| Online | Continuar, desistir da partida ou sair da sala |
+| Online com um amigo | Continuar, desistir da partida ou sair da sala |
+| Jogar | Continuar, desistir da partida ou sair dela |
 
 A sala, o pano e as bolas não mudam no meio da partida nem do treino. O taco pode ser trocado a qualquer hora. Para mudar de sala, termine a partida ou desista dela e toque em **Trocar de sala** no resultado. No treino, saia e comece outro.
 
@@ -100,17 +101,36 @@ No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela 
 
 ## Jogar online
 
+Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, ou com alguém que você chamou, em **Online com um amigo**.
+
+### Jogar: achar um adversário
+
+1. No menu, escolha **Jogar**. Seu nome já aparece escrito, e dá para trocar ali mesmo. Quem nunca escreveu um nome recebe um pronto, como Jogador 482.
+2. Espere. Quando outra pessoa também estiver procurando, a partida começa sozinha. Não precisa de convite nem de ID.
+
+- **Mesa:** vale a sala, o pano e as bolas de quem esperou mais tempo. Quem dá a primeira saída é sorteado.
+- **Sair da espera:** toque em **Cancelar**, ou volte.
+- **Enquanto espera:** no computador, você pode usar outra aba, e o jogo toca um sinal e muda o título da aba quando alguém chega. No celular, deixe o jogo aberto: a tela não apaga durante a espera, e em outro aplicativo você sai da fila até voltar.
+- **Quem sai no meio perde:** quem some da partida tem 40 segundos para voltar, contados depois que o jogo percebe a ausência. Se a sua própria internet cair, o jogo espera você voltar.
+- **Quem não joga também:** na sua vez, 90 segundos sem mexer na mira encerram a partida. O jogo avisa os dois quando faltam 30.
+- **No resultado:** dá para jogar de novo com a mesma pessoa, procurar **Outro adversário** ou voltar ao menu.
+- **Sem conversa por voz:** com desconhecidos, o microfone não aparece. A voz liga um aparelho direto ao outro, e isso mostraria o endereço de internet de cada um.
+
+Os dois precisam estar na versão 50 ou mais nova. Seu nome aparece para o adversário: prefira um apelido.
+
+### Online com um amigo
+
 1. No menu, escolha **Online com um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e toque em **Abrir a sala**.
 2. Mande o convite por **WhatsApp** ou **Copiar convite**, ou dite o ID de 5 caracteres da sala.
 3. A outra pessoa abre o link, ou escolhe **Online com um amigo** e digita o ID, e toca em **Entrar**. A partida começa sozinha.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões de 46 a 49 jogam juntas normalmente. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece no fim de **Como jogar**. As versões de 46 a 50 jogam juntas normalmente. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
-Nas partidas online, os dois jogadores podem conversar enquanto jogam. O botão do microfone fica ao lado do placar.
+Em **Online com um amigo**, os dois jogadores podem conversar enquanto jogam. O botão do microfone fica ao lado do placar.
 
 - **Falar:** toque no microfone e, na primeira vez, permita o uso dele no aviso do navegador. No computador, a tecla V faz o mesmo.
 - **Desligar:** toque de novo.
@@ -143,7 +163,7 @@ O jogo segue o padrão do Xbox. Ligue o controle, por cabo ou Bluetooth, e apert
 | X | Salto |
 | Y | Troca a câmera |
 | Analógico esquerdo | Anda pela sala. Com a bola na mão, leva a branca |
-| Exibir | Microfone, no online. Nos outros modos, mostra os botões na tela |
+| Exibir | Microfone, em Online com um amigo. Nos outros modos, mostra os botões na tela |
 | Menu | Pausa |
 
 Apertar o analógico esquerdo levanta para andar, e apertar o direito centraliza o efeito. Soltar o gatilho bem devagar, até o fim, desiste da tacada. Nos menus, o direcional ou o analógico esquerdo navega, A escolhe, B volta, e LB e RB trocam a sala ou o jogador do taco. Para escrever o nome ou o ID da sala, o jogo abre um teclado na tela.
@@ -167,8 +187,9 @@ Se o controle não seguir o padrão do Xbox, como alguns genéricos de computado
 
 ## Modos
 
+- Jogar: online, com quem estiver procurando adversário
 - Contra o computador: fácil, médio ou difícil
-- Online, com convite por link ou ID de sala
+- Online com um amigo, com convite por link ou ID de sala
 - Dois jogadores, no mesmo aparelho, com um controle para cada um se você quiser
 - Treino livre
 
@@ -398,6 +419,8 @@ As posições das partes de cada música estão na constante `MUS` do `index.htm
 O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda, Hanken Grotesk e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
 O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do ID da sala.
+
+O jogo não tem um servidor próprio que junte as pessoas. Quem escolhe **Jogar** entra em um canal que todas as cópias do jogo conhecem, avisa que está livre e ouve quem mais está lá. As duplas combinam entre si uma sala só delas, com um ID sorteado, e saem do canal. Como a chave desse canal está no código, trate o nome que passa por ele como público. Para ter uma fila só do seu site, troque `fila-1` por outra palavra no `index.html`.
 
 A conversa por voz usa WebRTC, que já cifra o som. Para os dois aparelhos se acharem, o jogo consulta os servidores STUN públicos do Google e da [Cloudflare](https://developers.cloudflare.com/realtime/turn/). Nessa ligação direta, cada aparelho fica sabendo o endereço IP do outro, como em outras chamadas pela internet. Quando a voz passa pelos servidores das jogadas, ela vai cifrada com uma chave que só os dois aparelhos conhecem. Quem tiver um servidor TURN pode acrescentar na constante `ICE` do `index.html`.
 
