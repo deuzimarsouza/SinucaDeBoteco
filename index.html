@@ -44,7 +44,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .bolas i.l{background:linear-gradient(#fff 25%,var(--c) 25% 75%,#fff 75%)}
 .bolas i.x{background:none;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.28}
 #msg{position:absolute;top:var(--gt);left:calc(var(--gl) + var(--b) + 10px);right:calc(var(--gr) + var(--lw) + 12px)}
-#msg span{display:inline-block;background:var(--pn);border:1px solid var(--li);padding:9px 15px;border-radius:14px;max-width:400px}
+/* o aviso tem a altura do botão de pausa ao lado. Com mais de uma linha, a primeira continua na altura do botão e as outras descem. --al: altura da linha */
+#msg{display:flex;align-items:flex-start;--al:21px}#msg span{background:var(--pn);border:1px solid var(--li);line-height:var(--al);padding:calc((var(--b) - var(--al))/2 - 1px) 15px;border-radius:14px;max-width:400px}
 #msg.ruim span{background:var(--vm);border-color:var(--vm);color:#fff}
 #msg.bom span{background:var(--mf);border-color:var(--mf);color:var(--ink)}
 #ctl{position:absolute;left:var(--gl);bottom:var(--gb);display:flex;align-items:center;gap:12px}
@@ -72,7 +73,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @media(max-width:700px),(max-height:520px){
 :root{--g:10px;--b:38px;--e:50px;--fw:40px;--fh:min(36%,214px);--kn:30px;--lw:112px;--bo:11px}
 #placar{gap:4px}.jog{border-radius:11px;padding:4px 8px 7px}.jog b{font-size:13px;line-height:19px}.jog b.q{font-size:12px}.q .nv{margin-right:3px;gap:0}.bolas{gap:2.5px;line-height:15px;min-height:12px}
-#msg span{font-size:13px;padding:6px 11px;border-radius:11px;line-height:1.35}
+#msg{--al:18px}#msg span{font-size:13px;padding-inline:12px;border-radius:12px}
 #ctl{gap:9px}.bt{padding:2px}.bt svg{width:19px;height:19px}#ef i{width:11px;height:11px;margin:-5.5px}
 }
 @media(max-height:520px) and (min-aspect-ratio:1/1){:root{--fh:min(48%,190px)}}
@@ -527,7 +528,7 @@ body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
 @media(max-width:1000px),(max-height:560px){.toque.ctrl #teclas,.ctrl #teclas{display:none}}
 /* televisão e console: margem de segurança nas beiras e letras maiores, para ler do sofá */
 .tv{--il:3.2vw;--ir:3.2vw;--it:3.6vh;--ib:3.6vh}
-@media(min-width:1500px) and (min-height:840px){.tv #menu,.tv #fim,.tv #conf{--fp:22px;--lp:min(100%,66vmin)}.tv{--b:66px;--e:104px;--fw:74px;--lw:300px;--bo:27px;--kn:52px;--fh:min(46%,460px)}.tv .jog{padding:12px 18px 15px;border-radius:20px}.tv .jog b{font-size:23px}.tv .jog .gc{font-size:18px}.tv .jog.gcv>b{padding-right:56px}.tv .bolas{font-size:20px;gap:6px}.tv #msg span{font-size:22px;max-width:640px;padding:13px 22px;border-radius:20px}.tv .bt svg,.tv #abre svg{width:31px;height:31px}.tv #ef i{width:19px;height:19px;margin:-9.500px}.tv #forca p{font-size:19px;line-height:28px}.tv .hg{font-size:16px}.tv #dica{font-size:20px}}
+@media(min-width:1500px) and (min-height:840px){.tv #menu,.tv #fim,.tv #conf{--fp:22px;--lp:min(100%,66vmin)}.tv{--b:66px;--e:104px;--fw:74px;--lw:300px;--bo:27px;--kn:52px;--fh:min(46%,460px)}.tv .jog{padding:12px 18px 15px;border-radius:20px}.tv .jog b{font-size:23px}.tv .jog .gc{font-size:18px}.tv .jog.gcv>b{padding-right:56px}.tv .bolas{font-size:20px;gap:6px}.tv #msg{--al:31px}.tv #msg span{font-size:22px;max-width:640px;padding-inline:22px;border-radius:20px}.tv .bt svg,.tv #abre svg{width:31px;height:31px}.tv #ef i{width:19px;height:19px;margin:-9.500px}.tv #forca p{font-size:19px;line-height:28px}.tv .hg{font-size:16px}.tv #dica{font-size:20px}}
 /* espera de adversário: de um lado o nome de quem joga, do outro a vaga, onde a bola vai e volta até alguém aparecer */
 .duo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.1vmin,34px)}.duo .cx{align-content:start}.duo .cx>span{color:var(--mut)}
 .tq{height:clamp(8px,1.15vmin,14px);margin-top:3px}.tq img{display:block;width:100%;height:100%;object-fit:fill}.tq:has([hidden]){position:relative}.tq:has([hidden])::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 1.5px);height:3px;border-radius:3px;background:#ffffff1f}
@@ -613,10 +614,6 @@ body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
 .jog>.rbt{display:none}.jog.ebot>.rbt{display:block;position:absolute;right:var(--bx,13px);bottom:var(--by,5px);font-size:var(--bf,11px);line-height:1.28}.jog.ebot>.tk{width:calc(100% - 3.4*var(--bf,11px))}
 @media(max-width:700px),(max-height:520px){.jog{--bx:8px;--by:2.5px;--bf:9.5px}}@media(min-width:1500px) and (min-height:840px){.tv .jog{--bx:18px;--by:6px;--bf:15px}}
 #pdica+#bdica{margin-top:-.55em}
-/* celular baixo: com quatro escolhas, o nome e o taco dividem a primeira linha */
-@media(max-height:380px){#tl-prep{--hc:40px;gap:8px}}
-@media(max-height:330px){#tl-prep{gap:6px}#tl-prep .ops{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}#tl-prep .ln{grid-column:1/-1}#tl-prep .ln:nth-child(-n+2){grid-column:auto;grid-template-columns:minmax(0,1fr)}#tl-prep .ln:nth-child(-n+2)>.r{display:none}}
-@media(max-height:300px){#tl-prep{--hc:37px}#tl-prep .campo{min-height:36px}}
 </style>
 </head>
 <body class="carrega">
@@ -670,7 +667,7 @@ const CARGA=(()=>{
     erro(s){g.livre=true;clearInterval(vem);c.hidden=false;c.classList.add('erro');g.diz(s);parou=true}};
   $('cde').onclick=()=>location.reload();
   // enquanto a página ainda está chegando pela internet, a bola já anda: o texto do jogo é medido conforme chega
-  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7321502*12),220);if(n>=7175071||document.readyState!=='loading')clearInterval(vem)},160);
+  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7321118*12),220);if(n>=7174695||document.readyState!=='loading')clearInterval(vem)},160);
   addEventListener('error',e=>{if(!g.livre&&e.message)g.erro('Algo deu errado ao abrir o jogo. Tente de novo.')});
   return g})();
 </script>
@@ -754,10 +751,9 @@ const CARGA=(()=>{
       <div class="ln"><span class="r" id="rrg">Linha de mira</span><div class="seg" role="radiogroup" aria-labelledby="rrg" aria-describedby="pdica">
         <label><input type="radio" name="regra" value="1" id="rg1" checked><span><svg viewBox="0 0 44 14" aria-hidden="true"><circle class="cb" cx="6" cy="7" r="5"/><path d="M14.500 7h15"/><circle cx="37" cy="7" r="5"/></svg>Com linha</span></label>
         <label><input type="radio" name="regra" value="0" id="rg0"><span><svg viewBox="0 0 44 14" aria-hidden="true"><circle class="cb" cx="6" cy="7" r="5"/><circle cx="37" cy="7" r="5"/></svg>Sem linha</span></label></div></div>
-      <div class="ln" id="lbot"><span class="r" id="rbo">Bot entra em</span><div class="seg" role="radiogroup" aria-labelledby="rbo" aria-describedby="bdica"><label><input type="radio" name="bot" value="15" id="bt15"><span>15 s</span></label><label><input type="radio" name="bot" value="30" id="bt30" checked><span>30 s</span></label><label><input type="radio" name="bot" value="60" id="bt60"><span>60 s</span></label><label><input type="radio" name="bot" value="120" id="bt120"><span>2 min</span></label><label><input type="radio" name="bot" value="0" id="bt0"><span>Nunca</span></label></div></div>
     </div>
-    <small id="pdica"><span></span> <span></span></small>
-    <small id="bdica"></small>
+    <small id="pdica"></small>
+    <small id="bdica">Se ninguém aparecer, entra um bot do seu nível.</small>
     <button type="button" class="ac" id="busca">Começar a procurar</button>
   </div>
   <div class="tl" id="tl-fila" hidden>
@@ -846,9 +842,9 @@ const CARGA=(()=>{
     </div>
     <div class="pa" id="pa2" hidden>
       <div class="rola"><div class="sob">
-        <div class="sb1"><p class="sbm">Sinuca</p><p id="versao">Versão 53</p><p>Bola 8 em 3D, direto no navegador: no computador, no celular, no tablet e no console.</p>
+        <div class="sb1"><p class="sbm">Sinuca</p><p id="versao">Versão 54</p><p>Bola 8 em 3D, direto no navegador: no computador, no celular, no tablet e no console.</p>
           <dl class="nums"><div><dt>4</dt><dd>salas</dd></div><div><dt>13</dt><dd>tacos</dd></div><div><dt>4</dt><dd>panos</dd></div><div><dt>4</dt><dd>músicas</dd></div></dl></div>
-        <div class="sb2"><h3>Novidades</h3><dl class="nov"><div><dt>53</dt><dd>Um bot do seu nível entra quando ninguém aparece na busca</dd></div><div><dt>52</dt><dd>Adversários com a mesma linha de mira, abas no Online com um amigo e Copiar código</dd></div><div><dt>51</dt><dd>Linha de mira escolhida por quem abre a sala, ajuda com abas e controles redesenhados</dd></div><div><dt>50</dt><dd>Jogar: encontre um adversário online</dd></div></dl></div>
+        <div class="sb2"><h3>Novidades</h3><dl class="nov"><div><dt>54</dt><dd>O bot entra sozinho na busca, e os avisos ficam na altura do botão de pausa</dd></div><div><dt>53</dt><dd>Um bot do seu nível entra quando ninguém aparece na busca</dd></div><div><dt>52</dt><dd>Adversários com a mesma linha de mira, abas no Online com um amigo e Copiar código</dd></div><div><dt>51</dt><dd>Linha de mira escolhida por quem abre a sala, ajuda com abas e controles redesenhados</dd></div></dl></div>
         <div class="sb3"><h3>Seus dados</h3><p>Não há cadastro. Seu nome, seus tacos, seus ajustes e o seu nível ficam só neste aparelho. No online, o adversário vê o seu nome e o seu taco.</p></div>
         <div class="sb4"><h3>Créditos</h3><p>Gráficos com Three.js. Letras Bodoni Moda, Hanken Grotesk e Shrikhand. Estrelas do projeto d3-celestial, de Olaf Frohn, e mapa-múndi do Natural Earth.</p><p>Músicas originais, montadas com gravações de uso livre: VCSL, VSCO 2, FreePats, Karoryfer Samples e jRhodes3d, de Jeff Learman.</p></div>
       </div></div>
@@ -1036,7 +1032,7 @@ const PANO=['#12656e','#1a7450','#84243a','#5b6068'],COR=['#fbf6e9','#f5b400','#
 const DUAS=['#c3141b','#eea010'],cor=i=>g.bolas==='cor'&&i&&i!==8?DUAS[i<8?0:1]:i>8?COR[i-8]:COR[i];
 const MT=12, // número do último taco da lista TACOS
   doGrupo=t=>g.bolas==='cor'?(t==='lisas'?'vermelhas':'amarelas'):t,novo=()=>({...NOVO(),bolas:P.bolas==='cor'?'cor':'num',mesa:ate(P.mesa,3),pano:ate(P.pano,3),tpc:(ate(P.taco,MT)+1+Math.floor(Math.random()*MT))%(MT+1)}),ate=(v,m,o=0)=>Number.isInteger(v)&&v>=0&&v<=m?v:o;
-let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'fila',lvl:1,vmus:60,vvoz:100,vmira:50,vib:true,ctl:0};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;if(typeof P.regra!=='boolean')P.regra=P.guia!==false;const espB=()=>[0,15,30,60,120].includes(P.esp)?P.esp:30; // espB: segundos até um bot entrar na busca, ou 0 para nunca; guia: a chave de Ajustes; regra: a escolha para o online
+let P={bolas:'num',mesa:0,taco:0,taco2:1,pano:0,som:true,fx:true,guia:true,modo:'fila',lvl:1,vmus:60,vvoz:100,vmira:50,vib:true,ctl:0};try{Object.assign(P,JSON.parse(localStorage.getItem('sinuca3d')||'{}'))}catch(e){}if(typeof P.mus!=='boolean')P.mus=!!P.som;if(typeof P.regra!=='boolean')P.regra=P.guia!==false;delete P.esp;const ESPB=15; // ESPB: segundos de busca até um bot entrar, ou 0 para ele nunca entrar; guia: a chave de Ajustes; regra: a escolha para o online
 const grava=()=>{try{localStorage.setItem('sinuca3d',JSON.stringify(P))}catch(e){}};
 if(!window.THREE){CARGA.erro('Não foi possível carregar o motor 3D. Confira a internet.');throw new Error('three.js não carregou')}
 const T=THREE,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,fraco=Math.min(innerWidth,innerHeight)<600;
@@ -5297,7 +5293,7 @@ const CURVA=[[-2.74,3.261,-0.865],[-3.462,3.49,-0.128],[-3.149,2.667,1.445],[-2.
   // d: bolas que sobraram para quem perdeu, de 0 a 7. Uma lavada ajusta mais que um jogo apertado, e as primeiras partidas ajustam mais que as outras
   placarN=(v,ganhou,d)=>{const h=contaN(v);h.a=Math.round(cl(h.a+(ganhou?1:-1)*(.02+.04*cl(d,0,7)/7)*(1+Math.exp(-h.m/5)),-.3,.3)*1e4)/1e4;h.m++};
 /* ---------- bot ----------
-   Quando ninguém aparece no tempo escolhido, quem senta à mesa é o próprio jogo, com um nome sorteado e a etiqueta "bot".
+   Quando ninguém aparece na busca, quem senta à mesa é o próprio jogo, com um nome sorteado e a etiqueta "bot".
    Ele joga no nível de quem está na mesa, acompanha esse nível durante a partida e se mexe como uma pessoa: pensa, mira, confere e só então bate. */
 const BOT=(()=>{
   const um=l=>l[Math.floor(Math.random()*l.length)],entre=(a,b)=>a+Math.random()*(b-a),letras=t=>t.normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase(),
@@ -5372,7 +5368,7 @@ const FILA=(()=>{
   const EU=sorteia(10),D=$('duo'),campo=$('nome2'),vago=$('frival'),im=[$('fk0'),$('fk1')],bota=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t},AB=90,VOLTA=40; // segundos sem jogar e segundos fora do jogo
   let F=null,ender=null,ini=0,viu=Date.now(),achei=null,rec='',recT=0,ausente=false,semWeb=false,ultimo='',sino=0,tOk=0,frs=null,luz=null;
   let bt=null,prazo=0; // o bot que chegou, e a hora em que ele pode entrar
-  const adia=ms=>{if(prazo)prazo=Math.max(prazo,Date.now()+ms)},marcaP=()=>{prazo=espB()?Date.now()+espB()*1000:0};
+  const adia=ms=>{if(prazo)prazo=Math.max(prazo,Date.now()+ms)},marcaP=()=>{prazo=ESPB?Date.now()+ESPB*1000:0};
   let serve=0,perg=0,pT=0,quais=[],negou=[],negT=0,tBot=0,foca=false; // aceita também a outra escolha; a pergunta: 1 na tela, 2 já respondida com Continuar procurando
   const sala=()=>net&&net.acaso?net:null,on=n=>!!n&&n.linhas.some(l=>l.pronta),fora=()=>document.hidden,parado=()=>ausente||celular&&fora(),bip=()=>{for(const[f,t]of[[784,0],[1047,.11],[1568,.23]])tom(f,.12,.5,'triangle',t);chia(5200,.05,.02)},com=v=>v?'com':'sem',outra=()=>com(!P.regra),cedo=()=>performance.now()-tBot<600;
   // quem ainda não escreveu um nome entra com um pronto, e pode trocar ali mesmo
@@ -5412,7 +5408,7 @@ const FILA=(()=>{
   $('fnao').onclick=()=>{perg=2;adia(8e3);negou=[...new Set([...negou,...quais])].slice(-60);negT=Date.now();tBot=performance.now();pinta()};
   // quando os botões acabaram de mudar, um toque que era do botão de antes não vale para o novo
   $('tl-fila').addEventListener('click',e=>{if(cedo()&&e.target.closest('.ac')){e.preventDefault();e.stopImmediatePropagation()}},true);
-  /* ninguém apareceu no tempo escolhido: entra um bot. Gente de verdade vem sempre antes, então ele espera se há um convite no ar ou uma
+  /* ninguém apareceu a tempo: entra um bot. Gente de verdade vem sempre antes, então ele espera se há um convite no ar ou uma
      pergunta na tela, e só chega com o jogador olhando. Sem internet, ele também vem */
   function chama(t){
     if(bt){if(fora()||!$('carga').hidden)bt.ate=Math.max(bt.ate,t+1200);else if(t>=bt.ate){const b=bt;bt=null;ini=prazo=0;BOT.comeca(b)}return}
@@ -5444,10 +5440,10 @@ const FILA=(()=>{
     diz(`Sua vez! Jogue em ${r} s, ou a vitória fica com ${n.rival}.`,'ruim')}
   function pinta(){
     if(!aberto||Mn.at!=='fila')return;const n=sala(),t=Date.now(),v=!!n&&!!n.volta,a=!!n&&!v,foto_=(k,i)=>{const e=im[k];if(e.dataset.t!==String(i)){e.dataset.t=i;e.src=foto(i)}e.hidden=false};
-    bota('tfila',v?'Voltando para a partida':a?'Adversário encontrado':bt?'Partida com um bot':'Procurando adversário');bota('fnm',meuNome());foto_(0,ate(P.taco,MT));if(n&&n.rival)foto_(1,nTaco(n.tc));else if(bt)foto_(1,bt.t);else im[1].hidden=true;bota('frn',n?n.rival||'':bt?bt.n:'');$('fbt').hidden=!bt;
+    bota('tfila',v?'Voltando para a partida':a||bt?'Adversário encontrado':'Procurando adversário');bota('fnm',meuNome());foto_(0,ate(P.taco,MT));if(n&&n.rival)foto_(1,nTaco(n.tc));else if(bt)foto_(1,bt.t);else im[1].hidden=true;bota('frn',n?n.rival||'':bt?bt.n:'');$('fbt').hidden=!bt;
     if(D.classList.contains('achou')!==!!(n&&n.rival||bt)){D.classList.toggle('achou',!!(n&&n.rival||bt));if((a||bt)&&!calmo&&vago.offsetWidth)poeira(D,vago.offsetLeft+vago.offsetWidth/2,vago.offsetTop+vago.offsetHeight/2,{n:14,r:54,c:'mn'})}
-    if(on(n||F))viu=t;const s=Math.max(0,Math.floor((t-ini)/1000)),web=t-viu>9000?'Sem conexão com os servidores do jogo. Confira a internet. Continuo tentando.':'Conectando…',rb=Math.ceil((prazo-t)/1000),vem=!prazo?'':rb>0?`Se ninguém aparecer, um bot entra em ${rb>60?Math.floor(rb/60)+' min'+(rb%60?' '+rb%60+' s':''):rb+' s'}.`:'Um bot entra em instantes.';let q,d='',pg=!n&&!semWeb&&on(F)?perg===1?1:perg===2&&quais.length?2:0:0;
-    if(bt){q=`Ninguém apareceu a tempo. Você joga com ${bt.n}, um bot do seu nível.`;d=`A partida começa em instantes, ${com(bt.v)} linha de mira.`}
+    if(on(n||F))viu=t;const s=Math.max(0,Math.floor((t-ini)/1000)),web=t-viu>9000?'Sem conexão com os servidores do jogo. Confira a internet. Continuo tentando.':'Conectando…',rb=Math.ceil((prazo-t)/1000),vem=!prazo?'':rb>0?`Se ninguém aparecer, um bot entra em ${rb} s.`:'Um bot entra em instantes.';let q,d='',pg=!n&&!semWeb&&on(F)?perg===1?1:perg===2&&quais.length?2:0:0;
+    if(bt){q=`Você joga com ${bt.n}, um bot do seu nível.`;d=`A partida começa em instantes, ${com(bt.v)} linha de mira.`}
     else if(semWeb){q='O modo online precisa de um navegador atualizado e de um endereço https, como o do GitHub Pages.';d=vem}
     else if(!on(n||F)&&!a){q=web;if(!n)d=vem}
     else if(v)q=`Esperando ${n.rival||'o adversário'} voltar para o jogo…`;
@@ -6118,7 +6114,7 @@ const AJUDA=(()=>{'use strict';
       X.globalAlpha=a;poder(tipo,c,nv,t,L,h,a,0);if(m.complete&&m.width)X.drawImage(m,-L/2,-h/2,L,h);poder(tipo,c,nv,t,L,h,a,1);X.restore();X.globalAlpha=a;
       const f=Math.max(17,H*.088),x0=Math.max(16,H*.065),d=Math.max(7,H*.026);letra(TACOS[6+i],x0,H*.145,f,'#f3efe6','left',600);letra('Nível '+nv,x0,H*.865,Math.max(14,H*.062),'#f3efe6','left',600);X.font=`600 ${Math.max(14,H*.062)}px ${LET}`;const lx=x0+X.measureText('Nível 7').width+d*2.6;for(let j=0;j<7;j++){X.fillStyle=j<nv?c:'#ffffff2b';X.beginPath();X.arc(lx+j*d*2.5,H*.865,d*(j===nv-1?1:.78),0,7);X.fill()}X.globalAlpha=1;diz('')}},
   {n:'Jogar online',v:[.20,1.24,.08,.66],T:7.2,foto:.9,dupla:1,
-    tx:()=>['Jogar encontra alguém que escolheu a mesma linha de mira. Se ninguém aparecer no tempo que você marcou, entra um bot do seu nível.','Online com um amigo abre uma sala com código, convite e conversa por voz. Quem abre a sala escolhe a mesa e a linha de mira para os dois.'],
+    tx:()=>['Jogar encontra alguém que escolheu a mesma linha de mira. Se ninguém aparecer, entra um bot do seu nível.','Online com um amigo abre uma sala com código, convite e conversa por voz. Quem abre a sala escolhe a mesa e a linha de mira para os dois.'],
     faz(){const c=[.42,.24],o=[.78,.30],l=[[0,...c],[9,...o],[4,.86,.46]],a=Math.atan2(o[1]-c[1],o[0]-c[0])+.015,r=tiro(l,{a,v:1.9,max:4}),e=r.F[r.F.length-1],m=l.map((q,i)=>[q[0],e[i][0],e[i][1]]),b=rumo([m[0][1],m[0][2]],[m[2][1],m[2][2]]);return[{a,r},{a:b,r:tiro(m,{a:b,v:1.6,max:4})}]},
     q(t,c){const w1=Math.min(W*.40,H*1.05),h1=w1*.60,w2=w1*.94,h2=w2*.47,y=H*.43,x1=W*.255-w1/2,x2=W*.755-w2/2,b=Math.max(4,H*.016),V=t<3.7?0:1,q=c[V],u=t-(V?5.1:1.2),rr=(x,y,w,h,r)=>{X.beginPath();X.roundRect?X.roundRect(x,y,w,h,r):X.rect(x,y,w,h)};if(!t||t<.05)troca_(-1);
       // um computador e um celular, com a mesma mesa. A linha de mira só aparece para quem joga
@@ -6241,7 +6237,7 @@ const Mn=(()=>{
     // online
     const ab=!!conv||$('ar1').checked;so('abl',!conv);so('rcria',!ab);so('rentra',ab);so('cola',!conv&&podeCola);txt_('trede',conv?'Convite para jogar':'Online com um amigo');txt_('lcod',conv?'Confira o seu nome e entre na sala do convite':'Código que o seu amigo mandou');
     // antes de procurar
-    taco('ptk',TACOS[ate(P.taco,MT)],ate(P.taco,MT));{const[a,c]=$('pdica').children,e=espB();a.textContent=P.regra?'Os dois veem o caminho das bolas.':'Ninguém vê o caminho das bolas.';c.textContent='Você joga com quem escolheu igual.';txt_('bdica',e?`Se ninguém aparecer em ${e>60?e/60+' min':e+' s'}, entra um bot do seu nível.`:'Você espera até aparecer uma pessoa.')}
+    taco('ptk',TACOS[ate(P.taco,MT)],ate(P.taco,MT));txt_('pdica',(P.regra?'Os dois veem o caminho das bolas.':'Ninguém vê o caminho das bolas.')+' Você joga com quem escolheu igual.');so('bdica',ESPB>0);
     if(s){if(idS!==net.id){idS=net.id;$('salaid').innerHTML=[...idS].map((c,i)=>`<b style="--c:${COR[[1,2,3,5,6][i%5]]}">${c}</b>`).join('')}
       txt_('srm',dono?`${['Salão','Clube','Cobertura','Boteco'][ate(g.mesa,3)]}, ${P.regra?'com':'sem'} linha de mira`:'');txt_('tsala',dono?'Sua sala':jogo?'Sala de '+rival:'Entrando na sala');so('lconv',dono);so('cpcod',dono);so('partilha',dono&&!!navigator.share);if(dono)$('zap').href='https://wa.me/?text='+encodeURIComponent(convite());so('lsala',!jogo);so('mudam',dono);txt_('sai',dono?'Fechar a sala':'Cancelar')}
     // pausa
@@ -6341,11 +6337,11 @@ const Mn=(()=>{
 for(const i of['joga','fjoga','volta','reini'])$(i).addEventListener('click',()=>{saiuTela=false;if(!aberto)entraTela()});
 $('busca').addEventListener('click',()=>{saiuTela=false;entraTela()}); // a partida começa sozinha: a tela cheia precisa vir deste toque
 /* preferências */
-const marca=()=>{for(const[n,v]of[['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['mira',P.regra?1:0],['regra',P.regra?1:0],['bot',espB()],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}poeMira();$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('nvmus').textContent=$('vmus').value+'%';$('vvoz').value=ate(P.vvoz,100,100);$('vvoz').style.setProperty('--v',$('vvoz').value+'%');$('nvvoz').textContent=$('vvoz').value+'%';$('vmira').value=ate(P.vmira,100,50);$('vmira').style.setProperty('--v',$('vmira').value+'%');$('nvmira').textContent=$('vmira').value+'%';$('vib').checked=P.vib!==false;$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
+const marca=()=>{for(const[n,v]of[['nivel',P.lvl],['pano',P.pano],['bolas',P.bolas],['mesa',ate(P.mesa,3)],['mira',P.regra?1:0],['regra',P.regra?1:0],['qualj',quemT],['taco',ate(quemT===2?P.taco2:P.taco,MT)]]){const q=document.querySelector(`input[name=${n}][value="${v}"]`);if(q)q.checked=true}poeMira();$('som').checked=P.som;$('mus').checked=P.mus;$('vmus').disabled=!P.mus;$('vmus').value=ate(P.vmus,100,60);$('vmus').style.setProperty('--v',$('vmus').value+'%');$('nvmus').textContent=$('vmus').value+'%';$('vvoz').value=ate(P.vvoz,100,100);$('vvoz').style.setProperty('--v',$('vvoz').value+'%');$('nvvoz').textContent=$('vvoz').value+'%';$('vmira').value=ate(P.vmira,100,50);$('vmira').style.setProperty('--v',$('vmira').value+'%');$('nvmira').textContent=$('vmira').value+'%';$('vib').checked=P.vib!==false;$('efx').checked=P.fx;$('tcheia').checked=querTela()};marca();
 const mudaMus=on=>{P.mus=on;musica.liga(on);marca()};for(const i of['vmus','vvoz','vmira']){let tVol=0;$(i).addEventListener('input',e=>{const v=P[i]=+e.target.value,o=$('n'+i);o.textContent=v+'%';o.parentElement.classList.add('mexe');clearTimeout(tVol);tVol=setTimeout(()=>o.parentElement.classList.remove('mexe'),260);e.target.style.setProperty('--v',v+'%');if(i==='vmus')musica.volume();else if(i==='vvoz')VOZ.volume()})}
 $('menu').addEventListener('change',e=>{const t=e.target,v=+t.value;if(['bolas','pano','mesa','mira'].includes(t.name)&&fase!=='menu'&&fase!=='fim'){marca();return} // a mesa não muda no meio da partida
   if(t.name==='nivel')P.lvl=v;if(t.name==='bolas'){P.bolas=t.value;trocaBolas(P.bolas);envia({t:'bolas',v:P.bolas})}if(t.name==='pano'||t.name==='mesa'){P[t.name]=v;if(t.name==='mesa')corte();trocaMesa(ate(P.mesa,3),ate(P.pano,3));envia({t:'mesa',v:g.mesa,p:g.pano})}
-  if(t.name==='qualj'){quemT=v;marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=v;if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia'){if(regraM()===null)P.guia=t.checked;else verM=t.checked;marca()}if(t.name==='mira'||t.name==='regra'){P.regra=v===1;marca()}if(t.name==='bot')P.esp=v;if(t.id==='som')P.som=t.checked;if(t.id==='mus')mudaMus(t.checked);if(t.id==='efx')P.fx=t.checked;if(t.id==='vib'){P.vib=t.checked;if(t.checked)CTL.testa()}if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}if(t.name==='pano'||t.name==='bolas')refazF(60);Mn.muda();Mn.atualiza();grava()});
+  if(t.name==='qualj'){quemT=v;marca()}if(t.name==='taco'){P[quemT===2?'taco2':'taco']=v;if(net)envia({t:'taco',v:P.taco});if(fase!=='menu')placar()}if(t.id==='guia'){if(regraM()===null)P.guia=t.checked;else verM=t.checked;marca()}if(t.name==='mira'||t.name==='regra'){P.regra=v===1;marca()}if(t.id==='som')P.som=t.checked;if(t.id==='mus')mudaMus(t.checked);if(t.id==='efx')P.fx=t.checked;if(t.id==='vib'){P.vib=t.checked;if(t.checked)CTL.testa()}if(t.id==='tcheia'){P.tela=t.checked;saiuTela=false;if(t.checked)entraTela();else deixaTela()}if(t.name==='pano'||t.name==='bolas')refazF(60);Mn.muda();Mn.atualiza();grava()});
 const corte=()=>{const c=$('corte');c.className='';void c.offsetWidth;c.className='on'}; // a sala troca atrás de um escuro rápido
 /* ---------- câmera ---------- */
 const cam={yaw:.6,p:.4,d:3,x:0,y:0,z:0,ox:0,oy:0};let yMenu=.6,tMenu=0,sMenu=-1,W=0,H=0,fovB=44;
