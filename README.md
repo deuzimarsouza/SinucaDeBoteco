@@ -165,7 +165,7 @@ A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 56 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 57 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -240,70 +240,69 @@ Antes de começar uma partida, você escolhe:
 - **Pano:** petróleo, verde, vinho ou grafite
 - **Taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
-O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece na ficha do jogador, no placar:
+Cada um dos sete tacos com efeito sobe um nível a cada bola que o dono dele mata, e o nível aparece na ficha do jogador, no placar. Quando o nível sobe, uma onda de energia corre da base para a ponta. Tudo acontece no taco: nada é desenhado no pano.
 
-- **Nível 1:** nenhuma bola, taco frio e sem fumaça
-- **Nível 2:** primeiros fios de fumaça
-- **Níveis 3 a 5:** a fumaça engrossa e soltam-se fagulhas
+O **Brasa Negra** é de madeira carbonizada, com lascas de obsidiana em volta de um miolo derretido e uma brasa solta na gaiola de ferro da base:
+
+- **Nível 1:** nenhuma bola, só um resto de brasa nas frestas
+- **Nível 2:** primeiros fios de fumaça preta
+- **Níveis 3 a 5:** a fumaça engrossa, sobem fagulhas e as lascas começam a se soltar e a flutuar
 - **Nível 6:** a base pega fogo
 - **Nível 7:** o fogo toma o taco e fica ainda maior na sétima bola
 
-O **Trovão** segue a mesma contagem, com eletricidade:
+O **Trovão** tem bobina de cobre no punho, um tubo de vidro com plasma dentro e a haste marcada por figuras de Lichtenberg, os desenhos que a alta tensão queima na madeira:
 
-- **Nível 1:** nenhuma bola, taco apagado
-- **Nível 2:** primeiras faíscas na base
-- **Níveis 3 a 5:** descargas cada vez mais longas correm pelo taco
-- **Nível 6:** um raio cai no taco, e as descargas passam a saltar para a mesa e para as bolas
-- **Nível 7:** tempestade no taco inteiro, ainda mais forte na sétima bola
+- **Nível 1:** nenhuma bola, plasma fraco no tubo
+- **Nível 2:** primeiras descargas na base
+- **Níveis 3 a 5:** o plasma ganha força, os arcos avançam pelo taco e três anéis se soltam e levitam em volta do tubo
+- **Nível 6:** os raios passam para a haste, e as marcas da madeira acendem
+- **Nível 7:** a eletricidade toma o taco inteiro, ainda mais forte na sétima bola
 
-A **Raiz Viva** segue a mesma contagem, com a natureza:
+A **Raiz Viva** é feita de raízes trançadas em volta de um cerne de seiva, com uma semente de luz presa na base:
 
-- **Nível 1:** nenhuma bola, só o taco de casca de árvore
-- **Nível 2:** as primeiras raízes brotam na base e enrolam no taco
-- **Níveis 3 a 5:** mais raízes, cada vez mais grossas e mais perto da ponta, com folhas, gavinhas e vaga-lumes
-- **Nível 6:** o taco floresce, a seiva brilha e caem folhas e pétalas
-- **Nível 7:** as raízes tomam o taco e chegam até a ponta na sétima bola
+- **Nível 1:** nenhuma bola, só as raízes e a semente
+- **Nível 2:** os primeiros cipós e folhas brotam na base
+- **Níveis 3 a 5:** cipós, folhas, flores e musgo sobem pelo taco, com pólen no ar
+- **Nível 6:** as flores chegam à haste, e aparecem borboletas de luz
+- **Nível 7:** a planta toma o taco e chega até a ponta na sétima bola
 
-O **Feitiço**, em forma de varinha de bruxo, segue a mesma contagem, com magia:
+O **Feitiço**, em forma de varinha de bruxo, tem três hastes de ébano torcidas em volta de um cerne de luz, runas de prata e uma ametista que flutua entre as garras:
 
-- **Nível 1:** nenhuma bola, varinha adormecida e cristal escuro
-- **Nível 2:** as primeiras runas acendem na base
-- **Níveis 3 a 5:** as runas sobem pela haste, símbolos giram em volta do taco e sombras se enrolam nele
-- **Nível 6:** almas rodeiam o taco, e dois arcos de símbolos giram em volta dele
-- **Nível 7:** a magia toma o taco inteiro, com três arcos girando, ainda mais forte na sétima bola
+- **Nível 1:** nenhuma bola, varinha adormecida
+- **Nível 2:** a ametista ganha brilho, e as primeiras runas acendem na haste
+- **Níveis 3 a 5:** crescem cristais, lascas levitam em volta do taco, runas flutuam, fitas de seda escura com a beirada acesa se enrolam nele e uma névoa roxa se junta
+- **Nível 6:** um círculo mágico gira em volta da base, e outro começa a se abrir no meio
+- **Nível 7:** a magia toma o taco inteiro, com três círculos girando, ainda mais forte na sétima bola
 
-Os símbolos foram inventados para o jogo.
+As runas são traços inspirados em alfabetos antigos e não formam palavras.
 
-O **Paladino**, branco e dourado, segue a mesma contagem, com luz:
+O **Paladino** é de madrepérola, com filigrana de ouro, vitrais no corpo e um sol pequeno dentro de uma esfera armilar na base:
 
 - **Nível 1:** nenhuma bola, luz adormecida
-- **Nível 2:** a pedra da base brilha e as inscrições douradas começam a acender
-- **Nível 3:** surge uma auréola sobre a base
-- **Níveis 4 e 5:** fios de luz correm pelo taco, um arco de luz o envolve, brotam asas pequenas e caem penas
-- **Nível 6:** as asas se abrem e um feixe desce do alto
-- **Nível 7:** a luz toma o taco inteiro, com asas maiores e mais um arco, ainda mais forte na sétima bola
+- **Nível 2:** o sol acende, e a filigrana começa a brilhar
+- **Níveis 3 a 5:** os vitrais acendem por dentro, fios de ouro correm pelo taco e uma auréola se forma no punho
+- **Nível 6:** as asas de luz aparecem, ainda recolhidas
+- **Nível 7:** as asas se abrem, e abrem por inteiro na sétima bola
 
-O **Hacker**, preto com código verde, segue a mesma contagem, com tecnologia:
+O **Hacker** tem punho de teclas, um tubo transparente com placas de circuito por dentro, haste de fibra de carbono e um hipercubo girando na base:
 
-- **Nível 1:** nenhuma bola, sistema desligado
-- **Nível 2:** as trilhas de circuito e o código acendem na base, e saltam bits
-- **Níveis 3 a 5:** chuva de código, anéis de cifra girando, pacotes de dados correndo e um cadeado fechado
-- **Nível 6:** o cadeado se abre e a chuva de código vem do alto
-- **Nível 7:** o código toma o taco inteiro, com mais um anel, ainda mais forte na sétima bola
+- **Nível 1:** nenhuma bola, sistema em espera
+- **Nível 2:** as primeiras teclas do punho acendem
+- **Níveis 3 a 5:** colunas de código e trilhas de luz correm em volta do taco, com aros de leitura e bits soltos
+- **Nível 6:** o começo do corpo se desfaz em cubos que flutuam e voltam para o lugar
+- **Nível 7:** as duas pontas do corpo se desfazem e se refazem, e o código toma o taco inteiro, ainda mais forte na sétima bola
 
-A **Ruína Carmesim**, um poder vermelho e maligno, tem sete olhos: um se abre a cada bola. Segue a mesma contagem:
+A **Ruína Carmesim**, um poder vermelho e maligno, é de osso negro, com uma caixa de costelas em volta de um coração de fogo e um olho preso nas garras da base. Tem mais sete olhos pelo corpo, e um se abre a cada bola:
 
-- **Nível 1:** nenhuma bola, olhos fechados e espinhos recolhidos
-- **Nível 2:** o primeiro olho se abre e chamas negras de borda carmesim saem da base
-- **Nível 3:** espinhos brotam no taco
-- **Nível 4:** estilhaços giram em volta dele e garras rasgam o ar
-- **Nível 5:** correntes dão voltas no taco, com a ponta solta balançando
-- **Nível 6:** um eclipse se abre no alto, e os estilhaços formam uma coroa
+- **Nível 1:** nenhuma bola, olhos fechados e o coração batendo fraco
+- **Nível 2:** o primeiro olho se abre, e chamas negras de beirada carmesim saem da base
+- **Níveis 3 a 5:** as costelas se abrem a cada batida, crescem tentáculos e uma coroa de lascas negras gira na base
+- **Nível 6:** um eclipse surge atrás do olho da base
 - **Nível 7:** a ruína toma o taco inteiro; o sétimo olho se abre na sétima bola
 
 Com ela, cada tacada soa como um estrondo grave, mais forte conforme o nível.
 
-Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
+Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira. Quem ativou a redução de movimento no aparelho vê os tacos parados, sem fogo, raios nem partículas.
 
 Na sala online, quem criou a sala escolhe a mesa, o pano e a linha de mira, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. No modo de dois jogadores, cada um também tem o seu.
 
