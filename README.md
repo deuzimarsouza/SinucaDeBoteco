@@ -141,7 +141,7 @@ Os dois precisam estar na versão 52 ou mais nova. Seu nome aparece para o adver
 
 ### Quando ninguém aparece: o bot
 
-O bot entra com nome e taco sorteados, e a partida começa na sua mesa, com a linha de mira que você marcou. Ele leva a etiqueta **bot** na tela e no placar, para ninguém confundir com uma pessoa.
+O bot entra com nome e taco sorteados, e a partida começa na sua mesa, com a linha de mira que você marcou. O jogo avisa que é um bot na hora em que ele entra e na tela de pausa. No placar, ele aparece só com o nome.
 
 - **Nível:** ele joga no nível de quem está na mesa. O jogo observa cada tacada sua contra o computador, contra bots e no online: a dificuldade do que havia para matar e se a bola caiu. As últimas partidas pesam mais, e ganhar ou perder de um bot ajusta o próximo. Treino e dois jogadores não contam.
 - **Com e sem linha de mira:** são contas separadas, porque quase todo mundo acerta menos sem a linha.
@@ -165,7 +165,7 @@ A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 54 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 55 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -175,7 +175,7 @@ Em **Online com um amigo**, os dois jogadores podem conversar enquanto jogam. O 
 - **Desligar:** toque de novo.
 - **Falar só enquanto aperta:** segure o botão ou a tecla V. Vale depois da primeira permissão.
 - **Ouvir:** a voz do amigo toca assim que ele liga o microfone, mesmo com o seu desligado. O volume fica em **Ajustes > Voz do amigo**; em 0%, ela fica muda.
-- **Quem está falando:** o nome ganha um contorno verde no placar.
+- **Quem está falando:** o cartão do jogador ganha um contorno verde no placar.
 
 O microfone sempre começa desligado. O aparelho solta o microfone 10 segundos depois que você desliga, ou na hora se você sair da sala ou fechar o jogo. No celular, ele fica mudo enquanto o jogo está em outra tela. A música abaixa durante a conversa.
 
@@ -240,7 +240,7 @@ Antes de começar uma partida, você escolhe:
 - **Pano:** petróleo, verde, vinho ou grafite
 - **Taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
-O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece ao lado do nome no placar:
+O **Brasa Negra** sobe um nível a cada bola que o dono do taco mata, e o nível aparece na ficha do jogador, no placar:
 
 - **Nível 1:** nenhuma bola, taco frio e sem fumaça
 - **Nível 2:** primeiros fios de fumaça
@@ -435,6 +435,16 @@ A mensagem no meio da tela mostra as bolas que caíram, e elas repetem a jogada:
 Toque na tela para pular a cena. Para desligar, use **Ajustes > Efeitos nas tacadas**. Mexer na mira tira a mensagem da tela. Quem ativou a redução de movimento no aparelho vê a mensagem parada, sem a cena.
 
 Na última bola do grupo, as sete aparecem em fila, com a preta ao lado. No treino, limpar a mesa junta as quinze no triângulo.
+
+## Placar
+
+Cada jogador tem um cartão no canto direito da tela. O cartão claro é o de quem joga.
+
+- **Ficha:** uma bola com a inicial do jogador, na cor do taco dele. Fica branca com a mesa aberta, lisa ou listrada quando os grupos são definidos, vermelha ou amarela no jogo de duas cores, e preta quando só falta a preta.
+- **Nível:** nos sete tacos que ganham força, o anel em volta da ficha e o número embaixo dela vão de 1 a 7.
+- **Taco:** o que o jogador escolheu. Quando chega a vez, ele recua e bate na ficha.
+- **Bolas:** as que faltam para cada um. Quando uma cai na mesa, cai também do cartão, na mesma hora.
+- **No treino:** as bolas que estão na mesa e o número de tacadas.
 
 ## Resultado da partida
 

@@ -20,7 +20,7 @@
 <style>
 [hidden]{display:none!important}
 :root{color-scheme:dark;--fundo:#101214;--pn:rgba(17,19,21,.82);--mf:#f3efe6;--ink:#17191b;--mut:#b7b3aa;--li:rgba(243,239,230,.14);--vm:#d2452c;
---g:18px;--b:44px;--e:68px;--fw:50px;--fh:min(44%,310px);--kn:36px;--lw:198px;--bo:18px;
+--g:18px;--b:44px;--e:68px;--fw:50px;--fh:min(44%,310px);--kn:36px;--lw:232px;--H:70px;--Hc:56px;--bo:18px;
 --il:env(safe-area-inset-left,0px);--ir:env(safe-area-inset-right,0px);--it:env(safe-area-inset-top,0px);--ib:env(safe-area-inset-bottom,0px);--vw:1vw;
 --gl:max(var(--g),var(--il));--gr:max(var(--g),var(--ir));--gt:max(var(--g),var(--it));--gb:max(var(--g),var(--ib))}
 .vira{--il:env(safe-area-inset-top,0px);--ir:env(safe-area-inset-bottom,0px);--it:env(safe-area-inset-right,0px);--ib:env(safe-area-inset-left,0px);--vw:1vh}
@@ -34,15 +34,39 @@ input{-webkit-user-select:text;user-select:text}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* jogo */
 #hud{position:fixed;inset:0;pointer-events:none}
-#placar{position:absolute;top:var(--gt);right:var(--gr);width:var(--lw);display:grid;gap:6px}
-.jog{background:var(--pn);border:1px solid var(--li);border-radius:14px;padding:8px 13px 11px;transition:background .25s,color .25s}
-.jog.vez{background:var(--mf);color:var(--ink);border-color:var(--mf)}
-.jog b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nv{display:inline-flex;align-items:center;gap:1px;margin-right:5px;font-weight:700;vertical-align:top}.nv svg{width:.95em;height:.95em;stroke:none;fill:currentColor;opacity:.45}.nv[data-n="2"] svg{fill:#e0862a;opacity:1}.nv[data-n="3"] svg{fill:#ef4a17;opacity:1}.nv.rz[data-n="2"] svg{fill:#4b93e8}.nv.rz[data-n="3"] svg{fill:#7560ff}.nv.fl[data-n="2"] svg{fill:#6fa53a}.nv.fl[data-n="3"] svg{fill:#3f9a2e}.nv.mg[data-n="2"] svg{fill:#8f55d8}.nv.mg[data-n="3"] svg{fill:#c22fe6}.nv.pl[data-n="2"] svg{fill:#c4922c}.nv.pl[data-n="3"] svg{fill:#eaa800}.nv.hk[data-n="2"] svg{fill:#2f9e54}.nv.hk[data-n="3"] svg{fill:#10b447}.nv.rc[data-n="2"] svg{fill:#b3182b}.nv.rc[data-n="3"] svg{fill:#e8102f}
-.bolas{display:flex;gap:4px;min-height:var(--bo);align-items:center;font-size:13px;line-height:var(--bo);white-space:nowrap;opacity:.94}
-.bolas i{width:var(--bo);height:var(--bo);border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0000002e}
-.bolas i.l{background:linear-gradient(#fff 25%,var(--c) 25% 75%,#fff 75%)}
-.bolas i.x{background:none;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.28}
+/* ---------- cartões dos jogadores ----------
+   A ficha é uma bola com a inicial de quem joga, e o taco dele aponta para ela: em cima fica o nome, embaixo as bolas que faltam. A ficha fica lisa,
+   listrada, vermelha ou amarela conforme o grupo do jogador, e preta quando só falta a preta. O anel de sete partes e o número mostram o nível dos tacos
+   que ganham força. --H: altura do cartão, que dá a medida da ficha (--av), da folga em volta (--rj) e do recorte (--cap); --bo: bola; --fo: da ficha ao
+   texto; --pd: do texto à borda; --fn: letra do nome, que encolhe um pouco para caber; --we: largura do nome; --vo: lugar da voz ou do controle; --ht: taco */
+#placar{position:absolute;top:var(--gt);right:var(--gr);width:var(--lw);display:grid;gap:8px;padding-left:calc(var(--av)/2);--av:calc(var(--H)*.66);--rj:calc(var(--H)*.08);--pl:calc(var(--av)/2 + var(--fo));--fo:13px;--pd:14px;--fn:15px;--ht:10px;--rec:9px;--cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M60 0H24A24 24 0 0 0 12.44 2.97A4.5 4.5 0 0 0 13.17 11.17A41 41 0 0 1 13.17 88.83A4.5 4.5 0 0 0 12.44 97.03A24 24 0 0 0 24 100H60z'/%3E%3C/svg%3E")}
+.jog{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) var(--ht) minmax(0,1fr);height:var(--H);padding:0 var(--pd) 0 var(--pl);transition:color .25s}
+/* o fundo é recortado em volta da ficha. O claro acende por cima do escuro na vez de cada um */
+.jog::before,.jog::after{content:"";position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;border-radius:calc(var(--H)*.24);background:linear-gradient(180deg,#262b2fdb,#14171ae8);box-shadow:inset 0 0 0 1px #f3efe624,inset 0 1px 0 #ffffff1a;-webkit-mask:var(--cap) 0 0/calc(var(--H)*.6) 100% no-repeat,linear-gradient(#000 0 0) 100% 0/calc(100% - var(--H)*.59) 100% no-repeat;mask:var(--cap) 0 0/calc(var(--H)*.6) 100% no-repeat,linear-gradient(#000 0 0) 100% 0/calc(100% - var(--H)*.59) 100% no-repeat;transition:opacity .28s,box-shadow .18s}
+.jog::after{background:linear-gradient(180deg,#fffbf2,#ebe5d7);box-shadow:inset 0 0 0 1px #fff;opacity:0}.jog.vez{color:var(--ink)}.jog.vez::after{opacity:1}
+.jog>b{grid-row:1;align-self:end;padding-right:var(--vo,0px);font-size:clamp(var(--fn)*.7,(var(--lw) - var(--av) - var(--fo) - var(--pd) - var(--vo,0px))/var(--we,1),var(--fn));font-weight:600;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* taco: a ponta encosta na ficha. Quando chega a vez, ele recua e bate nela */
+.jog>.tk{grid-row:2;display:block;width:calc(100% + var(--fo)*.42);height:var(--ht);margin-left:calc(var(--fo)*-.42);object-fit:fill;transform:scaleX(-1);filter:drop-shadow(0 0 1px #fff9)}.jog.vez>.tk{filter:drop-shadow(0 1px 1px #0006)}
+.jog.vez>.tk{animation:tac_ .72s .12s both}@keyframes tac_{0%,100%{transform:scaleX(-1)}48%{transform:translateX(var(--rec)) scaleX(-1);animation-timing-function:cubic-bezier(.5,0,1,.6)}64%{transform:translateX(-3px) scaleX(-1)}}
+/* bolas: brilham como as da mesa, e as que já caíram viram caçapas */
+.bolas{grid-row:3;align-self:start;display:flex;gap:4px;align-items:center;margin-top:2px;min-height:20px;font-size:13px;line-height:20px;white-space:nowrap;color:#c9c4b9;transition:color .25s}.vez .bolas{color:#55585a}.bolas.sete{justify-content:space-between;gap:0}
+.bolas i,.av{border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffffe0 0 8%,#fff0 30%),radial-gradient(circle at 44% 36%,#0000 46%,#00000080 104%),var(--f,var(--c));box-shadow:0 1px 2.5px #0000008c}
+.bolas i{position:relative;flex:none;width:var(--bo);height:var(--bo)}.bolas .l,.av.l{--f:linear-gradient(#fbf6e9 23%,var(--c) 23% 77%,#fbf6e9 77%)}
+.bolas .x{background:#0000004d;box-shadow:inset 0 1px 2.5px #000c,0 0 0 1px #ffffff17}.vez .bolas .x{background:#17191b1c;box-shadow:inset 0 1px 2px #17191b8c,0 0 0 1px #17191b12}
+.bolas .cai::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffffe0 0 8%,#fff0 30%),var(--f,var(--c));animation:cai_ .6s cubic-bezier(.4,0,.7,.2) both}@keyframes cai_{0%{transform:scale(1)}30%{transform:scale(1.4)}100%{transform:scale(0)}}
+/* ficha, com o anel e o número do nível */
+.av{position:absolute;left:calc(var(--av)/-2);top:calc(50% - var(--av)/2);width:var(--av);height:var(--av);display:grid;place-items:center;font-style:normal;line-height:1;box-shadow:0 2px 7px #000000a6;transition:box-shadow .18s}
+.jog.vez>.av{animation:rec_ .72s .12s both}@keyframes rec_{0%,60%,100%{transform:none}70%{transform:translateX(-3px)}84%{transform:translateX(1px)}}
+.av::before{content:"";position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;background:#fbf6e9}
+.av u{position:relative;text-decoration:none;color:#17191b;font-weight:700;font-size:calc(var(--av)*.39)}.av .trio{font-size:calc(var(--av)*.29)}
+.av::after{content:"";position:absolute;left:calc(.5px - var(--rj));top:calc(.5px - var(--rj));width:calc(100% + var(--rj)*2 - 1px);height:calc(100% + var(--rj)*2 - 1px);border-radius:50%;background:var(--anel,#0c0f1199);--gr_:calc(100% - var(--rj)*.62);-webkit-mask:radial-gradient(closest-side,#0000 calc(var(--gr_) - .6px),#000 var(--gr_));mask:radial-gradient(closest-side,#0000 calc(var(--gr_) - .6px),#000 var(--gr_))}
+.nv{position:absolute;z-index:1;left:50%;bottom:-.78em;transform:translateX(-50%);display:flex;align-items:center;gap:.1em;padding:.17em .46em .17em .3em;border-radius:99px;font-size:calc(var(--av)*.255);font-weight:700;font-style:normal;color:#fff;background:#15191c;box-shadow:inset 0 0 0 1px var(--ce),0 1px 3px #000a}.nv svg{width:1.08em;height:1.08em;stroke:none;fill:var(--ce)}
+.nv.sobe{animation:sobe_ .7s cubic-bezier(.3,1.6,.5,1)}@keyframes sobe_{0%{transform:translateX(-50%)}35%{transform:translateX(-50%) scale(1.5);box-shadow:inset 0 0 0 1px var(--ce),0 0 14px 3px var(--ce)}100%{transform:translateX(-50%)}}
+/* treino: o segundo cartão, menor, só conta as tacadas */
+.jog.conta{--H:var(--Hc);--av:calc(var(--H)*.66);--rj:calc(var(--H)*.08)}.jog.conta>b{grid-row:1/4;align-self:center}.jog.conta>.bolas{display:none}
+/* quem fala no online */
+.jog.falando::before,.jog.falando::after{box-shadow:inset 0 0 0 2.5px #35c97a}.jog.falando>.av{box-shadow:0 0 0 2.5px #35c97a,0 0 14px 3px #35c97a99}
+@media(prefers-reduced-motion:reduce){.jog *,.jog *::after{animation:none!important}.bolas .cai::after{display:none}}
 #msg{position:absolute;top:var(--gt);left:calc(var(--gl) + var(--b) + 10px);right:calc(var(--gr) + var(--lw) + 12px)}
 /* o aviso tem a altura do botão de pausa ao lado. Com mais de uma linha, a primeira continua na altura do botão e as outras descem. --al: altura da linha */
 #msg{display:flex;align-items:flex-start;--al:21px}#msg span{background:var(--pn);border:1px solid var(--li);line-height:var(--al);padding:calc((var(--b) - var(--al))/2 - 1px) 15px;border-radius:14px;max-width:400px}
@@ -71,11 +95,12 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .off{opacity:.32}
 /* telas menores: tudo mais compacto */
 @media(max-width:700px),(max-height:520px){
-:root{--g:10px;--b:38px;--e:50px;--fw:40px;--fh:min(36%,214px);--kn:30px;--lw:112px;--bo:11px}
-#placar{gap:4px}.jog{border-radius:11px;padding:4px 8px 7px}.jog b{font-size:13px;line-height:19px}.jog b.q{font-size:12px}.q .nv{margin-right:3px;gap:0}.bolas{gap:2.5px;line-height:15px;min-height:12px}
+:root{--g:10px;--b:38px;--e:50px;--fw:40px;--fh:min(36%,214px);--kn:30px;--lw:140px;--H:52px;--Hc:42px;--bo:11px}
+#placar{gap:7px;--fo:10px;--pd:9px;--fn:13px;--ht:8px;--rec:6px}.jog>b{line-height:17px}.bolas{gap:3px;font-size:12px;line-height:16px;min-height:16px;margin-top:1px}.nv{font-size:10px}
 #msg{--al:18px}#msg span{font-size:13px;padding-inline:12px;border-radius:12px}
 #ctl{gap:9px}.bt{padding:2px}.bt svg{width:19px;height:19px}#ef i{width:11px;height:11px;margin:-5.5px}
 }
+@media(max-width:340px),(max-height:340px){:root{--lw:130px;--H:50px;--Hc:42px;--bo:10.5px}#placar{--fo:9px;--pd:8px}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){:root{--fh:min(48%,190px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #hud{transition:opacity .25s}body.cine #hud{opacity:0;pointer-events:none}body.cine #hud *{pointer-events:none}
@@ -167,7 +192,6 @@ body.anda #ef,body.anda #esq,body.anda #dir,body.anda #pulo,body.anda #cam{displ
 /* ---------- menu ----------
    Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco. */
 h1,h2{font-family:"Bodoni Moda","Didot","Times New Roman",serif;font-weight:500;letter-spacing:-.02em;margin:0;line-height:1}
-.tk{display:block;width:100%;height:9px;margin-top:5px;object-fit:fill}
 #menu,#fim,#conf{--mx:max(clamp(16px,5.4vmin,110px),var(--il));--mr:max(clamp(16px,5.4vmin,110px),var(--ir));--mt:max(clamp(10px,4.6vmin,90px),var(--it));--mb:max(clamp(10px,4.6vmin,90px),var(--ib));
 --lp:min(100%,max(460px,57vmin));--fp:clamp(14px,10.2px + .74vmin,25px);--fl:clamp(20px,11.5px + 2.25vmin,56px);--hc:clamp(38px,4.8vmin,84px);--rc:clamp(11px,1.5vmin,24px);--gp:clamp(8px,1.9vmin,32px);--bl:clamp(16px,2.7vmin,46px);--pano:#12656e;font-size:var(--fp)}
 #menu{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;transition:background-color .25s}
@@ -445,7 +469,7 @@ background:radial-gradient(80% 78% at 50% 50%,rgba(11,13,15,.92),rgba(11,13,15,.
 #fim .go #fjoga.chama,#fim.pronto .go #fjoga.chama{animation:chama 1.4s ease-out infinite!important;background:#fff}@keyframes chama{0%{box-shadow:inset 0 -.17em 0 #0000002b,0 0 0 0 #fff6e0c0}75%,100%{box-shadow:inset 0 -.17em 0 #0000002b,0 0 0 1.1em #fff6e000}}
 #fim .go #fjoga.espera{color:#fff;background:var(--pano,#12656e)}#fim .go #fjoga.espera::before{content:none}#fim .go #fjoga.espera::after{animation:vaivem 1.15s cubic-bezier(.45,.05,.55,.95) infinite alternate}@keyframes vaivem{from{left:.52em;transform:none}to{left:calc(100% - 1.60em);transform:rotate(720deg)}}
 /* ---------- voz dos jogadores ---------- */
-#voz{position:fixed;z-index:3;top:var(--gt);right:calc(var(--gr) + var(--lw) + 9px);display:grid;justify-items:end;gap:9px;pointer-events:none;transition:opacity .25s}
+#voz{position:fixed;z-index:3;top:var(--gt);right:calc(var(--gr) + var(--lw) + 13px);display:grid;justify-items:end;gap:9px;pointer-events:none;transition:opacity .25s}
 .acabou:not(.pausa) #voz,.jogando:not(.pausa) #voz{right:var(--gr)}body.cine #voz{opacity:0}body.cine #voz *{pointer-events:none!important}
 #mic{position:relative;width:var(--b);height:var(--b);padding:0;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:var(--pn);border:1px solid var(--li);touch-action:none;-webkit-touch-callout:none;transition:transform .4s cubic-bezier(.2,1.9,.35,1),background-color .2s,color .2s,border-color .2s}
 #mic::after{content:"";position:absolute;left:-8px;top:-8px;right:-8px;bottom:-8px}
@@ -462,10 +486,9 @@ background:radial-gradient(80% 78% at 50% 50%,rgba(11,13,15,.92),rgba(11,13,15,.
 .acabou:not(.pausa) #vozd,.jogando:not(.pausa) #vozd{display:flex}
 #vozm.vi{opacity:1;visibility:visible;transform:none;transition-delay:0s}#vozm.chama{pointer-events:auto;cursor:pointer;background:var(--mf);border-color:var(--mf);color:var(--ink)}#vozm.chama:active{transform:scale(.95)}
 /* quem está com o microfone ligado e quem está falando */
-.jog{position:relative;transition:background .25s,color .25s,box-shadow .18s}.vz{position:absolute;right:11px;top:11px;width:16px;height:15px;display:none}.jog.mic .vz{display:block}.jog.mic b{padding-right:25px}
-.jog.falando{box-shadow:0 0 0 2.5px #35c97a}
-.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 24px)}.comvoz #msg span{max-width:480px}
-@media(max-width:700px),(max-height:520px){#voz{right:calc(var(--gr) + var(--lw) + 8px);gap:13px}#vozd{font-size:13px;padding:0 11px;gap:7px}#vozm{font-size:13px;padding:6px 11px;border-radius:11px}.vz{right:7px;top:7px;width:13px;height:12px}.jog.mic b{padding-right:18px}.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 20px)}}
+.vz{position:absolute;right:var(--pd);top:10px;width:16px;height:15px;display:none}.jog.mic .vz{display:block}.jog.mic{--vo:25px}
+.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 26px)}.comvoz #msg span{max-width:480px}
+@media(max-width:700px),(max-height:520px){#voz{right:calc(var(--gr) + var(--lw) + 12px);gap:13px}#vozd{font-size:13px;padding:0 11px;gap:7px}#vozm{font-size:13px;padding:6px 11px;border-radius:11px}.vz{top:6px;width:13px;height:12px}.jog.mic{--vo:18px}.comvoz #msg{right:calc(var(--gr) + var(--lw) + var(--b) + 23px)}}
 @media(max-width:640px){.acabou:not(.pausa) .vl{flex-direction:column-reverse;gap:8px}.acabou:not(.pausa) #vozd{width:var(--b);padding:0;justify-content:center}.acabou:not(.pausa) #vozd b{display:none}}
 @media(prefers-reduced-motion:reduce){#mic.liga i{animation-duration:2.4s}}
 /* ---------- controles ----------
@@ -482,7 +505,7 @@ body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
 #avc{position:fixed;z-index:7;left:50%;top:calc(var(--gt) + var(--b) + 14px);display:flex;align-items:center;gap:.65em;width:max-content;max-width:min(84%,38em);padding:.55em 1.15em .55em .8em;border-radius:1.5em;background:#14181bf5;box-shadow:inset 0 0 0 1px var(--li),0 12px 44px #000b;font-weight:600;font-size:clamp(14px,2vmin,24px);line-height:1.3;opacity:0;visibility:hidden;transform:translate(-50%,-14px) scale(.95);transition:opacity .2s,transform .36s cubic-bezier(.2,1.6,.4,1),visibility 0s .25s;pointer-events:none}
 #avc.alto{top:max(16px,calc(var(--it) + 8px))}#avc.vi{opacity:1;visibility:visible;transform:translateX(-50%);transition-delay:0s}#avc .gl{vertical-align:-.45em;margin:0 .15em}
 .gc{display:inline-flex;align-items:center;gap:.22em;flex:none}.gc svg{width:1.75em;height:1.75em;stroke-width:1.7}.gc b{font-weight:700}
-.jog .gc{display:none;position:absolute;right:11px;top:8px;font-size:12.500px;opacity:.78}.jog .gc b{font-size:1em;line-height:1.75em}.jog.gcv .gc{display:flex}.jog.gcv>b{padding-right:38px}
+.jog .gc{display:none;position:absolute;right:var(--pd);top:7px;font-size:12.500px;opacity:.78}.jog .gc b{font-size:1em;line-height:1.75em}.jog.gcv .gc{display:flex}.jog.gcv{--vo:38px}
 /* lembrete dos botões, no começo das primeiras partidas. Ele fica do lado esquerdo, longe da bola branca e do taco */
 #lctl{position:absolute;left:var(--gl);bottom:calc(var(--gb) + var(--e) + 22px);display:grid;grid-template-columns:auto auto;gap:.6em 1.3em;width:max-content;padding:.8em 1.2em .8em .95em;border-radius:1.3em;background:rgba(11,13,15,.78);font-weight:600;font-size:clamp(13px,1.95vmin,22px);line-height:1.2;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 #lctl.on{opacity:1;visibility:inherit;transition-delay:0s}#lctl span{display:inline-flex;align-items:center;gap:.45em;white-space:nowrap}.anda #lctl{bottom:calc(var(--gb) + var(--b) + 26px)}
@@ -519,7 +542,7 @@ body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
 .tc .sw:focus-within{padding-inline:12px;background:#ffffff1a;border-radius:var(--rc);border-color:#0000;box-shadow:0 0 0 2px #8ccbe2}.tc .sw:focus-within+.sw{border-color:#0000}.tc .salas label:focus-within{outline:3px solid #8ccbe2;outline-offset:3px}.tc .tkb:focus,.tc .vt:focus,.tc .util button:focus{box-shadow:0 0 0 2px #8ccbe2}
 /* teclado do jogo, quando é o controle que escreve */
 #tec{background:#101214fa}#tec button.fo{box-shadow:0 0 0 3px #8ccbe2;background:#ffffff38}#tec .p.fo{background:var(--mf)}#tec button.ap{transform:scale(.93)}#tec p em.so-c{display:flex;align-items:center;gap:.45em;font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}#tec p em.gl{font-size:12px;margin-left:.5em}
-@media(max-width:700px),(max-height:520px){.jog .gc{right:7px;top:4px;font-size:11px}.jog .gc b{display:none}.jog.gcv>b{padding-right:21px}#lctl{bottom:calc(var(--gb) + var(--e) + 16px);gap:.4em 1em;padding:.6em .95em}.toque #lctl{bottom:var(--gb)}.hg{font-size:9px}}
+@media(max-width:700px),(max-height:520px){.jog .gc{top:3px;font-size:11px}.jog .gc b{display:none}.jog.gcv{--vo:21px}#lctl{bottom:calc(var(--gb) + var(--e) + 16px);gap:.4em 1em;padding:.6em .95em}.toque #lctl{bottom:var(--gb)}.hg{font-size:9px}}
 @media(max-height:560px){#tl-ctl .cj{padding:7px 8px}.pd{width:min(100%,146px)}.pd .ga text,.pd .om text{display:none}.cm>div{min-height:25px}.cm{font-size:13.500px}#tl-ctl .sw small{display:none}}
 @media(max-width:640px){#lctl{grid-template-columns:auto}}
 @media(max-width:700px){#avc{left:auto;right:calc(var(--gr) + var(--lw) + 10px);top:calc(var(--gt) + var(--b) + 20px);transform:translateY(-14px) scale(.95)}#avc.vi{transform:none}}
@@ -528,7 +551,7 @@ body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
 @media(max-width:1000px),(max-height:560px){.toque.ctrl #teclas,.ctrl #teclas{display:none}}
 /* televisão e console: margem de segurança nas beiras e letras maiores, para ler do sofá */
 .tv{--il:3.2vw;--ir:3.2vw;--it:3.6vh;--ib:3.6vh}
-@media(min-width:1500px) and (min-height:840px){.tv #menu,.tv #fim,.tv #conf{--fp:22px;--lp:min(100%,66vmin)}.tv{--b:66px;--e:104px;--fw:74px;--lw:300px;--bo:27px;--kn:52px;--fh:min(46%,460px)}.tv .jog{padding:12px 18px 15px;border-radius:20px}.tv .jog b{font-size:23px}.tv .jog .gc{font-size:18px}.tv .jog.gcv>b{padding-right:56px}.tv .bolas{font-size:20px;gap:6px}.tv #msg{--al:31px}.tv #msg span{font-size:22px;max-width:640px;padding-inline:22px;border-radius:20px}.tv .bt svg,.tv #abre svg{width:31px;height:31px}.tv #ef i{width:19px;height:19px;margin:-9.500px}.tv #forca p{font-size:19px;line-height:28px}.tv .hg{font-size:16px}.tv #dica{font-size:20px}}
+@media(min-width:1500px) and (min-height:840px){.tv #menu,.tv #fim,.tv #conf{--fp:22px;--lp:min(100%,66vmin)}.tv{--b:66px;--e:104px;--fw:74px;--lw:338px;--H:102px;--Hc:82px;--bo:25px;--kn:52px;--fh:min(46%,460px)}.tv #placar{gap:12px;--fo:19px;--pd:20px;--fn:23px;--ht:14px;--rec:13px}.tv .jog>b{line-height:31px}.tv .jog .gc{font-size:18px}.tv .jog.gcv{--vo:56px}.tv .bolas{font-size:19px;line-height:28px;min-height:28px;gap:6px}.tv #msg{--al:31px}.tv #msg span{font-size:22px;max-width:640px;padding-inline:22px;border-radius:20px}.tv .bt svg,.tv #abre svg{width:31px;height:31px}.tv #ef i{width:19px;height:19px;margin:-9.500px}.tv #forca p{font-size:19px;line-height:28px}.tv .hg{font-size:16px}.tv #dica{font-size:20px}}
 /* espera de adversário: de um lado o nome de quem joga, do outro a vaga, onde a bola vai e volta até alguém aparecer */
 .duo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.1vmin,34px)}.duo .cx{align-content:start}.duo .cx>span{color:var(--mut)}
 .tq{height:clamp(8px,1.15vmin,14px);margin-top:3px}.tq img{display:block;width:100%;height:100%;object-fit:fill}.tq:has([hidden]){position:relative}.tq:has([hidden])::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 1.5px);height:3px;border-radius:3px;background:#ffffff1f}
@@ -608,11 +631,6 @@ body:not(.ctrl) .so-c,.ctrl .so-nc{display:none!important}
 @media(max-height:560px){#rnome{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}.abl .abas span{min-height:38px}#tl-rede,#tl-sala{gap:9px}#tl-sala>.cx{gap:6px}
 #menu[data-t=prep] .veu,#menu[data-t=rede] .veu,#menu[data-t=sala] .veu{background:linear-gradient(90deg,rgba(11,13,15,.96),rgba(11,13,15,.95) 58%,rgba(11,13,15,.8) 72%,rgba(11,13,15,.3) 90%,rgba(11,13,15,0))}}
 @media(max-height:330px){#tl-prep{--hc:39px}#tl-prep .campo,#rnome .campo{min-height:38px}#tl-prep,#tl-rede,#tl-sala{gap:6px}.abl .abas span{min-height:32px}.pss{gap:3px}.pss b{font-size:.76em}#rcria,#rentra{gap:7px}#tl-sala .cx>small:first-child{display:none}#tl-fila{gap:7px}#tl-fila.tem :is(.cx>span,.tq){display:none}}
-/* etiqueta de quem é bot, no placar e na busca. No placar ela fica ao lado do taco, para não encurtar o nome */
-.rbt{flex:none;padding:0 .4em;border:1px solid currentColor;border-radius:.42em;font-size:.72em;font-style:normal;font-weight:600;line-height:1.45;opacity:.74}
-#frival .rbt{position:relative;margin-left:.6em}
-.jog>.rbt{display:none}.jog.ebot>.rbt{display:block;position:absolute;right:var(--bx,13px);bottom:var(--by,5px);font-size:var(--bf,11px);line-height:1.28}.jog.ebot>.tk{width:calc(100% - 3.4*var(--bf,11px))}
-@media(max-width:700px),(max-height:520px){.jog{--bx:8px;--by:2.5px;--bf:9.5px}}@media(min-width:1500px) and (min-height:840px){.tv .jog{--bx:18px;--by:6px;--bf:15px}}
 #pdica+#bdica{margin-top:-.55em}
 </style>
 </head>
@@ -667,7 +685,7 @@ const CARGA=(()=>{
     erro(s){g.livre=true;clearInterval(vem);c.hidden=false;c.classList.add('erro');g.diz(s);parou=true}};
   $('cde').onclick=()=>location.reload();
   // enquanto a página ainda está chegando pela internet, a bola já anda: o texto do jogo é medido conforme chega
-  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7321118*12),220);if(n>=7174695||document.readyState!=='loading')clearInterval(vem)},160);
+  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7323112*12),220);if(n>=7176649||document.readyState!=='loading')clearInterval(vem)},160);
   addEventListener('error',e=>{if(!g.livre&&e.message)g.erro('Algo deu errado ao abrir o jogo. Tente de novo.')});
   return g})();
 </script>
@@ -676,7 +694,7 @@ const CARGA=(()=>{
 <div id="hud" hidden>
   <button type="button" id="abre" aria-label="Pausar" title="Pausa (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.600"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button>
   <div id="msg" role="status"></div>
-  <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""><span class="gc" aria-hidden="true"><b>1</b></span><canvas class="vz" aria-hidden="true"></canvas></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""><span class="gc" aria-hidden="true"><b>2</b></span><em class="rbt">bot</em><canvas class="vz" aria-hidden="true"></canvas></div></div>
+  <div id="placar"><div class="jog" id="j0"><b></b><div class="bolas"></div><img class="tk" alt=""><span class="gc" aria-hidden="true"><b>1</b></span><i class="av" aria-hidden="true"><u></u><em class="nv" hidden></em></i><canvas class="vz" aria-hidden="true"></canvas></div><div class="jog" id="j1"><b></b><div class="bolas"></div><img class="tk" alt=""><span class="gc" aria-hidden="true"><b>2</b></span><i class="av" aria-hidden="true"><u></u><em class="nv" hidden></em></i><canvas class="vz" aria-hidden="true"></canvas></div></div>
   <div id="pad" aria-hidden="true"><i></i></div>
   <div id="lctl" aria-hidden="true"></div>
   <div id="passo" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar pela sala</div>
@@ -760,7 +778,7 @@ const CARGA=(()=>{
     <header class="cab"><button type="button" class="vt" aria-label="Voltar" title="Voltar (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><h2 id="tfila">Procurando adversário</h2></header>
     <div class="duo" id="duo">
       <div class="cx"><span>Você</span><div class="campo vago"><b id="fnm"></b></div><div class="tq"><img alt="" id="fk0"></div></div>
-      <div class="cx"><span>Adversário</span><div class="campo vago" id="frival"><i class="rl" aria-hidden="true"><i><u><s></s></u></i></i><b id="frn"></b><em class="rbt" id="fbt" hidden>bot</em></div><div class="tq"><img alt="" id="fk1" hidden></div></div>
+      <div class="cx"><span>Adversário</span><div class="campo vago" id="frival"><i class="rl" aria-hidden="true"><i><u><s></s></u></i></i><b id="frn"></b></div><div class="tq"><img alt="" id="fk1" hidden></div></div>
     </div>
     <div class="esp"><b id="ftp" aria-hidden="true">0:00</b><div><p id="fst" role="status"></p><small id="fdica"></small></div></div>
     <div class="lin" id="fperg" hidden><button type="button" class="ac" id="fsim"></button><button type="button" class="ac s" id="fnao">Continuar procurando</button><small id="fpt"></small></div>
@@ -842,9 +860,9 @@ const CARGA=(()=>{
     </div>
     <div class="pa" id="pa2" hidden>
       <div class="rola"><div class="sob">
-        <div class="sb1"><p class="sbm">Sinuca</p><p id="versao">Versão 54</p><p>Bola 8 em 3D, direto no navegador: no computador, no celular, no tablet e no console.</p>
+        <div class="sb1"><p class="sbm">Sinuca</p><p id="versao">Versão 55</p><p>Bola 8 em 3D, direto no navegador: no computador, no celular, no tablet e no console.</p>
           <dl class="nums"><div><dt>4</dt><dd>salas</dd></div><div><dt>13</dt><dd>tacos</dd></div><div><dt>4</dt><dd>panos</dd></div><div><dt>4</dt><dd>músicas</dd></div></dl></div>
-        <div class="sb2"><h3>Novidades</h3><dl class="nov"><div><dt>54</dt><dd>O bot entra sozinho na busca, e os avisos ficam na altura do botão de pausa</dd></div><div><dt>53</dt><dd>Um bot do seu nível entra quando ninguém aparece na busca</dd></div><div><dt>52</dt><dd>Adversários com a mesma linha de mira, abas no Online com um amigo e Copiar código</dd></div><div><dt>51</dt><dd>Linha de mira escolhida por quem abre a sala, ajuda com abas e controles redesenhados</dd></div></dl></div>
+        <div class="sb2"><h3>Novidades</h3><dl class="nov"><div><dt>55</dt><dd>Placar com desenho novo: a ficha de cada jogador, o taco e as bolas que faltam</dd></div><div><dt>54</dt><dd>O bot entra sozinho na busca, e os avisos ficam na altura do botão de pausa</dd></div><div><dt>53</dt><dd>Um bot do seu nível entra quando ninguém aparece na busca</dd></div><div><dt>52</dt><dd>Adversários com a mesma linha de mira, abas no Online com um amigo e Copiar código</dd></div></dl></div>
         <div class="sb3"><h3>Seus dados</h3><p>Não há cadastro. Seu nome, seus tacos, seus ajustes e o seu nível ficam só neste aparelho. No online, o adversário vê o seu nome e o seu taco.</p></div>
         <div class="sb4"><h3>Créditos</h3><p>Gráficos com Three.js. Letras Bodoni Moda, Hanken Grotesk e Shrikhand. Estrelas do projeto d3-celestial, de Olaf Frohn, e mapa-múndi do Natural Earth.</p><p>Músicas originais, montadas com gravações de uso livre: VCSL, VSCO 2, FreePats, Karoryfer Samples e jRhodes3d, de Jeff Learman.</p></div>
       </div></div>
@@ -4895,7 +4913,7 @@ const tom=(f,v,t,tp='sine',at=0)=>{const a=audio();if(!a)return;const o=a.create
 const chia=(f,v,t,at=0)=>{const a=audio();if(!a)return;const o=a.createBufferSource(),l=a.createBiquadFilter(),q=a.createGain(),n=a.currentTime+at;o.buffer=ru;l.type='lowpass';l.frequency.value=f;q.gain.setValueAtTime(v,n);q.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(l).connect(q).connect(a.destination);o.start(n);o.stop(n+t)};
 let sons=0;
 function toca(k,v,o,p){
-  if(k==='cai'){entraC(o,p);caiFx(o);CTL.cai();chia(420,.34,.12);return}
+  if(k==='cai'){entraC(o,p);caiFx(o);bolasP(true);CTL.cai();chia(420,.34,.12);return}
   if(k==='fora'){quedas.push({i:o.id,x:o.x,z:o.z,vx:o.vx,vz:o.vz,y:R+o.y,vy:o.vy,fora:0});return}
   if(k==='quica'){const g=cl(v/2,.05,1);tom(105,.4*g,.12);chia(340,.35*g,.1);return}
   if(sons>5)return;sons++;
@@ -4975,13 +4993,25 @@ const humano=()=>g.modo==='pc'?g.vez===0:g.modo!=='rede'||!!net&&g.vez===net.eu,
 const anima=(ms,f)=>new Promise(r=>anims.push({t:0,ms,f,r}));
 const nomes=()=>g.modo==='pc'?['Você',g.bot?g.bot.n:'Computador']:g.modo==='dois'?['Jogador 1','Jogador 2']:g.modo==='rede'?(net&&net.eu?[net.rival,'Você']:['Você',net&&net.rival||'Adversário']):['Treino livre','Tacadas'];
 let some=0,frase=t=>t;function fala(t,c='',fixo){clearTimeout(some);t=frase(t);if(t&&!fixo)some=setTimeout(()=>fala(''),7000);const m=$('msg');m.className=c;m.textContent='';if(t){const s=document.createElement('span');s.textContent=t;m.append(s)}}
+/* placar: a ficha com a inicial, o nome, as bolas que faltam e o taco de cada um */
+const ICOT=['M12.6 2c.8 3.6-1 5.2-2.700 7.200C8.200 11.200 6 13 6 16a6 6 0 0 0 12 0c0-2.600-1.200-4.400-2.200-5.800-.3 1.300-.9 2-1.700 2.400C14.600 8.900 14.900 4.600 12.600 2z','M13.500 2L5 13.500h5.500L9 22l9.500-12.500h-6z','M20.500 3.500C10 3.500 4 8 4 14.700c0 1.500.3 2.800.8 4C7.500 13.800 11 11 15.500 9.300 11.300 12.500 8.200 16 6.600 20.600c8 1.200 13.900-4.600 13.900-17.100z','M13.300 2.500a9.700 9.700 0 1 0 8.400 13.800A8.600 8.600 0 0 1 13.300 2.500zM18 3l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1z','M12 1.800l8.500 3v6.700c0 5.400-3.600 8.900-8.500 10.900-4.900-2-8.500-5.500-8.500-10.900V4.800z','M2.500 6L5 3.500l8.500 8.500L5 20.500 2.500 18l6-6zM12.500 17.500h9.500v3.200h-9.500z','M1.500 12C5 6 8.500 3.800 12 3.800S19 6 22.500 12C19 18 15.500 20.200 12 20.200S5 18 1.500 12zM12 5.500c-2.600 3-2.600 10 0 13 2.600-3 2.600-10 0-13z'],CORT=['#ff8a3c','#63b0ff','#8bd64f','#c07bff','#ffcf5a','#4dff9a','#ff4a4a'], // tacos que ganham força: desenho e cor
+  CORF=['#a63a22','#7a4326','#4b5359','#c4202b','#128a48','#5b3fc4','#e2561b','#2f6fe0','#4d8f2a','#7f3fd0','#d39a1e','#17954f','#b3122a'], // cor da ficha: a do taco
+  inicial=(k,n)=>g.modo==='dois'?String(k+1):([...(n==='Você'||g.modo==='treino'?limpaNome(P.nome)||'Você':n)][0]||'').toUpperCase(),
+  anelN=(c,v)=>'conic-gradient(from 218deg,'+[0,1,2,3,4,5,6].map(i=>`${i<v?c:'#0c0f1199'} 0 ${i*41+35.5}deg,#0000 0 ${i*41+41}deg`)+',#0000 0)',
+  largN=t=>{const x=largN.x=largN.x||document.createElement('canvas').getContext('2d');x.font='600 100px '+getComputedStyle($('placar')).fontFamily;return+(x.measureText(t).width/100+.35).toFixed(2)},
+  seteDe=k=>g.grupo[k]==='lisas'?[1,2,3,4,5,6,7]:g.grupo[k]?[9,10,11,12,13,14,15]:null,so8=k=>{const l=seteDe(k);return!!l&&!l.some(i=>balls[i].on)};
 function placar(){veste();mobilia();
-  const n=nomes();for(const k of[0,1]){const e=$('j'+k);e.classList.toggle('vez',g.modo!=='treino'&&g.vez===k);e.classList.toggle('ebot',k===1&&!!g.bot);const q=e.children[1],im=e.children[2],tk=tacoDe(k),b=e.children[0],br=tk>5&&!(g.modo==='treino'&&k);b.textContent=n[k];b.classList.toggle('q',br);if(br){const v=1+Math.min(6,g.cal?g.cal[k]:0),s=document.createElement('span');s.className='nv'+['',' rz',' fl',' mg',' pl',' hk',' rc'][tk-6];s.dataset.n=v>5?3:v>1?2:1;s.title='Taco no nível '+v;s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${['M12.6 2c.8 3.6-1 5.2-2.700 7.200C8.200 11.200 6 13 6 16a6 6 0 0 0 12 0c0-2.600-1.200-4.400-2.200-5.800-.3 1.300-.9 2-1.700 2.400C14.600 8.900 14.900 4.600 12.600 2z','M13.500 2L5 13.500h5.500L9 22l9.500-12.500h-6z','M20.500 3.500C10 3.500 4 8 4 14.700c0 1.500.3 2.800.8 4C7.500 13.800 11 11 15.500 9.300 11.300 12.500 8.200 16 6.600 20.600c8 1.200 13.900-4.600 13.900-17.100z','M13.300 2.500a9.700 9.700 0 1 0 8.400 13.800A8.600 8.600 0 0 1 13.300 2.500zM18 3l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1z','M12 1.800l8.500 3v6.700c0 5.400-3.600 8.900-8.500 10.900-4.900-2-8.500-5.500-8.500-10.900V4.800z','M2.500 6L5 3.500l8.500 8.500L5 20.500 2.500 18l6-6zM12.500 17.500h9.500v3.200h-9.500z','M1.500 12C5 6 8.500 3.800 12 3.800S19 6 22.500 12C19 18 15.500 20.200 12 20.200S5 18 1.500 12zM12 5.500c-2.600 3-2.600 10 0 13 2.600-3 2.600-10 0-13z'][tk-6]}"/></svg>${v}`;b.prepend(s)}im.hidden=g.modo==='treino'&&k===1;if(im.dataset.t!==String(tk)){im.dataset.t=tk;im.src=foto(tk);im.alt='Taco '+TACOS[tk]}
-    if(g.modo==='treino'){q.textContent=k?String(g.tac):balls.filter(o=>o.on&&o.id).length+' bolas';continue}
-    const gr=g.grupo[k];if(!gr){q.textContent=g.saida?(g.vez===k?'Dá a saída':'Aguarda'):'Mesa aberta';continue}
-    let ids=gr==='lisas'?[1,2,3,4,5,6,7]:[9,10,11,12,13,14,15];if(!ids.some(i=>balls[i].on))ids=[8];
-    q.innerHTML=ids.map(i=>`<i class="${i>8&&g.bolas!=='cor'?'l':''}${balls[i].on?'':' x'}" style="--c:${cor(i)}" title="${i===8?'Preta':g.bolas==='cor'?(i<8?'Vermelha':'Amarela'):'Bola '+i}"></i>`).join('')}
-}
+  const n=nomes(),tre=g.modo==='treino',cr=g.bolas==='cor';for(const k of[0,1]){const e=$('j'+k),[b,q,im]=e.children,av=e.querySelector('.av'),[u,nv]=av.children,tk=tacoDe(k),nu=tre&&k===1,br=tk>5&&!nu,v=br?1+Math.min(6,g.cal?g.cal[k]:0):0,gr=tre?null:g.grupo[k];
+    e.classList.toggle('vez',!tre&&g.vez===k);e.classList.toggle('conta',nu);if(b.textContent!==n[k]||!b.style.length){b.textContent=n[k];b.style.setProperty('--we',largN(n[k]))}im.hidden=nu;if(im.tk_!==tk){im.tk_=tk;im.src=foto(tk)}im.alt='Taco '+TACOS[tk]+(br?', nível '+v:'');
+    nv.hidden=!br;if(br&&e.nv_!==tk+'.'+v){const[a,b]=(e.nv_||'').split('.');nv.innerHTML=`<svg viewBox="0 0 24 24"><path d="${ICOT[tk-6]}"/></svg>${v}`;nv.classList.remove('sobe');if(+a===tk&&v>+b){nv.offsetWidth;nv.classList.add('sobe')}}e.nv_=br?tk+'.'+v:'';e.style.setProperty('--ce',br?CORT[tk-6]:'#0000');br?av.style.setProperty('--anel',anelN(CORT[tk-6],v)):av.style.removeProperty('--anel');
+    u.textContent=nu?g.tac:inicial(k,n[k]);u.classList.toggle('trio',u.textContent.length>2);av.classList.toggle('l',gr==='listradas'&&!cr&&!so8(k));av.style.setProperty('--c',!gr?'#f4efe3':so8(k)?'#1b1d1f':cr?cor(gr==='lisas'?1:9):CORF[tk]);
+    if(!gr){e.on_='';q.classList.remove('sete');q.textContent=tre?'':g.saida?g.vez===k?'Dá a saída':'Aguarda':'Mesa aberta'}}
+  bolasP()}
+// as bolas de cada um, que caem do cartão na mesma hora em que caem na mesa. vivo: a tacada ainda corre, e "Só a preta" espera ela acabar
+function bolasP(vivo){if(g.modo==='treino'){const n=balls.filter(o=>o.on&&o.id).length;$('j0').children[1].textContent=n+(n===1?' bola':' bolas');return}
+  const cr=g.bolas==='cor';for(const k of[0,1]){if(!g.grupo[k])continue;const e=$('j'+k),q=e.children[1],a=(e.on_||'').split('|'),pt=vivo&&a[2]?a[2]==='p':so8(k),l=pt?[8]:seteDe(k),on=l.map(i=>+balls[i].on).join(''),t=g.grupo[k]+g.bolas;if(e.on_===t+'|'+on+'|'+(pt?'p':'g'))continue;
+    const an=a[0]===t&&a[1].length===on.length?a[1]:on;e.on_=t+'|'+on+'|'+(pt?'p':'g');q.classList.toggle('sete',!pt);
+    q.innerHTML=l.map((i,z)=>`<i class="${i>8&&!cr?'l':''}${balls[i].on?'':' x'+(an[z]==='1'?' cai':'')}" style="--c:${cor(i)}" title="${i===8?'Preta':cr?i<8?'Vermelha':'Amarela':'Bola '+i}"></i>`).join('')+(pt?'<span>Só a preta</span>':'')}}
 function arma(){veste();mobilia();arruma()}
 function arruma(){poc={};g.cac={};for(const s of sacoC)s.mexe=1;
   const o=[1,9,2,10,8,3,11,4,12,5,6,13,7,14,15],lis=[1,2,3,4,5,6,7],ls=[9,10,11,12,13,14,15],mx=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};mx(lis);mx(ls);
@@ -5293,7 +5323,7 @@ const CURVA=[[-2.74,3.261,-0.865],[-3.462,3.49,-0.128],[-3.149,2.667,1.445],[-2.
   // d: bolas que sobraram para quem perdeu, de 0 a 7. Uma lavada ajusta mais que um jogo apertado, e as primeiras partidas ajustam mais que as outras
   placarN=(v,ganhou,d)=>{const h=contaN(v);h.a=Math.round(cl(h.a+(ganhou?1:-1)*(.02+.04*cl(d,0,7)/7)*(1+Math.exp(-h.m/5)),-.3,.3)*1e4)/1e4;h.m++};
 /* ---------- bot ----------
-   Quando ninguém aparece na busca, quem senta à mesa é o próprio jogo, com um nome sorteado e a etiqueta "bot".
+   Quando ninguém aparece na busca, quem senta à mesa é o próprio jogo, com um nome sorteado.
    Ele joga no nível de quem está na mesa, acompanha esse nível durante a partida e se mexe como uma pessoa: pensa, mira, confere e só então bate. */
 const BOT=(()=>{
   const um=l=>l[Math.floor(Math.random()*l.length)],entre=(a,b)=>a+Math.random()*(b-a),letras=t=>t.normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase(),
@@ -5440,7 +5470,7 @@ const FILA=(()=>{
     diz(`Sua vez! Jogue em ${r} s, ou a vitória fica com ${n.rival}.`,'ruim')}
   function pinta(){
     if(!aberto||Mn.at!=='fila')return;const n=sala(),t=Date.now(),v=!!n&&!!n.volta,a=!!n&&!v,foto_=(k,i)=>{const e=im[k];if(e.dataset.t!==String(i)){e.dataset.t=i;e.src=foto(i)}e.hidden=false};
-    bota('tfila',v?'Voltando para a partida':a||bt?'Adversário encontrado':'Procurando adversário');bota('fnm',meuNome());foto_(0,ate(P.taco,MT));if(n&&n.rival)foto_(1,nTaco(n.tc));else if(bt)foto_(1,bt.t);else im[1].hidden=true;bota('frn',n?n.rival||'':bt?bt.n:'');$('fbt').hidden=!bt;
+    bota('tfila',v?'Voltando para a partida':a||bt?'Adversário encontrado':'Procurando adversário');bota('fnm',meuNome());foto_(0,ate(P.taco,MT));if(n&&n.rival)foto_(1,nTaco(n.tc));else if(bt)foto_(1,bt.t);else im[1].hidden=true;bota('frn',n?n.rival||'':bt?bt.n:'');
     if(D.classList.contains('achou')!==!!(n&&n.rival||bt)){D.classList.toggle('achou',!!(n&&n.rival||bt));if((a||bt)&&!calmo&&vago.offsetWidth)poeira(D,vago.offsetLeft+vago.offsetWidth/2,vago.offsetTop+vago.offsetHeight/2,{n:14,r:54,c:'mn'})}
     if(on(n||F))viu=t;const s=Math.max(0,Math.floor((t-ini)/1000)),web=t-viu>9000?'Sem conexão com os servidores do jogo. Confira a internet. Continuo tentando.':'Conectando…',rb=Math.ceil((prazo-t)/1000),vem=!prazo?'':rb>0?`Se ninguém aparecer, um bot entra em ${rb} s.`:'Um bot entra em instantes.';let q,d='',pg=!n&&!semWeb&&on(F)?perg===1?1:perg===2&&quais.length?2:0:0;
     if(bt){q=`Você joga com ${bt.n}, um bot do seu nível.`;d=`A partida começa em instantes, ${com(bt.v)} linha de mira.`}
