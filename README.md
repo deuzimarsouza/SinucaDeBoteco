@@ -45,6 +45,8 @@ A linha mostra o caminho da branca e da bola acertada. No online, ela é combina
 - **Em Online com um amigo**, quem abre a sala escolhe em **Mira**, junto com a mesa. Entre uma partida e outra, dá para trocar em **Mudar a mesa**.
 - **Sem linha**, ninguém consegue ligar. **Com linha**, os dois têm; quem preferir esconde só a sua em **Ajustes > Linha de mira**.
 
+A partida contra um bot segue a escolha que você fez antes de procurar.
+
 O jogo guarda a sua escolha para o online. A chave **Ajustes > Linha de mira** é separada: ela vale contra o computador, em dois jogadores e no treino, a qualquer hora.
 
 ## Menu
@@ -60,7 +62,7 @@ Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opçã
 | Contra o computador e dois jogadores | Continuar, reiniciar a partida ou desistir dela |
 | Treino | Continuar, reiniciar o treino ou sair dele |
 | Online com um amigo | Continuar, desistir da partida ou sair da sala |
-| Jogar | Continuar, desistir da partida ou sair dela |
+| Jogar, com uma pessoa ou com um bot | Continuar, desistir da partida ou sair dela |
 
 A sala, o pano e as bolas não mudam no meio da partida nem do treino. O taco pode ser trocado a qualquer hora. Para mudar de sala, termine a partida ou desista dela e toque em **Trocar de sala** no resultado. No treino, saia e comece outro.
 
@@ -123,8 +125,8 @@ Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, 
 
 ### Jogar: achar um adversário
 
-1. No menu, escolha **Jogar**. Confira seu nome, escolha o taco e, em **Linha de mira**, marque **Com linha** ou **Sem linha**. Quem nunca escreveu um nome recebe um pronto, como Jogador 482.
-2. Toque em **Começar a procurar**. Quando aparecer outra pessoa com a mesma escolha, a partida começa sozinha. Não precisa de convite nem de código.
+1. No menu, escolha **Jogar**. Confira seu nome, escolha o taco e, em **Linha de mira**, marque **Com linha** ou **Sem linha**. Em **Bot entra em**, escolha quanto esperar por uma pessoa: 15 s, 30 s, 60 s, 2 min ou **Nunca**. Quem nunca escreveu um nome recebe um pronto, como Jogador 482.
+2. Toque em **Começar a procurar**. Quando aparecer outra pessoa com a mesma escolha de linha de mira, a partida começa sozinha. Não precisa de convite nem de código. Se ninguém aparecer no tempo que você marcou, entra [um bot do seu nível](#quando-ninguém-aparece-o-bot).
 
 - **Quando só há gente com a outra escolha:** o jogo avisa e pergunta se você quer jogar assim mesmo ou **Continuar procurando**. A pergunta aparece dos dois lados, e basta um aceitar: a partida segue a escolha de quem não mudou. Se os dois aceitarem ao mesmo tempo, vale a do dono da mesa. Quem continua procurando só é perguntado de novo quando chega outra pessoa, e pode mudar de ideia pelo botão que fica na tela.
 - **Mesa:** vale a sala, o pano e as bolas de quem esperou mais tempo. A tela avisa se a partida é com ou sem linha. Quem dá a primeira saída é sorteado.
@@ -136,6 +138,20 @@ Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, 
 - **Sem conversa por voz:** com desconhecidos, o microfone não aparece. A voz liga um aparelho direto ao outro, e isso mostraria o endereço de internet de cada um.
 
 Os dois precisam estar na versão 52 ou mais nova. Seu nome aparece para o adversário: prefira um apelido.
+
+### Quando ninguém aparece: o bot
+
+O bot entra com nome e taco sorteados, e a partida começa na sua mesa, com a linha de mira que você marcou. Ele leva a etiqueta **bot** na tela e no placar, para ninguém confundir com uma pessoa.
+
+- **Nível:** ele joga no nível de quem está na mesa. O jogo observa cada tacada sua contra o computador, contra bots e no online: a dificuldade do que havia para matar e se a bola caiu. As últimas partidas pesam mais, e ganhar ou perder de um bot ajusta o próximo. Treino e dois jogadores não contam.
+- **Com e sem linha de mira:** são contas separadas, porque quase todo mundo acerta menos sem a linha.
+- **Nas primeiras partidas:** o jogo ainda não conhece você. O bot começa abaixo do nível fácil e se ajusta já durante a partida, pelas suas tacadas e pelo placar.
+- **Gente vem primeiro:** ele só entra se não houver ninguém combinando uma partida com você nem uma pergunta na tela. Com o jogo em outra aba, espera você voltar.
+- **Sem internet:** o bot joga do mesmo jeito.
+- **No meio da partida:** dá para pausar, como contra o computador. Quem desiste ou sai dá a vitória ao bot.
+- **No resultado:** dá para jogar de novo com o mesmo bot, procurar **Outro adversário** ou voltar ao menu.
+
+O bot tem um teto: contra quem quase não erra, ele perde mais vezes do que ganha. A conta do seu nível fica só no seu aparelho. Para esperar apenas por pessoas, escolha **Nunca**.
 
 ### Online com um amigo
 
@@ -149,7 +165,7 @@ A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 52 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 53 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -210,7 +226,7 @@ Se o controle não seguir o padrão do Xbox, como alguns genéricos de computado
 
 ## Modos
 
-- Jogar: online, com quem estiver procurando adversário e fez a mesma escolha de linha de mira
+- Jogar: online, com quem estiver procurando adversário e fez a mesma escolha de linha de mira, ou contra um bot do seu nível se ninguém aparecer
 - Contra o computador: fácil, médio ou difícil
 - Online com um amigo, com convite por link ou código de sala
 - Dois jogadores, no mesmo aparelho, com um controle para cada um se você quiser
@@ -395,7 +411,7 @@ O botão do salto inclina o taco e faz a bola branca voar por cima das outras. A
 
 - Não dá para saltar na saída.
 - Branca ou qualquer outra bola fora da mesa é falta. A bola colorida volta para a mesa; a preta fora da mesa perde a partida.
-- No médio e no difícil, o computador também salta quando não tem jogada melhor.
+- No médio e no difícil, o computador também salta quando não tem jogada melhor. Os bots mais fortes fazem o mesmo.
 - Matar uma bola depois de passar por cima de outra vale como tacada rara, o **Salto perfeito**.
 
 ## Bolas nas caçapas
@@ -444,6 +460,8 @@ O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodon
 O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do código da sala.
 
 O jogo não tem um servidor próprio que junte as pessoas. Quem escolhe **Jogar** entra em um canal que todas as cópias do jogo conhecem, avisa que está livre e se joga com ou sem linha de mira, e ouve quem mais está lá. As duplas combinam entre si uma sala só delas, com um código sorteado, e saem do canal. Como a chave desse canal está no código, trate o nome que passa por ele como público. Para ter uma fila só do seu site, troque `fila-3` por outra palavra no `index.html`.
+
+O nível do bot sai da constante `CURVA` do `index.html`: a chance de acerto de um bot de cada nível, de 0 a 1, em sete faixas de dificuldade, medida em milhares de partidas simuladas. O nível do jogador é o que melhor explica os acertos dele nessas mesmas faixas. Para mudar o tempo que já vem marcado, troque o 30 na função `espB`.
 
 A conversa por voz usa WebRTC, que já cifra o som. Para os dois aparelhos se acharem, o jogo consulta os servidores STUN públicos do Google e da [Cloudflare](https://developers.cloudflare.com/realtime/turn/). Nessa ligação direta, cada aparelho fica sabendo o endereço IP do outro, como em outras chamadas pela internet. Quando a voz passa pelos servidores das jogadas, ela vai cifrada com uma chave que só os dois aparelhos conhecem. Quem tiver um servidor TURN pode acrescentar na constante `ICE` do `index.html`.
 
