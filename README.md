@@ -165,7 +165,7 @@ A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 55 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 56 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
 
 ## Conversar por voz
 
@@ -269,7 +269,7 @@ O **Feitiço**, em forma de varinha de bruxo, segue a mesma contagem, com magia:
 - **Nível 1:** nenhuma bola, varinha adormecida e cristal escuro
 - **Nível 2:** as primeiras runas acendem na base
 - **Níveis 3 a 5:** as runas sobem pela haste, símbolos giram em volta do taco e sombras se enrolam nele
-- **Nível 6:** abre-se um círculo mágico na mesa, e almas rodeiam o taco
+- **Nível 6:** almas rodeiam o taco, e dois arcos de símbolos giram em volta dele
 - **Nível 7:** a magia toma o taco inteiro, com três arcos girando, ainda mais forte na sétima bola
 
 Os símbolos foram inventados para o jogo.
@@ -280,7 +280,7 @@ O **Paladino**, branco e dourado, segue a mesma contagem, com luz:
 - **Nível 2:** a pedra da base brilha e as inscrições douradas começam a acender
 - **Nível 3:** surge uma auréola sobre a base
 - **Níveis 4 e 5:** fios de luz correm pelo taco, um arco de luz o envolve, brotam asas pequenas e caem penas
-- **Nível 6:** as asas se abrem, um feixe desce do alto e um sol se desenha na mesa
+- **Nível 6:** as asas se abrem e um feixe desce do alto
 - **Nível 7:** a luz toma o taco inteiro, com asas maiores e mais um arco, ainda mais forte na sétima bola
 
 O **Hacker**, preto com código verde, segue a mesma contagem, com tecnologia:
@@ -288,20 +288,20 @@ O **Hacker**, preto com código verde, segue a mesma contagem, com tecnologia:
 - **Nível 1:** nenhuma bola, sistema desligado
 - **Nível 2:** as trilhas de circuito e o código acendem na base, e saltam bits
 - **Níveis 3 a 5:** chuva de código, anéis de cifra girando, pacotes de dados correndo e um cadeado fechado
-- **Nível 6:** o cadeado se abre, um circuito se projeta na mesa e a chuva de código vem do alto
+- **Nível 6:** o cadeado se abre e a chuva de código vem do alto
 - **Nível 7:** o código toma o taco inteiro, com mais um anel, ainda mais forte na sétima bola
 
 A **Ruína Carmesim**, um poder vermelho e maligno, tem sete olhos: um se abre a cada bola. Segue a mesma contagem:
 
 - **Nível 1:** nenhuma bola, olhos fechados e espinhos recolhidos
-- **Nível 2:** o primeiro olho se abre, chamas negras de borda carmesim saem da base e a corrupção mancha o pano
+- **Nível 2:** o primeiro olho se abre e chamas negras de borda carmesim saem da base
 - **Nível 3:** espinhos brotam no taco
 - **Nível 4:** estilhaços giram em volta dele e garras rasgam o ar
-- **Nível 5:** correntes saem da mesa e prendem o taco
-- **Nível 6:** um eclipse se abre no alto, o pano racha em carmesim e os estilhaços formam uma coroa
+- **Nível 5:** correntes dão voltas no taco, com a ponta solta balançando
+- **Nível 6:** um eclipse se abre no alto, e os estilhaços formam uma coroa
 - **Nível 7:** a ruína toma o taco inteiro; o sétimo olho se abre na sétima bola
 
-Com ela, cada tacada solta uma onda de choque no pano, mais forte conforme o nível.
+Com ela, cada tacada soa como um estrondo grave, mais forte conforme o nível.
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira.
 

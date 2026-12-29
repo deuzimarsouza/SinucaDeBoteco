@@ -685,7 +685,7 @@ const CARGA=(()=>{
     erro(s){g.livre=true;clearInterval(vem);c.hidden=false;c.classList.add('erro');g.diz(s);parou=true}};
   $('cde').onclick=()=>location.reload();
   // enquanto a página ainda está chegando pela internet, a bola já anda: o texto do jogo é medido conforme chega
-  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7323112*12),220);if(n>=7176649||document.readyState!=='loading')clearInterval(vem)},160);
+  const vem=setInterval(()=>{const l=document.scripts,e=l[l.length-1];let n=0;for(const k of e.childNodes)n+=k.length||0;if(n>2e4&&g.p<12)g.vai(Math.min(12,n/7315188*12),220);if(n>=7168884||document.readyState!=='loading')clearInterval(vem)},160);
   addEventListener('error',e=>{if(!g.livre&&e.message)g.erro('Algo deu errado ao abrir o jogo. Tente de novo.')});
   return g})();
 </script>
@@ -860,9 +860,9 @@ const CARGA=(()=>{
     </div>
     <div class="pa" id="pa2" hidden>
       <div class="rola"><div class="sob">
-        <div class="sb1"><p class="sbm">Sinuca</p><p id="versao">Versão 55</p><p>Bola 8 em 3D, direto no navegador: no computador, no celular, no tablet e no console.</p>
+        <div class="sb1"><p class="sbm">Sinuca</p><p id="versao">Versão 56</p><p>Bola 8 em 3D, direto no navegador: no computador, no celular, no tablet e no console.</p>
           <dl class="nums"><div><dt>4</dt><dd>salas</dd></div><div><dt>13</dt><dd>tacos</dd></div><div><dt>4</dt><dd>panos</dd></div><div><dt>4</dt><dd>músicas</dd></div></dl></div>
-        <div class="sb2"><h3>Novidades</h3><dl class="nov"><div><dt>55</dt><dd>Placar com desenho novo: a ficha de cada jogador, o taco e as bolas que faltam</dd></div><div><dt>54</dt><dd>O bot entra sozinho na busca, e os avisos ficam na altura do botão de pausa</dd></div><div><dt>53</dt><dd>Um bot do seu nível entra quando ninguém aparece na busca</dd></div><div><dt>52</dt><dd>Adversários com a mesma linha de mira, abas no Online com um amigo e Copiar código</dd></div></dl></div>
+        <div class="sb2"><h3>Novidades</h3><dl class="nov"><div><dt>56</dt><dd>Tacos com os efeitos só neles, sem desenhos no pano</dd></div><div><dt>55</dt><dd>Placar com desenho novo: a ficha de cada jogador, o taco e as bolas que faltam</dd></div><div><dt>54</dt><dd>O bot entra sozinho na busca, e os avisos ficam na altura do botão de pausa</dd></div><div><dt>53</dt><dd>Um bot do seu nível entra quando ninguém aparece na busca</dd></div></dl></div>
         <div class="sb3"><h3>Seus dados</h3><p>Não há cadastro. Seu nome, seus tacos, seus ajustes e o seu nível ficam só neste aparelho. No online, o adversário vê o seu nome e o seu taco.</p></div>
         <div class="sb4"><h3>Créditos</h3><p>Gráficos com Three.js. Letras Bodoni Moda, Hanken Grotesk e Shrikhand. Estrelas do projeto d3-celestial, de Olaf Frohn, e mapa-múndi do Natural Earth.</p><p>Músicas originais, montadas com gravações de uso livre: VCSL, VSCO 2, FreePats, Karoryfer Samples e jRhodes3d, de Jeff Learman.</p></div>
       </div></div>
@@ -4281,13 +4281,8 @@ function fazFeitico(pc,q){
       k+=vec3(1.)*pow(max(dot(n,normalize(vec3(-.35,.6,.72))),0.),60.)*.8;gl_FragColor=vec4(k,1.);}`}),-1.4315,0,0,0,q);
   q.userData.p=1.4315;
 }
-/* ---------- taco Paladino: esmalte branco, ouro e couro azul, com guarda em forma de asas e um sol na base ---------- */
+/* ---------- taco Paladino: esmalte branco, ouro e couro azul, com guarda em forma de asas ---------- */
 const FP=[1.43,1.2,1.02,.86,.68,.46,.24,.05],sacro={h:{value:0},t:{value:0},c:{value:0},v:{value:.3},F:{value:FP}};
-let solT=null;const sol=()=>solT||(solT=desenhaLuz(fraco?512:768,(x,w,l)=>{const c=w/2,P=(r,a)=>[c+Math.cos(a)*r*c,c+Math.sin(a)*r*c],C=(r,k)=>{x.lineWidth=l*k;x.beginPath();x.arc(c,c,r*c,0,7);x.stroke()};C(.955,1.5);C(.915,.8);C(.6,.9);C(.36,1.4);C(.32,.7);
-  // raios retos e ondulados, alternados
-  for(let i=0;i<24;i++){const a=i/24*PI*2,g=.092;x.lineWidth=l*(i%2?.8:1.15);x.beginPath();if(i%2){for(let k=0;k<=12;k++)x.lineTo(...P(.4+.36*k/12,a+Math.sin(k*.9)*.035));x.stroke()}else{x.moveTo(...P(.38,a-g));x.lineTo(...P(.885,a));x.lineTo(...P(.38,a+g));x.stroke();x.lineWidth=l*.6;x.beginPath();x.moveTo(...P(.42,a));x.lineTo(...P(.78,a));x.stroke()}}
-  // folhas de louro na borda e uma flor de oito pétalas no meio
-  for(let i=0;i<48;i++){const a=(i+.5)/48*PI*2;x.lineWidth=l*.7;x.beginPath();x.moveTo(...P(.915,a));x.quadraticCurveTo(...P(.945,a+.01),...P(.952,a+.06));x.stroke()}x.lineWidth=l*.95;for(let i=0;i<8;i++){const a=i/8*PI*2,b=PI/8;x.beginPath();x.moveTo(...P(.05,a));x.quadraticCurveTo(...P(.2,a-b*1.1),...P(.3,a));x.quadraticCurveTo(...P(.2,a+b*1.1),...P(.05,a));x.stroke()}C(.05,1.2)}));
 function fazPaladino(pc,q){
   const W=256,rc=l=>.0062+.0063*l,corpo=torno(q),acende=acendeCom(sacro),sino=(l,c,w)=>Math.exp(-(((l-c)/w)**2)),
     ouro=mat({color:'#e6b23a',metalness:.96,roughness:.2,envMapIntensity:1.15}),velho=mat({color:'#b9822a',metalness:.95,roughness:.34}),
@@ -4328,13 +4323,6 @@ function fazPaladino(pc,q){
 /* ---------- taco Hacker: preto fosco facetado, trilhas de circuito, aletas de dissipador e uma película de código que corre pelo taco ---------- */
 const FH=[1.43,1.2,1.02,.86,.68,.46,.24,.05],dado={h:{value:0},t:{value:0},c:{value:0},v:{value:.3},F:{value:FH}},LETRAS='0123456789ABCDEF01<>{}[]()/\\|;:=+-*#$%&@!?_~^01xzkqwnvtyhjprsum';
 let letrasT=null;const letras=()=>{if(letrasT)return letrasT;letrasT=desenhaLuz(512,(x,w,l)=>{x.font='700 45px ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';for(let i=0;i<64;i++){const a=(i%8+.5)*64,b=((i>>3)+.5)*64+2;if(l>3){x.lineWidth=l*1.1;x.strokeText(LETRAS[i],a,b)}else x.fillText(LETRAS[i],a,b)}});letrasT.generateMipmaps=false;letrasT.minFilter=T.LinearFilter;return letrasT};
-let placaT=null;const placa=()=>placaT||(placaT=desenhaLuz(fraco?512:768,(x,w,l)=>{const c=w/2,P=(r,a)=>[c+Math.cos(a)*r*c,c+Math.sin(a)*r*c],C=(r,k,a=0,b=7)=>{x.lineWidth=l*k;x.beginPath();x.arc(c,c,r*c,a,b);x.stroke()},via=(p,r)=>{x.lineWidth=l*.9;x.beginPath();x.arc(p[0],p[1],r*c,0,7);x.stroke()};C(.96,1.3);C(.83,.8);
-  x.font=`700 ${Math.round(w*.05)}px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace`;x.textAlign='center';x.textBaseline='middle';const bits='0101001101001001010011100101010101000011010000010011001101000100';for(let i=0;i<48;i++){const a=i/48*PI*2;x.save();x.translate(...P(.895,a));x.rotate(a+PI/2);if(l>3){x.lineWidth=l*.7;x.strokeText(bits[i],0,0)}else x.fillText(bits[i],0,0);x.restore()}
-  // trilhas do chip até a borda, com um degrau no caminho e um furo na ponta
-  for(let i=0;i<32;i++){const a=i/32*PI*2,k=[.78,.56,.7,.62][i%4],m=.36+.05*(i%3),g=(i%2?1:-1)*.07*(1+(i%5===0));x.lineWidth=l*(i%4?1:1.5);x.beginPath();x.moveTo(...P(.25,a));x.lineTo(...P(m,a));x.lineTo(...P(m+.07,a+g));x.lineTo(...P(k,a+g));x.stroke();via(P(k+.018,a+g),.016)}
-  for(let i=0;i<4;i++)C(.8,2.2,i*PI/2+.18,i*PI/2+.62);
-  // o chip e o cadeado
-  const q=c*.24;x.lineWidth=l*1.6;x.strokeRect(c-q,c-q,q*2,q*2);x.lineWidth=l*.8;x.strokeRect(c-q*.8,c-q*.8,q*1.6,q*1.6);x.lineWidth=l*1.5;x.strokeRect(c-q*.4,c-q*.1,q*.8,q*.6);x.beginPath();x.arc(c,c-q*.1,q*.26,PI,2*PI);x.stroke();x.beginPath();x.moveTo(c,c+q*.12);x.lineTo(c,c+q*.32);x.stroke()}));
 function fazHacker(pc,q){
   const W=256,rc=l=>.0062+.0063*l,corpo=torno(q),acende=acendeCom(dado),
     metal=mat({color:'#23282a',metalness:.85,roughness:.38}),fosco=mat({color:'#0b0e0d',metalness:.35,roughness:.55}),verde=mat({color:'#0c3a1e',emissive:'#1fe06a',emissiveIntensity:.5,roughness:.4}),
@@ -4461,9 +4449,9 @@ const calor=(()=>{
   const ul={f:{value:0},k:{value:new T.Vector3(1,.36,.07)}},luz=new T.Mesh(new T.PlaneGeometry(2,2).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:ul,vertexShader:'varying vec2 q,p;void main(){q=position.xz;vec4 w=modelMatrix*vec4(position,1.);p=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader:`varying vec2 q,p;uniform float f;uniform vec3 k;void main(){if(abs(p.x)>${A.toFixed(3)}||abs(p.y)>${B.toFixed(3)})discard;float r=max(0.,1.-length(q));gl_FragColor=vec4(k*r*r*f,1.);}`}));luz.renderOrder=2;luz.visible=false;cena.add(luz);
   // cada nascente de fumaça solta um fio contínuo: [distância da ponta, força]. Quanto mais quente, mais nascentes acesas
-  const v=new T.Vector3(),tr=new T.Vector3(),NA=[[1.415,1],[1.36,1],[1.305,1],[1.25,.95],[1.19,.9],[1.1,.7],[.98,.62],[.84,.55],[.7,.5],[.55,.45],[.38,.38],[.2,.28]].map(([l,k],i)=>({l,k,f:i*1.7,q:rnd(0,1)})),ve=[0,0],FR=[1.3,1.3,1.3,1.3,1.3,1.02,.5,.1],jog=[0,0,0];let prox=0,pf=0,qf=0,qs=0,demo=0,en=1,vis=.3,surge=false,mexeu=false,ap=0,brota=1;const foi=new T.Matrix4(),leva=new T.Matrix4(),onde=l=>l*en+(.045+l*(vis-.045)/1.43)*(1-en); // na mira do próprio jogador, só a ponta aparece na tela, então o efeito se concentra no pedaço visível, de 0 a vis
-  const nasce=(p,n,seg,am,fo)=>{const l=onde(n.l+Math.sin(seg*.33+n.f)*.026+(n.l<1.15?rnd(-.06,.06):0)),k=n.k,ra=.0062+.0063*l;v.set(-l,ra*.75,rnd(-.5,.5)*ra);taco.localToWorld(v);const s=rnd(.85,1.15),al=fo*.045;
-    Object.assign(p,{x:v.x+ve[0]*al*8,y:v.y+al,z:v.z+ve[1]*al*8,t:0,d:rnd(2.5,3.6)*(.62+.38*k),vx:ve[0]*s,vz:ve[1]*s,vy:rnd(.02,.028),r0:rnd(.0135,.018)*(.7+.3*am),r1:rnd(.056,.08)*(.55+.45*k)*(.6+.4*am),a:rnd(.44,.56)*(.45+.55*k)*am,g:rnd(-.5,.5),w:rnd(-.28,.28),s:Math.random(),f:n.f,e:l>1.17?am:0})};
+  const v=new T.Vector3(),tr=new T.Vector3(),NA=[[1.415,1],[1.36,1],[1.305,1],[1.25,.95],[1.19,.9],[1.1,.7],[.98,.62],[.84,.55],[.7,.5],[.55,.45],[.38,.38],[.2,.28]].map(([l,k],i)=>({l,k,f:i*1.7,q:rnd(0,1)})),ve=[0,0],FR=[1.3,1.3,1.3,1.3,1.3,1.02,.5,.1],jog=[0,0,0];let prox=0,pf=0,qf=0,qs=0,demo=0,en=1,vis=.3,surge=false,mexeu=false;const foi=new T.Matrix4(),leva=new T.Matrix4(),onde=l=>l*en+(.045+l*(vis-.045)/1.43)*(1-en); // na mira do próprio jogador, só a ponta aparece na tela, então o efeito se concentra no pedaço visível, de 0 a vis
+  const nasce=(p,n,seg,am,fo,ju)=>{const l=onde(n.l+Math.sin(seg*.33+n.f)*.026+(n.l<1.15?rnd(-.06,.06):0)),k=n.k,ra=.0062+.0063*l;v.set(-l,ra*.75,rnd(-.5,.5)*ra);taco.localToWorld(v);const s=rnd(.85,1.15),al=fo*.045;
+    Object.assign(p,{x:v.x+ve[0]*al*8,y:v.y+al,z:v.z+ve[1]*al*8,t:0,d:rnd(2.5,3.6)*(.62+.38*k)*(1-.55*ju),vx:ve[0]*s*(1-.65*ju),vz:ve[1]*s*(1-.65*ju),vy:rnd(.02,.028),r0:rnd(.0135,.018)*(.7+.3*am),r1:rnd(.056,.08)*(.55+.45*k)*(.6+.4*am)*(1-.5*ju),a:rnd(.44,.56)*(.45+.55*k)*am,g:rnd(-.5,.5),w:rnd(-.28,.28),s:Math.random(),f:n.f,e:l>1.17?am:0})};
   const acende=(p,h,fo)=>{const q=Math.random()**1.2,l=onde(1.43-(1.43-passa(FR,h))*q),ra=.0062+.0063*l,a=rnd(0,PI*2),H=rnd(.052,.108)*(1-.5*q)*(.62+.38*en)*passa([.5,.5,.5,.5,.5,.85,1,1.2],h);v.set(-l,Math.sin(a)*ra*.6,Math.cos(a)*ra*.9);taco.localToWorld(v);
     Object.assign(p,{x:v.x,y:v.y,z:v.z,t:0,d:rnd(.4,.7),vx:ve[0]*.7,vz:ve[1]*.7,vy:rnd(.05,.1),H,W:H*rnd(.3,.42),s:Math.random(),e:.55+.45*fo,fa:false})};
   const fagulha=(p,h)=>{const l=onde(rnd(passa([1.2,1.2,1.2,1.2,1.15,.95,.5,.2],h),1.43));v.set(-l,.018,0);taco.localToWorld(v);Object.assign(p,{x:v.x,y:v.y,z:v.z,t:0,d:rnd(.7,1.3),vx:ve[0]*rnd(1,2.4)+rnd(-.03,.03),vz:ve[1]*rnd(1,2.4)+rnd(-.03,.03),vy:rnd(.1,.24),W:rnd(.0011,.002),H:0,s:Math.random(),e:-1,fa:true})};
@@ -4537,17 +4525,15 @@ const calor=(()=>{
   const luzes=(NM,ka,kb)=>enxame(NM,8,{c:u.c,m:{value:folha()},ka:{value:new T.Vector3(...ka)},kb:{value:new T.Vector3(...kb)}},{premultipliedAlpha:true,vertexShader:`attribute vec3 ip;attribute vec4 id;attribute float ie;uniform float c;varying vec2 q;varying float a,s;
         void main(){float g=floor(id.y+.5);vec4 v=viewMatrix*vec4(ip,1.);a=id.z*${perto('.16','.42','.9')};float o=cos(ie),d=sin(ie);q=(vec2(mod(g,4.),3.-floor(g/4.))+position.xy*.48+.5)/4.;s=id.w;v.xy+=mat2(o,d,-d,o)*position.xy*id.x;v.z+=.004;gl_Position=a>.003?projectionMatrix*v:vec4(2.,2.,2.,1.);}`,
         fragmentShader:`uniform sampler2D m;uniform vec3 ka,kb;varying vec2 q;varying float a,s;void main(){vec2 k=texture2D(m,q).rg;vec3 b=mix(ka,kb,s);gl_FragColor=vec4((b*k.y*1.1+mix(b,vec3(1.),.72)*k.x)*a,min(1.,k.y*.45+k.x*.8)*a);}`});
-  const selo=(mapa,mesa,ka,kb,ne=.1)=>new T.ShaderMaterial({transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide,uniforms:{m:{value:mapa},ka:{value:new T.Vector3(...ka)},kb:{value:new T.Vector3(...kb)},g:{value:0},r:{value:0},f:{value:0},ne:{value:ne},c:u.c},vertexShader:`uniform float c;varying vec2 q,p;varying float a;void main(){q=position.xy;vec4 w=modelMatrix*vec4(position,1.);p=w.xz;vec4 v=viewMatrix*w;a=${perto('.14','.34','.75')};gl_Position=projectionMatrix*v;}`,
-        fragmentShader:`uniform sampler2D m;uniform vec3 ka,kb;uniform float g,r,f,ne;varying vec2 q,p;varying float a;void main(){${mesa?`if(abs(p.x)>${A.toFixed(3)}||abs(p.y)>${B.toFixed(3)})discard;`:''}float o=cos(g),d=sin(g),z=length(q);if(z>1.)discard;vec2 k=texture2D(m,vec2(o*q.x-d*q.y,d*q.x+o*q.y)*.5+.5).rg;float w=atan(q.y,q.x)/6.2832+.5,b=smoothstep(r,r-.05,w*.95),j=smoothstep(r-.07,r-.01,w*.95)*b;vec3 h=mix(ka,kb,z*z);
-          float e=(k.y*.75+j*step(.62,z)*.25)*b;gl_FragColor=vec4((h*e+mix(h,vec3(1.),.62)*k.x*b)*f*a,min(1.,e*.35+k.x*b*.6+ne*b*smoothstep(.98,.9,z))*f*a);}`});
-  // põe um desenho no pano, bem debaixo do taco e girando com ele. Perto da borda, desliza ao longo do taco para não sair da mesa
-  const pousa=(o,lm,dt)=>{let l=onde(lm);for(;;l-=.02){v.set(-l,0,0);taco.localToWorld(v);if(l<=.06||Math.abs(v.x)<A-.12&&Math.abs(v.z)<B-.12)break}o.l=surge||!o.visto?l:o.l+(l-o.l)*Math.min(1,dt*9);o.visto=1;v.set(-o.l,0,0);taco.localToWorld(v);o.position.set(v.x,.0026,v.z);o.rotation.z=taco.rotation.y};
-  /* magia do Feitiço: runas que giram em volta do taco, sombras com borda violeta, almas que rodeiam a haste e círculos mágicos */
+  const selo=(mapa,ka,kb)=>new T.ShaderMaterial({transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide,uniforms:{m:{value:mapa},ka:{value:new T.Vector3(...ka)},kb:{value:new T.Vector3(...kb)},g:{value:0},r:{value:0},f:{value:0},c:u.c},vertexShader:`uniform float c;varying vec2 q;varying float a;void main(){q=position.xy;vec4 v=modelViewMatrix*vec4(position,1.);a=${perto('.14','.34','.75')};gl_Position=projectionMatrix*v;}`,
+        fragmentShader:`uniform sampler2D m;uniform vec3 ka,kb;uniform float g,r,f;varying vec2 q;varying float a;void main(){float o=cos(g),d=sin(g),z=length(q);if(z>1.)discard;vec2 k=texture2D(m,vec2(o*q.x-d*q.y,d*q.x+o*q.y)*.5+.5).rg;float w=atan(q.y,q.x)/6.2832+.5,b=smoothstep(r,r-.05,w*.95),j=smoothstep(r-.07,r-.01,w*.95)*b;vec3 h=mix(ka,kb,z*z);
+          float e=(k.y*.75+j*step(.62,z)*.25)*b;gl_FragColor=vec4((h*e+mix(h,vec3(1.),.62)*k.x*b)*f*a,min(1.,e*.35+k.x*b*.6+.1*b*smoothstep(.98,.9,z))*f*a);}`});
+  /* magia do Feitiço: runas que giram em volta do taco, sombras com borda violeta, almas que rodeiam a haste e arcos de símbolos */
   const magia=(()=>{
-    const NO=fraco?18:30,NM=NO+(fraco?34:60);let e=null,fitas,uf2,chao,arcos,giro=0,flash=0,pr=0,qp=0;
+    const NO=fraco?18:30,NM=NO+(fraco?34:60);let e=null,fitas,uf2,arcos,giro=0,flash=0,pr=0,qp=0;
     const sm=(a,b,v)=>{const k=cl((v-a)/(b-a),0,1);return k*k*(3-2*k)};
     const monta=()=>{
-      e=luzes(NM,[.5,.1,1],[.16,.92,.36]);const roda=m=>selo(circulo(),m,[.46,.1,1],[.8,.16,.9]);
+      e=luzes(NM,[.5,.1,1],[.16,.92,.36]);const roda=()=>selo(circulo(),[.46,.1,1],[.8,.16,.9]);
       // sombras: fitas de escuridão com a borda acesa
       const NS=fraco?90:150,NK=4,P=[],I=[];for(let k=0;k<NK;k++)for(let i=0;i<=NS;i++){P.push(i/NS,-1,k,i/NS,1,k);if(i<NS){const z=(k*(NS+1)+i)*2;I.push(z,z+1,z+2,z+1,z+3,z+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);
       uf2={t:u.t,c:u.c,l:{value:1.3},vs:bruxo.v,h:bruxo.h};fitas=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide,uniforms:uf2,vertexShader:`uniform float t,c,l,vs,h;varying vec4 q;varying float a;
@@ -4557,15 +4543,15 @@ const calor=(()=>{
         fragmentShader:`varying vec4 q;varying float a;
         ${RUIDO}
         void main(){float f=n(vec2(q.x,q.y*.9+q.z*7.))*.65+n(vec2(q.x*2.3,q.y*2.+q.z*3.))*.35,b=smoothstep(.98,.5,abs(q.y)+(f-.5)*1.05),r=b*(1.-b)*4.,o=a*smoothstep(0.,.14,q.w)*smoothstep(1.,.93,q.w);vec3 k=mix(vec3(.52,.10,1.),vec3(.86,.18,.78),f);gl_FragColor=vec4((k*r*.95+vec3(.06,.01,.10)*b)*o,(b*.72+r*.1)*o);}`}));fitas.frustumCulled=false;fitas.renderOrder=6;fitas.visible=false;taco.add(fitas);
-      const pl=new T.PlaneGeometry(2,2);chao=new T.Mesh(pl,roda(1));chao.rotation.x=-PI/2;chao.renderOrder=3;chao.visible=false;cena.add(chao);
-      arcos=[[1.3,.062,3.4],[1,.052,4.5],[.62,.045,5.6]].map(([l,r,h],i)=>{const o=new T.Mesh(pl,roda(0));o.rotation.y=PI/2;o.renderOrder=7;o.visible=false;o.frustumCulled=false;taco.add(o);return{o,l,r,h,i}});
+      const pl=new T.PlaneGeometry(2,2);
+      arcos=[[1.3,.062,3.4],[1,.052,4.5],[.62,.045,5.6]].map(([l,r,h],i)=>{const o=new T.Mesh(pl,roda());o.rotation.y=PI/2;o.renderOrder=7;o.visible=false;o.frustumCulled=false;taco.add(o);return{o,l,r,h,i}});
     };
     const solta=o=>Object.assign(e.pt[NO+(pr=(pr+1)%(NM-NO))],{t:0,g:0,w:0,vx:0,vy:0,vz:0,...o}),noTaco=(l,a,r)=>{v.set(-l,Math.sin(a)*r,Math.cos(a)*r);taco.localToWorld(v);return{x:v.x,y:v.y,z:v.z}};
     return{
       pronta(){if(!e)monta()},
       conjura(h){if(!e)return;flash=1;for(let i=0;i<(fraco?14:26);i++){const a=rnd(0,PI*2),l=onde(rnd(passa(FM,h),1.4)),k=i%3===0,q=rnd(.12,.4);solta({...noTaco(l,a,.02),d:rnd(.7,1.4),r:k?rnd(.011,.018):rnd(.006,.011),i:k?Math.random()*12|0:13,vx:rnd(-.12,.12),vy:Math.sin(a)*q+.1,vz:Math.cos(a)*q,w:rnd(-2,2),s:Math.random()<.3?1:.1})}},
       vai(dt,on,seg,h){
-        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);e.m.visible=false;fitas.visible=chao.visible=false;for(const a of arcos)a.o.visible=false}flash=0;return}
+        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);e.m.visible=fitas.visible=false;for(const a of arcos)a.o.visible=false}flash=0;return}
         if(!e)monta();taco.updateMatrixWorld();giro+=dt;flash*=Math.exp(-dt*2.6);const lf=passa(FM,h),mi=1-en,tam=.62+.38*en;
         uf2.l.value=lf;fitas.visible=h>1;
         // partículas que sobem em espiral
@@ -4576,14 +4562,13 @@ const calor=(()=>{
           if(al>0){pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z}da[i*4]=r;da[i*4+1]=g;da[i*4+2]=al;da[i*4+3]=s;qe[i]=w});e.manda(1);
         // almas: um brilho que rodeia o taco e deixa rastro
         const tc=raio.traco;tc.abre([.52,.10,1],[.16,.95,.38]);const NA2=fraco?4:6,NT=fraco?12:18;for(let i=0;i<NA2;i++){const al=sm(3+i*.65,3.7+i*.65,h);if(al<=0)continue;const f=i*1.9,p=q=>{const l=onde(lf+(1.38-lf)*(.5+.5*Math.sin(q*(.62+i*.07)+f*2))),a=(i%2?-1:1)*(q*(2.3+i*.17))+f,R=.0062+.0063*l+(.026+.013*Math.sin(q*1.7+f))*tam;return[-l,Math.sin(a)*R,Math.cos(a)*R]};let a=p(seg);for(let j=1;j<=NT;j++){const b=p(seg-j*.036),k=1-j/NT;tc.risca(a,b,(.004+.0075*k)*tam,al*k*k*.95,i%3===1?1:.05,.0021*k*tam);a=b}}tc.fecha();
-        // círculos: arcos em volta do taco e um maior aberto no pano
+        // arcos de símbolos em volta do taco
         for(const a of arcos){const k=cl((h-a.h)*1.6,0,1),o=a.o,q=o.material.uniforms;o.visible=k>0;if(!k)continue;o.position.x=-onde(a.l+.03*Math.sin(seg*.6+a.i*2));o.scale.setScalar(a.r*(1-.42*mi)*(1+flash*.25));q.g.value=giro*(a.i%2?-.7:.55);q.r.value=k*1.05;q.f.value=(.72+.2*Math.sin(seg*1.7+a.i)+flash*.5)*(1-.42*mi)}
-        const k=cl((h-4.15)*1.2,0,1),q=chao.material.uniforms;chao.visible=k>0;if(k){pousa(chao,.92,dt);chao.scale.setScalar(passa([0,0,0,0,.2,.215,.25,.3],h)*(1-.45*mi)*(1+flash*.12));q.g.value=-giro*.3;q.r.value=k*brota*1.05;q.f.value=(.58+.1*Math.sin(seg*1.3)+flash*.5)*(1-.4*mi)/(1+Math.max(0,v.y-.12)*1.5)}else chao.visto=0;
       }};
   })();
-  /* luz do Paladino: fios dourados, auréola, asas de luz que se abrem, penas que caem, um sol no pano e um feixe vindo do alto */
+  /* luz do Paladino: fios dourados, auréola, asas de luz que se abrem, penas que caem e um feixe vindo do alto */
   const divina=(()=>{
-    const NM=fraco?44:80,sm=(a,b,v)=>{const k=cl((v-a)/(b-a),0,1);return k*k*(3-2*k)},op={transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide};let e=null,asas,feixe,astro,chao,arcos,giro=0,flash=0,pr=0,qp=0,qf=0;
+    const NM=fraco?44:80,sm=(a,b,v)=>{const k=cl((v-a)/(b-a),0,1);return k*k*(3-2*k)},op={transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide};let e=null,asas,feixe,astro,arcos,flash=0,pr=0,qp=0,qf=0;
     const monta=()=>{
       e=luzes(NM,[1,.62,.16],[1,.92,.7]);const pl=new T.PlaneGeometry(2,2);
       // asas: cada pena é uma tira curva; abrir, bater e brilhar é conta da placa de vídeo
@@ -4612,15 +4597,14 @@ const calor=(()=>{
         fragmentShader:`uniform float t,f,k;varying vec2 q;varying float a;void main(){float r=length(q),w=atan(q.y,q.x),d=abs(r-.7),b=smoothstep(.034,.012,d)*1.1+exp(-d*d*210.)*.55;float s=pow(.5+.5*cos(w*24.+t*.5*k),6.)*smoothstep(.74,.8,r)*smoothstep(.97,.84,r)*k;b+=s*.75;b*=(.84+.16*sin(w*3.-t*1.6))*smoothstep(1.,.9,r)*a*f;gl_FragColor=vec4(mix(vec3(1.,.68,.2),vec3(1.,.96,.82),smoothstep(.03,.0,d))*b,b*.35);}`});
       // [posição, raio, nível, deitada em cima da base?]
       arcos=[[1.37,.052,1.25,1],[1.04,.062,3.5,0],[.7,.052,5.5,0]].map(([l,r,h,a],i)=>{const m=halo.clone();m.uniforms.t=u.t;m.uniforms.c=u.c;m.uniforms.k.value=a?0:1;const o=new T.Mesh(pl,m);if(a)o.rotation.x=-PI/2;else o.rotation.y=PI/2;o.renderOrder=7;o.visible=false;o.frustumCulled=false;taco.add(o);return{o,l,r,h,a,i}});
-      chao=new T.Mesh(pl,selo(sol(),1,[1,.62,.14],[1,.78,.34]));chao.rotation.x=-PI/2;chao.renderOrder=3;chao.visible=false;cena.add(chao);
     };
     const solta=o=>Object.assign(e.pt[pr=(pr+1)%NM],{t:0,fixo:0,pe:0,w:0,g:0,vx:0,vy:0,vz:0,f:rnd(0,6),...o}),noTaco=(l,a,r)=>{v.set(-l,Math.sin(a)*r,Math.cos(a)*r);taco.localToWorld(v);return{x:v.x,y:v.y,z:v.z}},pluma=(o={})=>{const l=onde(rnd(.95,1.42)),k=.35+.65*en;solta({...noTaco(l,rnd(.3,2.8),rnd(.03,.17)*k),pe:1,d:rnd(2.2,3.8),r:rnd(.012,.021)*k,i:14,s:rnd(.35,1),vy:rnd(-.02,.03),...o})};
     return{
       pronta(){if(!e)monta()},
       bencao(h){if(!e)return;flash=1;for(let i=0;i<(fraco?7:13);i++)pluma({vx:rnd(-.2,.2),vy:rnd(.12,.4),vz:rnd(-.2,.2)});for(let i=0;i<(fraco?12:22);i++){const a=rnd(0,PI*2),q=rnd(.1,.38);solta({...noTaco(onde(rnd(passa(FP,h),1.42)),a,.02),d:rnd(.8,1.6),r:rnd(.006,.0125),i:13,s:rnd(0,1),vx:rnd(-.1,.1),vy:Math.sin(a)*q+.12,vz:Math.cos(a)*q,w:rnd(-1,1)})}},
       vai(dt,on,seg,h){
-        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);e.m.visible=asas.visible=feixe.visible=astro.visible=chao.visible=false;for(const a of arcos)a.o.visible=false}flash=0;return}
-        if(!e)monta();taco.updateMatrixWorld();giro+=dt;flash*=Math.exp(-dt*1.7);const lf=passa(FP,h),mi=1-en,tam=.55+.45*en;
+        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);e.m.visible=asas.visible=feixe.visible=astro.visible=false;for(const a of arcos)a.o.visible=false}flash=0;return}
+        if(!e)monta();taco.updateMatrixWorld();flash*=Math.exp(-dt*1.7);const lf=passa(FP,h),mi=1-en,tam=.55+.45*en;
         qp+=dt*(1+(en-1)*passa([0,-.6,-.2,.1,.3,.35,.4,.4],h))*passa([0,5,8,11,14,18,24,32],h);while(qp>=1){qp--;const l=onde(rnd(lf,1.43));solta({...noTaco(l,rnd(0,PI*2),.0062+.0063*l+rnd(.002,.012)),d:rnd(1,2.3),r:rnd(.003,.0072)*tam,i:Math.random()<.26?13:12,s:rnd(0,1),vx:rnd(-.02,.02),vy:rnd(.03,.1),vz:rnd(-.02,.02),w:rnd(-.6,.6)})}
         qf+=dt*(.55+.45*en)*passa([0,0,0,.4,1.4,2.8,4.4,6.5],h);while(qf>=1){qf--;pluma()}
         const{pos,da,qe}=e;let n=0;e.pt.forEach((p,i)=>{if(p.t>=p.d){da[i*4+2]=0;return}n++;p.t+=dt;const k=Math.min(1,p.t/p.d);
@@ -4636,12 +4620,11 @@ const calor=(()=>{
         // pedra e feixe
         const ks=sm(.1,.8,h);astro.visible=ks>0;astro.position.set(-onde(1.43),0,0);astro.material.uniforms.E.value=passa([.04,.055,.07,.085,.105,.14,.165,.19],h)*(1-.55*mi)*(1+flash*.5);astro.material.uniforms.f.value=ks*(.72+.1*Math.sin(seg*1.9)+flash*.4)*(1-.35*mi);
         const kf=sm(4.35,5,h),f=feixe.material.uniforms;feixe.visible=kf>0&&en>.02;if(feixe.visible){v.set(-onde(1.12),0,0);taco.localToWorld(v);f.p.value.set(v.x,Math.max(.002,v.y-.02),v.z);f.w.value=passa([.07,.07,.07,.07,.08,.1,.13,.17],h)*(1+flash*.35);f.f.value=kf*en*(passa([.5,.5,.5,.5,.55,.62,.72,.85],h)+flash*.6)}
-        const k=cl((h-4.15)*1.2,0,1),z=chao.material.uniforms;chao.visible=k>0;if(k){pousa(chao,.92,dt);chao.scale.setScalar(passa([0,0,0,0,.2,.215,.25,.3],h)*(1-.45*mi)*(1+flash*.1));z.g.value=giro*.16;z.r.value=k*brota*1.05;z.f.value=(.62+.08*Math.sin(seg*1.2)+flash*.45)*(1-.4*mi)/(1+Math.max(0,v.y-.12)*1.5)}else chao.visto=0;
       }};
   })();
-  /* invasão do Hacker: chuva de código, anéis de cifra que giram aos trancos, pacotes que correm pelo taco, um cadeado que se abre e um circuito projetado na mesa */
+  /* invasão do Hacker: chuva de código, anéis de cifra que giram aos trancos, pacotes que correm pelo taco e um cadeado que se abre */
   const cifra=(()=>{
-    const NM=fraco?170:340,sm=(a,b,v)=>{const k=cl((v-a)/(b-a),0,1);return k*k*(3-2*k)},op={transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide},co=[];let e=null,aneis,tranca,chao,giro=0,flash=0,pr=0,qc=0,qb=0,alta=0;
+    const NM=fraco?170:340,sm=(a,b,v)=>{const k=cl((v-a)/(b-a),0,1);return k*k*(3-2*k)},op={transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide},co=[];let e=null,aneis,tranca,flash=0,pr=0,qc=0,qb=0,alta=0;
     soltos.push(co);const letra=()=>Math.random()*64|0,monta=()=>{
       e=enxame(NM,8,{c:u.c,m:{value:letras()}},{premultipliedAlpha:true,vertexShader:`attribute vec3 ip;attribute vec4 id;attribute float ie;uniform float c;varying vec2 q;varying float a,s;
         void main(){float g=floor(id.y+.5);vec4 v=viewMatrix*vec4(ip,1.);a=id.z*${perto('.16','.42','.9')};float o=cos(ie),d=sin(ie);q=(vec2(mod(g,8.),7.-floor(g/8.))+position.xy*vec2(.36,.47)+.5)/8.;s=id.w;v.xy+=mat2(o,d,-d,o)*(position.xy*vec2(.74,1.))*id.x;v.z+=.004;gl_Position=a>.003?projectionMatrix*v:vec4(2.,2.,2.,1.);}`,
@@ -4656,14 +4639,13 @@ const calor=(()=>{
         fragmentShader:`uniform float t,f,o;varying vec2 q;varying float a;float cx(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
         void main(){vec2 p=q*1.12;p.x+=step(.92,fract(sin(floor(p.y*9.)+floor(t*5.)*7.)*91.7))*.05;float b=cx(p-vec2(0.,-.34),vec2(.46,.36),.07),y=.02+o*.24,g=length(vec2(p.x,max(p.y-y-.14,0.)))-.29,k=abs(g)-.055;k=max(k,(p.x>0.?y-.02:-.02)-p.y);
           float h=min(length(p-vec2(0.,-.28))-.085,cx(p-vec2(0.,-.42),vec2(.034,.12),.01)),l=min(abs(b)-.018,min(k,h)),n=smoothstep(.022,.0,l),z=exp(-max(l,0.)*11.)*.5,r=.8+.2*sin(p.y*60.+t*5.);vec3 v=mix(vec3(.04,.85,.28),vec3(.62,1.,.74),o);float d=smoothstep(.02,-.02,b)*.28;gl_FragColor=vec4((v*z+mix(v,vec3(1.),.5)*n)*r*a*f*smoothstep(1.,.8,length(q)),(z*.3+n*.7+d)*a*f*smoothstep(1.,.8,length(q)));}`}));tranca.frustumCulled=false;tranca.renderOrder=9;tranca.visible=false;cena.add(tranca);
-      chao=new T.Mesh(new T.PlaneGeometry(2,2),selo(placa(),1,[.03,.86,.28],[.10,.95,.42],.72));chao.rotation.x=-PI/2;chao.renderOrder=3;chao.visible=false;cena.add(chao);
     };
     const solta=o=>Object.assign(e.pt[pr=(pr+1)%NM],{t:0,w:0,vx:0,vy:0,vz:0,s:0,pa:0,i:letra(),m:rnd(2,9),...o}),noTaco=(l,a,r)=>{v.set(-l,Math.sin(a)*r,Math.cos(a)*r);taco.localToWorld(v);return{x:v.x,y:v.y,z:v.z}};
     return{
       pronta(){if(!e)monta()},
       invade(h){if(!e)return;flash=1;for(let i=0;i<(fraco?22:40);i++){const a=rnd(0,PI*2),q=rnd(.15,.6);solta({...noTaco(onde(rnd(passa(FH,h),1.4)),a,.02),d:rnd(.5,1.2),r:rnd(.007,.0135)*(.6+.4*en),vx:rnd(-.15,.15),vy:Math.sin(a)*q+.1,vz:Math.cos(a)*q,s:Math.random()<.3?1:.1})}},
       vai(dt,on,seg,h){
-        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);co.length=0;e.m.visible=tranca.visible=chao.visible=false;for(const a of aneis)a.o.visible=false}flash=0;return}
+        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);co.length=0;e.m.visible=tranca.visible=false;for(const a of aneis)a.o.visible=false}flash=0;return}
         if(!e)monta();if(surge)co.length=0;taco.updateMatrixWorld();flash*=Math.exp(-dt*2.4);const lf=passa(FH,h),mi=1-en,tam=.6+.4*en;
         // chuva: cada coluna desce e deixa letras paradas, que se apagam. Nos níveis 6 e 7, parte dela vem do alto
         qc+=dt*(.7+.3*en)*passa([0,1.6,6,10,14,22,30,42],h);while(qc>=1){qc--;if(co.length<(fraco?16:36)){const l=onde(rnd(lf,1.42)),p=noTaco(l,0,0),ce=h>4.4&&en>.5&&Math.random()<.45,la=mi>.5?(Math.random()<.5?-1:1)*rnd(.028,passa([.04,.045,.055,.065,.08,.1,.12,.14],h)):rnd(-.035,.035),dentro=Math.abs(p.x)<A&&Math.abs(p.z)<B;tr.set(0,0,1).transformDirection(taco.matrixWorld);const x=p.x+tr.x*la*(ce?2.6:1),z=p.z+tr.z*la*(ce?2.6:1);co.push({x,z,y:ce?p.y+rnd(.12,.3):p.y+.004+mi*rnd(.02,.03+.012*h),f:Math.max(dentro?.012:p.y-.2,p.y-rnd(.05,.22)*(.5+.5*en)),v:rnd(.14,.3),q:0,r:rnd(.0072,.0108)*(.8+.2*en)})}}
@@ -4680,16 +4662,14 @@ const calor=(()=>{
         for(const a of aneis){const k=sm(a.h,a.h+.6,h),o=a.o,q=o.material.uniforms;o.visible=k>0;if(!k)continue;a.q-=dt;if(a.q<0){a.q=rnd(.5,1.3);a.a+=(Math.random()<.5?-1:1)*(1+Math.random()*4|0)}a.g+=(a.a-a.g)*Math.min(1,dt*9);q.g.value=a.g;q.f.value=k*(.92+flash*.5)*(1-.35*mi);o.position.x=-onde(a.l);const r=a.r*(1-.42*mi)*(.75+.25*k)*(1+flash*.25);o.scale.set(.031*tam*k,r,r)}
         // cadeado: aparece fechado no nível 5 e se abre no 6
         const kt=sm(3.3,3.9,h),q=tranca.material.uniforms;tranca.visible=kt>0;if(kt){alta+=(sm(4.45,4.95,h)-alta)*Math.min(1,dt*7);v.set(-onde(1.24),0,0);taco.localToWorld(v);q.p.value.set(v.x,v.y+(.085+.004*Math.sin(seg*1.6))*(1-.42*mi),v.z);q.E.value=.036*(1-.45*mi)*(1+flash*.25);q.o.value=alta;q.f.value=kt*(.92+flash*.4)*(1-.4*mi)}else alta=0;
-        // circuito na mesa
-        const k=cl((h-4.15)*1.1,0,1),z=chao.material.uniforms;chao.visible=k>0;if(k){pousa(chao,.92,dt);giro+=(Math.floor(seg*.5)*.196-giro)*Math.min(1,dt*6);chao.scale.setScalar(passa([0,0,0,0,.2,.215,.25,.3],h)*(1-.45*mi)*(1+flash*.1));z.g.value=giro;z.r.value=k*brota*1.05;z.f.value=(.86+.06*Math.sin(seg*2.3)+flash*.35)*(1-.38*mi)/(1+Math.max(0,v.y-.12)*1.2)}else chao.visto=0;
       }};
   })();
-  /* fúria da Ruína Carmesim: sete olhos, chamas negras de borda carmesim, corrupção no pano, garras, estilhaços em coroa, correntes que saem da mesa e um eclipse */
+  /* fúria da Ruína Carmesim: sete olhos, chamas negras de borda carmesim, garras, estilhaços em coroa, correntes que dão voltas no taco e um eclipse */
   const ruina=(()=>{
     const NM=fraco?40:70,NL=fraco?34:60,NE=fraco?20:26,NC=fraco?3:4,NS=fraco?13:19,sm=(a,b,v)=>{const k=cl((v-a)/(b-a),0,1);return k*k*(3-2*k)},op={transparent:true,depthWrite:false,premultipliedAlpha:true,side:T.DoubleSide},
       OL=[[1.36,.62,1],[1.118,-.5,1],[.9,.55,1],[.66,-.45,.95],[.5,.4,1],[.34,-.35,1],[.19,.3,1.05]],ab=[0,0,0,0,0,0,0],lk=[0,0],alvo=[0,0],pis=[9,9,9,9,9,9,9],
       a3=new T.Vector3(),b3=new T.Vector3(),c3=new T.Vector3(),t3=new T.Vector3(),u3=new T.Vector3(),w3=new T.Vector3(),M4=new T.Matrix4(),qt4=new T.Quaternion(),Z0=new T.Matrix4().makeScale(0,0,0);
-    let e=null,ln,manto,mancha,olhos,oa,elos,cacos,eclipse,garras,onda,pr=0,pl=0,qp=0,ql=0,qg=1.5,qo=0,flash=0,tOn=9,fOn=0,qb=1;const ch=[];
+    let e=null,ln,manto,olhos,oa,elos,cacos,eclipse,garras,pr=0,pl=0,qp=0,ql=0,qg=1.5,qo=0,flash=0,qb=1;const ch=[];
     // a mesma rampa de cor vale para o manto e para as línguas: miolo negro, borda carmesim
     const RAMPA=`vec4 rampa(float b,float g){float e=smoothstep(.01,.10,b)*(1.-smoothstep(.13,.46,b)),k=smoothstep(.12,.40,b),q=smoothstep(.03,.085,b)*(1.-smoothstep(.09,.17,b)),i=smoothstep(.035,.0,abs(fract(g*3.4)-.5)*.29)*k*smoothstep(.95,.4,b);return vec4(vec3(.74,.008,.045)*e+vec3(1.,.30,.22)*q*.85+vec3(.62,.006,.035)*i*.75+vec3(.13,.0,.01)*k*g,k*.95+e*.42);}`;
     const monta=()=>{
@@ -4708,15 +4688,6 @@ const calor=(()=>{
         ${RUIDO}
         ${RAMPA}
         void main(){float y=max(q.y,0.);vec2 p=vec2(q.x*17.+z,y*1.05-t*.85+z);p+=(vec2(n(p*.9+vec2(0.,t*.25)),n(p*.9+vec2(5.2,1.3)))-.5)*2.1;float g=n(p)*.55+n(p*2.2+vec2(3.1,-t*.6))*.3+n(p*4.7+8.3)*.15,b=clamp(.80-y*1.1+(g-.5)*2.7,0.,1.)*smoothstep(0.,.12,q.z)*smoothstep(1.,.98,q.z)*smoothstep(-.22,.08,q.y)*smoothstep(1.,.7,q.y);gl_FragColor=rampa(b,g)*a*f;}`}));m.frustumCulled=false;m.renderOrder=6;m.visible=false;taco.add(m);return m});
-      // corrupção: mancha com veias que pulsam como um coração e, nos níveis altos, racha
-      mancha=new T.Mesh(pn,new T.ShaderMaterial({...op,uniforms:{t:u.t,c:u.c,f:{value:0},g:{value:0},k:{value:0},s:{value:0}},vertexShader:`uniform float c;varying vec2 q,p;varying float a;void main(){q=position.xy;vec4 w=modelMatrix*vec4(position,1.);p=w.xz;vec4 v=viewMatrix*w;a=${perto('.14','.34','.8')};gl_Position=projectionMatrix*v;}`,
-        fragmentShader:`uniform float t,f,g,k,s;varying vec2 q,p;varying float a;
-        ${RUIDO}
-        vec2 h2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
-        void main(){if(abs(p.x)>${A.toFixed(3)}||abs(p.y)>${B.toFixed(3)})discard;float r=length(q);if(r>1.)discard;vec2 o=q*s*17.,w=vec2(n(o+3.),n(o+9.))-.5;float b=n(o*1.1+w*3.4)*.5+n(o*2.7+w*3.)*.3+n(o*6.3+w*4.)*.2,z=smoothstep(g,g-.16,r+(b-.5)*1.05)*smoothstep(1.,.86,r);if(z<.004)discard;
-          float v=smoothstep(.05,.0,abs(n(o*1.3+w*2.8)-.5))+smoothstep(.045,.0,abs(n(o*2.9+w*1.6+4.)-.5))*.6,ba=pow(max(0.,sin(t*2.6)),9.)+.6*pow(max(0.,sin(t*2.6-.8)),9.),pu=exp(-pow((r-fract(t*.4138-.15)*1.3)*4.5,2.));
-          float x=0.;if(k>.01){vec2 i=floor(o*.8),j=fract(o*.8);float A1=9.,A2=9.;for(int y=-1;y<=1;y++)for(int m=-1;m<=1;m++){vec2 c=vec2(float(m),float(y));float d=length(c+h2(i+c)-j);if(d<A1){A2=A1;A1=d;}else if(d<A2)A2=d;}x=(smoothstep(.055,.0,A2-A1)*1.5+smoothstep(.2,.0,A2-A1)*.35)*k*smoothstep(g*.95,.1,r);}
-          float l=(v*(.30+.45*ba+.8*pu)+x*(.75+.4*ba))*z;gl_FragColor=vec4(mix(vec3(.66,.006,.04),vec3(1.,.34,.24),clamp(l*.7-.35,0.,1.))*l,clamp(z*.84+l*.3,0.,1.))*f*a;}`}));mancha.rotation.x=-PI/2;mancha.renderOrder=3;mancha.visible=false;cena.add(mancha);
       // olhos: remendos curvos colados no taco
       const go=new T.InstancedBufferGeometry(),qo=new T.PlaneGeometry(2,2,10,10);go.index=qo.index;go.setAttribute('position',qo.attributes.position);oa=new T.InstancedBufferAttribute(new Float32Array(28),4);oa.usage=T.DynamicDrawUsage;go.setAttribute('io',oa);go.instanceCount=7;
       olhos=new T.Mesh(go,new T.ShaderMaterial({...op,side:T.FrontSide,uniforms:{c:u.c,t:u.t,k:{value:new T.Vector2()}},vertexShader:`attribute vec4 io;uniform float c;varying vec2 q;varying float o,a,s;void main(){q=position.xy;o=io.z;s=io.x*7.;float R=.0062+.0063*io.x,h=io.y+position.y*io.w*.82/R,r=R*(io.x>1.32?1.255:io.x>.72?1.2:1.045)+.0004+.0021*o*max(0.,1.-dot(q*vec2(1.,1.3),q*vec2(1.,1.3)));vec4 v=modelViewMatrix*vec4(-io.x+position.x*io.w*1.45,sin(h)*r,cos(h)*r,1.);v.z+=.0012;a=${perto('.12','.3','1.')};gl_Position=projectionMatrix*v;}`,
@@ -4727,7 +4698,7 @@ const calor=(()=>{
           float ri=exp(-pow((y-h)*9.,2.))*smoothstep(1.,.7,abs(q.x)),fe=exp(-pow(q.y*(12.),2.))*(1.-o)*smoothstep(.85,.3,abs(q.x))*.35;vec3 l=vec3(.035,.006,.009)+vec3(.95,.03,.07)*(ri*(.25+.75*o)+fe);gl_FragColor=vec4(mix(l,b,en)*so,so*(.95-.0*en))*a;}`}));olhos.frustumCulled=false;olhos.renderOrder=5;olhos.visible=false;taco.add(olhos);
       // correntes
       elos=new T.InstancedMesh(new T.TorusGeometry(.0050,.00142,6,12).scale(1.5,1,1),mat({color:'#4a3035',metalness:.92,roughness:.3,emissive:'#7a0614',emissiveIntensity:.5}),NC*NE);elos.frustumCulled=false;elos.visible=false;elos.instanceMatrix.setUsage(T.DynamicDrawUsage);cena.add(elos);
-      for(let i=0;i<NC;i++)ch.push({l:[1.02,.74,1.17,.54][i],s:i%2?-1:1,d:[.15,.17,.13,.14][i],x:[-.05,.06,.03,-.04][i],h:[3.35,3.7,4.6,5.6][i],p:new T.Vector3(),ok:0,k:0});
+      for(let i=0;i<NC;i++)ch.push({l:[1.02,.74,1.17,.54][i],s:i%2?-1:1,h:[3.35,3.7,4.6,5.6][i],p:new T.Vector3(),ok:0,k:0,c:0});
       // estilhaços
       const gc=new T.OctahedronGeometry(.0062,0).scale(.52,1.9,.36);cacos=new T.InstancedMesh(gc,mat({color:'#170a0c',metalness:.55,roughness:.12,emissive:'#8a0616',emissiveIntensity:.55}),NS);cacos.frustumCulled=false;cacos.visible=false;cacos.instanceMatrix.setUsage(T.DynamicDrawUsage);taco.add(cacos);
       eclipse=new T.Mesh(pn,new T.ShaderMaterial({...op,uniforms:{t:u.t,f:{value:0},E:{value:.1},p:{value:new T.Vector3()}},vertexShader:'uniform float E;uniform vec3 p;varying vec2 q;varying float a;void main(){q=position.xy;vec4 v=viewMatrix*vec4(p,1.);a=smoothstep(.42,.72,-v.z);v.xy+=q*E;gl_Position=a>.003?projectionMatrix*v:vec4(2.,2.,2.,1.);}',
@@ -4737,10 +4708,6 @@ const calor=(()=>{
           vec3 h=mix(vec3(.72,.005,.045),vec3(1.,.36,.25),exp(-z*13.))*c*(.55+o)*(1.-k)+vec3(1.,.55,.42)*e;gl_FragColor=vec4(h,max(k,min(1.,c*.55+e*.5+smoothstep(1.,.3,r)*.28)))*f*a;}`}));eclipse.frustumCulled=false;eclipse.renderOrder=8;eclipse.visible=false;cena.add(eclipse);
       garras=[0,1].map(()=>{const m=new T.Mesh(pn,new T.ShaderMaterial({...op,uniforms:{k:{value:1},f:{value:0},E:{value:.1},g:{value:0},p:{value:new T.Vector3()}},vertexShader:'uniform float E,g;uniform vec3 p;varying vec2 q;varying float a;void main(){q=position.xy;float o=cos(g),d=sin(g);vec4 v=viewMatrix*vec4(p,1.);a=smoothstep(.22,.55,-v.z);v.xy+=mat2(o,d,-d,o)*(q*vec2(1.,.62))*E;v.z+=.03;gl_Position=projectionMatrix*v;}',
         fragmentShader:`uniform float k,f;varying vec2 q;varying float a;void main(){float c=0.,e=0.,x=q.x,v=max(0.,1.-x*x),hd=k*3.4-1.2,m=smoothstep(hd,hd-.12,x)*smoothstep(hd-2.3,hd-1.1,x);for(int i=0;i<4;i++){float y=q.y-(-.60+float(i)*.40)-.24*v+.1*x,w=(.036+.075*v)*pow(v,.6)*(i==1||i==2?1.15:.8);c+=smoothstep(w*.55,w*.25,abs(y));e+=smoothstep(w*1.5,w*.5,abs(y));}c=min(1.,c)*m;e=min(1.,e)*m;float z=smoothstep(.0,.35,k)*smoothstep(1.,.45,k);gl_FragColor=vec4(vec3(.92,.02,.07)*max(0.,e-c*.85)*1.2+vec3(1.,.5,.4)*c*(1.-k)*(1.-k),max(c*.95,e*.55))*z*f*a;}`}));m.frustumCulled=false;m.renderOrder=9;m.visible=false;cena.add(m);return{m,t:9}});
-      onda=new T.Mesh(pn,new T.ShaderMaterial({...op,uniforms:{k:{value:1},f:{value:0}},vertexShader:'varying vec2 q,p;void main(){q=position.xy;vec4 w=modelMatrix*vec4(position,1.);p=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}',
-        fragmentShader:`uniform float k,f;varying vec2 q,p;
-        ${RUIDO}
-        void main(){if(abs(p.x)>${A.toFixed(3)}||abs(p.y)>${B.toFixed(3)})discard;float r=length(q);if(r>1.)discard;vec2 d=q/max(r,.001);float o=n(d*5.+3.)*.6+n(d*13.+7.)*.4,R=k*.86,z=r-R-(o-.5)*.16,a=exp(-z*z*260.),b=exp(-z*z*60.),s=smoothstep(.66,.8,n(d*17.))*smoothstep(R,R*.5,r)*smoothstep(.0,.2,r)*step(r,R),v=(1.-k)*(1.-k*.4);gl_FragColor=vec4(vec3(.90,.012,.06)*(b*.95+s)+vec3(1.,.34,.28)*a*.7,min(1.,b*.95+a*.4+s*.9+smoothstep(R,0.,r)*.35))*v*f;}`}));onda.rotation.x=-PI/2;onda.position.y=.003;onda.renderOrder=3;onda.visible=false;cena.add(onda);
     };
     const solta=o=>Object.assign(e.pt[pr=(pr+1)%NM],{t:0,w:0,vx:0,vy:0,vz:0,f:rnd(0,6),i:12,s:rnd(0,.5),...o}),noTaco=(l,a,r)=>{v.set(-l,Math.sin(a)*r,Math.cos(a)*r);taco.localToWorld(v);return{x:v.x,y:v.y,z:v.z}};
     const golpeia=(l,E,f)=>{const g=garras.find(g=>g.t>=1);if(!g)return;const p=noTaco(l,PI/2,.012),q=g.m.material.uniforms;g.t=0;q.p.value.set(p.x,p.y,p.z);q.E.value=E;q.f.value=f;q.g.value=rnd(-.7,.7)+(Math.random()<.5?0:PI)};
@@ -4748,11 +4715,11 @@ const calor=(()=>{
     return{
       pronta(){if(!e)monta()},
       furia(h){if(!e)return;flash=1;golpeia(onde(1.05),.17*(.5+.5*en),1);for(let i=0;i<(fraco?16:30);i++){const a=rnd(0,PI*2),q=rnd(.15,.55);solta({...noTaco(onde(rnd(passa(FU,h),1.42)),a,.02),d:rnd(.6,1.4),r:rnd(.004,.011),vx:rnd(-.15,.15),vy:Math.sin(a)*q+.12,vz:Math.cos(a)*q,s:rnd(0,1)})}},
-      // cada tacada solta uma onda de choque no pano, mais forte conforme o nível
-      bate(x,z,h){if(h<.9)return;if(!e)monta();tOn=0;fOn=passa([0,.45,.55,.65,.75,.9,1,1],h);onda.position.x=x;onda.position.z=z;onda.scale.setScalar(passa([.05,.1,.13,.16,.2,.26,.32,.4],h));chia(240,.1+.05*h,.45);tom(46,.05+.022*h,.55,'triangle')},
+      // cada tacada soa como um estrondo grave, mais forte conforme o nível
+      bate(h){if(h<.9)return;chia(240,.1+.05*h,.45);tom(46,.05+.022*h,.55,'triangle')},
       vai(dt,on,seg,h){
-        if(e){tOn+=dt;const k=tOn/.62;onda.visible=k<1;if(k<1){onda.material.uniforms.k.value=1-(1-k)**2.2;onda.material.uniforms.f.value=fOn}for(const g of garras){g.t+=dt/.5;g.m.visible=g.t<1&&on;g.m.material.uniforms.k.value=Math.min(1,g.t)}}
-        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);ln.pt.forEach(p=>p.t=9);for(const o of[e.m,ln.m,mancha,olhos,elos,cacos,eclipse,...manto])o.visible=false;for(const o of ch)o.k=o.ok=0}flash=0;return}
+        if(e){for(const g of garras){g.t+=dt/.5;g.m.visible=g.t<1&&on;g.m.material.uniforms.k.value=Math.min(1,g.t)}}
+        if(!on){if(e&&e.m.visible){e.pt.forEach(p=>p.t=9);ln.pt.forEach(p=>p.t=9);for(const o of[e.m,ln.m,olhos,elos,cacos,eclipse,...manto])o.visible=false;for(const o of ch)o.k=o.ok=0}flash=0;return}
         if(!e)monta();taco.updateMatrixWorld();flash*=Math.exp(-dt*2.2);const lf=passa(FU,h),mi=1-en,tam=.58+.42*en,bat=Math.max(0,Math.sin(seg*2.6))**9;if(mexeu)for(const g of garras)if(g.t<1)g.m.material.uniforms.p.value.applyMatrix4(leva);
         // olhos: um por bola. Olham juntos para o mesmo lado e piscam fora de hora
         qo-=dt;if(qo<0){qo=rnd(.7,2.4);alvo[0]=rnd(-1,1);alvo[1]=rnd(-1,1)}for(const i of[0,1])lk[i]+=(alvo[i]-lk[i])*Math.min(1,dt*16);qb-=dt;if(qb<0){qb=rnd(.5,1.8);pis[Math.random()*7|0]=0}
@@ -4761,17 +4728,19 @@ const calor=(()=>{
         const fa=passa([0,.6,.8,.95,1,1,1,1],h)*(1-.3*mi);manto.forEach((m,i)=>{const q=m.material.uniforms;m.visible=h>.05;q.l.value=onde(lf);q.f.value=fa;q.H.value=passa([.015,.034,.044,.054,.064,.078,.094,.112],h)*(i?.5:1)*(.42+.58*en)*(1+flash*.3);if(i)q.d.value.set(-ve[0]*6,-1,-ve[1]*6);else q.d.value.copy(uf.d.value)});
         ql+=dt*NL*.95*(.5+.5*en)*passa([0,.35,.5,.65,.75,.88,1,1],h);while(ql>=1){ql--;lingua(ln.pt[pl=(pl+1)%NL],h)}
         let c=0;ln.pt.forEach((p,i)=>{const{pos,da,qe}=ln;if(p.t>=p.d){qe[i]=0;return}c++;p.t+=dt;const k=Math.min(1,p.t/p.d);p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;pos[i*3]=p.x;pos[i*3+1]=p.y;pos[i*3+2]=p.z;da[i*4]=p.W*(.8+.35*k);da[i*4+1]=p.H*(.45+.8*Math.min(1,k*1.9));da[i*4+2]=k;da[i*4+3]=p.s;qe[i]=(.92-.25*mi)*Math.min(1,k*5)*Math.min(1,(1-k)*2.6)});ln.manda(c);
-        // corrupção no pano
-        const km=sm(.4,1.1,h);mancha.visible=km>0;if(km){pousa(mancha,1,dt);const q=mancha.material.uniforms,E=passa([.08,.115,.155,.2,.245,.3,.35,.42],h)*(1-.42*mi);mancha.scale.setScalar(E);q.s.value=E;q.g.value=(km*(.86+.05*bat)+flash*.08)*brota;q.k.value=sm(4.3,5.3,h);q.f.value=(.92+flash*.2)*(1-.25*mi)}
         // estilhaços: giram soltos e, no nível 6, nove deles formam uma coroa em volta do olho
         const kc=sm(4.4,5.3,h);let vis2=0;for(let j=0;j<NS;j++){const al=sm(2.3+j*.13,2.9+j*.13,h)*(j%2?en:1);if(al<=0){cacos.setMatrixAt(j,Z0);continue}vis2=1;const f=j*2.399,cr=j<9?kc:0,w=seg*(j%2?.7:-.55)+f,L=onde(.95+.42*((j*.618)%1)),R=(.036+.022*((j*.37)%1)+.004*Math.sin(seg*1.7+f))*tam;
           a3.set(-L,Math.sin(w)*R,Math.cos(w)*R);t3.set(Math.sin(seg*.9+f),Math.cos(seg*.7+f*2),Math.sin(seg*.6+f*3)).normalize();if(cr){const t=j/9*PI*2+seg*.35;b3.set(-onde(1.405)-.012*tam,Math.sin(t)*.037*tam,Math.cos(t)*.037*tam);a3.lerp(b3,cr);u3.set(-.55,Math.sin(t),Math.cos(t)).normalize();t3.lerp(u3,cr).normalize()}
           u3.set(1,.01,0).cross(t3).normalize();w3.crossVectors(u3,t3);M4.makeBasis(u3,t3,w3);const k=al*tam*(cr>.5&&j%3===0?1.7:1.05)*(1+flash*.3);M4.scale(c3.set(k,k,k));M4.setPosition(a3);cacos.setMatrixAt(j,M4)}cacos.visible=!!vis2;cacos.instanceMatrix.needsUpdate=true;
-        // correntes: saem do pano, esticam até o taco e dão uma volta e meia nele
-        let ve2=0;ch.forEach((o,i)=>{const quer=sm(o.h,o.h+.5,h)*(i<2||en>.5||vis>.24?1:0);const L=onde(o.l);tr.set(0,0,1).transformDirection(taco.matrixWorld);v.set(-L,0,0);taco.localToWorld(v);const gx=v.x+tr.x*o.s*o.d*(.45+.55*en)-tr.z*o.x*(.4+.6*en),gz=v.z+tr.z*o.s*o.d*(.45+.55*en)+tr.x*o.x*(.4+.6*en),ch0=Math.abs(gx)<A&&Math.abs(gz)<B?.001:Math.abs(gx)<A+D+.11&&Math.abs(gz)<B+D+.11?.0482:-1,serve=quer>0&&ch0>=0&&v.y<.42;
-          o.k+=((serve?1:0)-o.k)*Math.min(1,dt*(serve?3.2:9));if(ch0>=0)o.y=o.ok?o.y+(ch0-o.y)*Math.min(1,dt*14):ch0;o.ok=1;o.p.set(gx,o.y||0,gz);
-          const R=(.0062+.0063*L)*(L>.72?1.22:1.08)+.0024,a0=o.s>0?-.5:PI+.5;b3.set(v.x,v.y,v.z);a3.set(-L,Math.sin(a0)*R,Math.cos(a0)*R);taco.localToWorld(a3);const lv=a3.distanceTo(o.p)*1.04,lw=PI*2*R*1.5,tot=lv+lw,ps=Math.max(.0122*tam,tot/NE),pt=(d,q)=>{if(d<lv){const k=d/lv;q.lerpVectors(o.p,a3,k);const s=Math.sin(PI*k);q.y-=.012*s*(1-.6*bat);q.x+=tr.x*s*.004*Math.sin(seg*5+i*2+k*4);q.z+=tr.z*s*.004*Math.sin(seg*5+i*2+k*4)}else{const k=(d-lv)/lw,w=a0+(o.s>0?-1:1)*k*PI*3;q.set(-L-(k-.0)*.02*tam,Math.sin(w)*R,Math.cos(w)*R);taco.localToWorld(q)}return q};
-          for(let j=0;j<NE;j++){const id=i*NE+j,d=(j+.5)*ps;if(o.k<.02||d>tot*o.k){elos.setMatrixAt(id,Z0);continue}ve2=1;pt(d,c3);pt(Math.min(tot,d+.004),t3).sub(c3);if(t3.lengthSq()<1e-9)t3.set(0,1,0);t3.normalize();u3.set(.13,.21,.97).cross(t3).normalize();w3.crossVectors(t3,u3);if(j%2){const q=u3.clone();u3.copy(w3);w3.copy(q).negate()}M4.makeBasis(t3,u3,w3);M4.scale(w3.set(tam,tam,tam));M4.setPosition(c3);elos.setMatrixAt(id,M4)}});elos.visible=!!ve2;elos.material.emissiveIntensity=.35+.7*bat+flash;elos.instanceMatrix.needsUpdate=true;
+        // correntes: dão voltas no taco, apertam a cada batida, e a ponta solta pende e balança sem encostar na mesa
+        let ve2=0;tr.set(0,0,1).transformDirection(taco.matrixWorld);ch.forEach((o,i)=>{const quer=sm(o.h,o.h+.5,h)*(i<2||en>.5||vis>.24?1:0)>0,L=onde(o.l),R=((.0062+.0063*L)*(L>.72?1.22:1.08)+.0024)*(1-.05*bat),TH=PI*4.2,la=.036*tam;
+          v.set(-L,0,0);taco.localToWorld(v);const ax=Math.abs(v.x),az=Math.abs(v.z),pd=ax<A-.03&&az<B-.03?0:ax<A+D+.14&&az<B+D+.14?.0482:-1,ps0=cl(v.y-R*.3-pd-.010,0,.060*tam),novo=surge||!o.ok;
+          o.k+=((quer?1:0)-o.k)*Math.min(1,dt*(quer?3.2:9));o.c=novo?ps0:o.c+(ps0-o.c)*Math.min(1,dt*(ps0<o.c?30:10));
+          // da primeira volta até o lado do taco, de onde a ponta cai
+          const giro=(k,q)=>{const w=(o.s>0?0:PI)+o.s*(1-k)*TH;q.set(-L+(k-.5)*la,Math.sin(w)*R,Math.cos(w)*R);return taco.localToWorld(q)},pe0=giro(1,a3),b=.16*o.c*Math.sin(seg*1.9+i*2.1),b2=.10*o.c*Math.sin(seg*1.35+i*1.3);
+          t3.set(pe0.x+tr.x*b-tr.z*b2,0,pe0.z+tr.z*b+tr.x*b2);if(novo)o.p.copy(t3);else o.p.lerp(t3,Math.min(1,dt*8));o.ok=1;let ox=o.p.x-pe0.x,oz=o.p.z-pe0.z;const m=hy(ox,oz),mx=.7*o.c;if(m>mx){ox*=mx/m;oz*=mx/m;o.p.set(pe0.x+ox,0,pe0.z+oz)}
+          const cai=Math.sqrt(Math.max(.05,1-(ox*ox+oz*oz)/Math.max(1e-7,o.c*o.c)*.7)),lw=TH*R,tot=lw+o.c,ps=Math.max(.0122*tam,tot/NE),pt=(d,q)=>{if(d<lw)return giro(d/lw,q);const s=o.c>1e-5?(d-lw)/o.c:0;return q.set(pe0.x+ox*s*s,pe0.y-o.c*s*cai,pe0.z+oz*s*s)};
+          for(let j=0;j<NE;j++){const id=i*NE+j,d=(j+.5)*ps;if(o.k<.02||d>tot*o.k){elos.setMatrixAt(id,Z0);continue}ve2=1;pt(d,c3);pt(d+.004,t3).sub(c3);if(t3.lengthSq()<1e-9)t3.set(0,-1,0);t3.normalize();u3.set(.13,.21,.97).cross(t3).normalize();w3.crossVectors(t3,u3);if(j%2){const q=u3.clone();u3.copy(w3);w3.copy(q).negate()}M4.makeBasis(t3,u3,w3);M4.scale(w3.set(tam,tam,tam));M4.setPosition(c3);elos.setMatrixAt(id,M4)}});elos.visible=!!ve2;elos.material.emissiveIntensity=.35+.7*bat+flash;elos.instanceMatrix.needsUpdate=true;
         // eclipse
         const ke=sm(4.4,5.3,h)*en;eclipse.visible=ke>.02;v.set(-onde(.98),0,0);taco.localToWorld(v);const ex=v.x,ey=v.y+passa([.1,.1,.1,.1,.13,.17,.2,.225],h)*(.4+.6*en),ez=v.z;if(eclipse.visible){const q=eclipse.material.uniforms;q.p.value.set(ex,ey+.004*Math.sin(seg*1.1),ez);q.E.value=passa([.05,.05,.05,.05,.08,.115,.14,.175],h)*(.4+.6*ke)*(1+.03*bat+flash*.2);q.f.value=ke}
         // garras rasgam o ar de tempos em tempos
@@ -4784,8 +4753,8 @@ const calor=(()=>{
   })();
   // prende ao taco o que está solto no ar: o movimento que ele fez neste quadro vale para tudo. Quando ele aparece em outro lugar, nada do lugar antigo vai atrás
   let dono=-1;const prende=(dt,on,mira,k)=>{
-    const d=on?k*100+tacoV:-1;surge=on&&d!==dono;dono=d;mexeu=false;if(!on){ap=0;return}
-    taco.updateMatrixWorld();ap=surge?0:ap+dt;const q=Math.min(1,ap/.6);brota=q*q*(3-2*q);
+    const d=on?k*100+tacoV:-1;surge=on&&d!==dono;dono=d;mexeu=false;if(!on)return;
+    taco.updateMatrixWorld();
     if(surge){for(const l of soltos)for(const p of l)p.t=9;u.c.value=mira?1:0}
     else{const M=leva.multiplyMatrices(taco.matrixWorld,foi).elements;mexeu=Math.abs(M[0]-1)+Math.abs(M[1])+Math.abs(M[2])+Math.abs(M[12])+Math.abs(M[13])+Math.abs(M[14])>1e-6;
       if(mexeu)for(const l of soltos)for(const p of l){if(p.t>=p.d)continue;if(p.fixo){p.t+=dt*5;continue}const{x,y,z,vx,vz}=p;p.x=M[0]*x+M[4]*y+M[8]*z+M[12];p.y=M[1]*x+M[5]*y+M[9]*z+M[13];p.z=M[2]*x+M[6]*y+M[10]*z+M[14];if(vx||vz){p.vx=M[0]*vx+M[8]*vz;p.vz=M[2]*vx+M[10]*vz}}}
@@ -4793,7 +4762,7 @@ const calor=(()=>{
   };
   let qual=-1,fAnt='';const clara=q=>{const b=mesh[0];if(b.material.transparent!==q){b.material.transparent=q;b.renderOrder=q?20:0}}; // na mira, a branca fica sempre à vista, na frente de fogo, fumaça e luz
   const r=(dt,on,seg,mira,k,alvo)=>{clara(on&&mira);
-    const h0=()=>jog[k],tr6=tacoV===6,tr7=tacoV===7,tr8=tacoV===8,tr9=tacoV===9,tr10=tacoV===10,tr11=tacoV===11,tr12=tacoV===12;if(tr12&&!calmo&&k<2&&fAnt==='tacada'&&fase==='rolar'&&pre&&pre[0])ruina.bate(pre[0].x,pre[0].z,jog[k]);fAnt=fase;prende(dt,on,mira,k);if(qual!==tacoV){qual=tacoV;if(k===2)demo=jog[2]=0}
+    const h0=()=>jog[k],tr6=tacoV===6,tr7=tacoV===7,tr8=tacoV===8,tr9=tacoV===9,tr10=tacoV===10,tr11=tacoV===11,tr12=tacoV===12;if(tr12&&!calmo&&k<2&&fAnt==='tacada'&&fase==='rolar'&&pre&&pre[0])ruina.bate(jog[k]);fAnt=fase;prende(dt,on,mira,k);if(qual!==tacoV){qual=tacoV;if(k===2)demo=jog[2]=0}
     // na vitrine do menu, o taco percorre os níveis para mostrar como ele esquenta
     if(k===2){if(on){demo=(demo+dt)%17;alvo=Math.min(7,demo/1.8|0)}else{demo=0;jog[2]=0}}else demo=0;
     if(on){const a=jog[k],d=alvo-a;jog[k]=Math.abs(d)<.002||k<2&&d<0?alvo:a+Math.max(-dt*4,Math.min(dt*(tr8?.85:1.1),d));const passou=v=>a<v&&jog[k]>=v;if(tr6&&k<2&&passou(4.4)){chia(520,.3,.9);chia(1500,.1,.5,.08)}if(tr7){if(k<2&&[.5,1.5,2.5,3.5].some(passou))chia(7000,.07,.08);if(!calmo&&[4.4,5.5,6.5].some(passou)){raio.queda();if(k<2){chia(6000,.2,.12);chia(460,.4,.8,.04);chia(150,.6,1.9,.1)}}}
@@ -4812,7 +4781,7 @@ const calor=(()=>{
     if(tr9){bruxo.h.value=h;bruxo.c.value=u.c.value;bruxo.v.value=vis;bruxo.t.value=calmo?0:seg%900}
     const vai=on&&(tr6||tr9||tr12)&&!calmo,es=tr9||tr12,am9=es?passa([0,.2,.32,.42,.5,.56,.62,.68],h):am,ac9=es?passa([0,1.6,3.4,5.5,7.5,9.5,11,12],h):ac,fo9=es?0:fo;if(tr12){u.kb.value.set(.03,.004,.008);u.ke.value.set(.5,.012,.04)}else if(tr9){u.kb.value.set(.05,.018,.085);u.ke.value.set(.36,.07,.62)}else{u.kb.value.set(.022,.019,.022);u.ke.value.set(.62,.2,.04)}u.t.value=seg%600;u.c.value+=((mira?1:0)-u.c.value)*Math.min(1,dt*4);en=1-u.c.value;if(mira&&on)vis+=(Math.max(.15,trecho())-vis)*(surge?1:Math.min(1,dt*6));
     if(vai){taco.updateMatrixWorld();tr.set(-1,0,0).transformDirection(taco.matrixWorld);const m=hy(tr.x,tr.z)||1,x=tr.x/m,z=tr.z/m;const la=.03+.03*u.c.value;ve[0]=x*.052-z*la;ve[1]=z*.052+x*la;uf.d.value.set((x*.052-z*.042)*13,1,(z*.052+x*.042)*13);
-      NA.forEach((n,i)=>{const f=Math.min(1,ac9-i);if(f<=0)return;n.q+=dt*N/3/NA.length;while(n.q>=1){n.q--;nasce(fu.pt[prox=(prox+1)%N],n,seg,am9*f*(1-.4*(1-en)*Math.min(1,h/4)),fo9)}});if(tr6){
+      NA.forEach((n,i)=>{const f=Math.min(1,ac9-i);if(f<=0)return;n.q+=dt*N/3/NA.length;while(n.q>=1){n.q--;nasce(fu.pt[prox=(prox+1)%N],n,seg,am9*f*(1-.4*(1-en)*Math.min(1,h/4)),fo9,es?1-en:0)}});if(tr6){
       qf+=dt*fo*NF*1.45;while(qf>=1){qf--;acende(fg.pt[pf=(pf+1)%NF],h,fo)}
       qs+=dt*passa([0,0,0,1.6,4,7,10,14],h)*(fraco?.6:1);while(qs>=1){qs--;fagulha(fg.pt[pf=(pf+1)%NF],h)}}}
     raio.vai(dt,on&&tr7&&!calmo,seg,h);mata.vai(dt,on&&tr8&&!calmo,seg,h);magia.vai(dt,on&&tr9&&!calmo,seg,h);divina.vai(dt,on&&tr10&&!calmo,seg,h);cifra.vai(dt,on&&tr11&&!calmo,seg,h);ruina.vai(dt,on&&tr12&&!calmo,seg,h);
@@ -6033,7 +6002,7 @@ $('ltela').hidden=!podeTela;if(appCheio||matchMedia('(display-mode:standalone)')
    Tudo funciona por toque, mouse, teclado (setas, Enter e Esc) e pelo botão Voltar do aparelho. */
 let quemT=1; // de quem é o taco que está sendo escolhido
 const TKD=['Preto, com losangos bordô e marfim.','Madeira escura, com losangos claros e punho de couro.','Fibra de carbono, com setas brancas e vermelhas.','Laca vermelha, trançado azul e escamas douradas.','Ondas verdes e brancas, com azul e amarelo.','Nebulosas roxas e azuis, cheias de estrelas.',
-  'Solta mais fumaça a cada bola. Nos níveis 6 e 7, pega fogo.','Solta mais faíscas a cada bola. Nos níveis 6 e 7, dispara raios na mesa.','Raízes enrolam no taco a cada bola. Nos níveis 6 e 7, ele floresce.','As runas acendem a cada bola. Nos níveis 6 e 7, abrem-se círculos mágicos.','A luz desperta a cada bola. Nos níveis 6 e 7, abrem-se asas.','O código toma o taco a cada bola. Nos níveis 6 e 7, o cadeado se abre.','Abre um olho por bola. Nos níveis 6 e 7, surge o eclipse.'];
+  'Solta mais fumaça a cada bola. Nos níveis 6 e 7, pega fogo.','Solta mais faíscas a cada bola. Nos níveis 6 e 7, dispara raios na mesa.','Raízes enrolam no taco a cada bola. Nos níveis 6 e 7, ele floresce.','As runas acendem a cada bola. Nos níveis 6 e 7, arcos mágicos giram em volta dele.','A luz desperta a cada bola. Nos níveis 6 e 7, abrem-se asas.','O código toma o taco a cada bola. Nos níveis 6 e 7, o cadeado se abre.','Abre um olho por bola. Nos níveis 6 e 7, surge o eclipse.'];
 $('tacos').innerHTML=TACOS.map((n,i)=>`<label><input type="radio" name="taco" value="${i}" id="k${i}"><span><b>${n}</b><img alt="" src="${foto(i)}"></span></label>`).join('');
 /* ---------- ajuda ----------
    Três abas: Como jogar, Atalhos e Sobre o jogo. As demonstrações usam a física do próprio jogo: cada tacada é calculada uma vez,
