@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Sinuca 3D",
   "short_name": "Sinuca 3D",
-  "description": "Jogo de sinuca em 3D: bola 8 contra o computador, online com um amigo, em dupla ou em treino livre.",
+  "description": "Jogo de sinuca em 3D: bola 8 contra o computador, online com amigos, em duplas ou em treino livre.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

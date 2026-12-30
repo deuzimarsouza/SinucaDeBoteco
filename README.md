@@ -1,6 +1,6 @@
 # Sinuca 3D
 
-Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou no console. É bola 8: lisas contra listradas, e a preta por último. No Boteco, dá para jogar [dama](#dama-no-boteco) na mesa do canto enquanto a sinuca rola.
+Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou no console. É bola 8: lisas contra listradas, e a preta por último. No Boteco, dá para jogar [dama](#dama-no-boteco) na mesa do canto enquanto a sinuca rola. Com amigos, dá para jogar em [duplas](#duplas-até-quatro-pessoas), com até quatro pessoas na mesma mesa.
 
 ## Colocar no ar com o GitHub Pages
 
@@ -25,14 +25,14 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou 
 | Voltar à mira, depois de andar | Botão **Voltar à mira** | Espaço |
 | Jogar dama, no Boteco | Botão **Dama**, ao lado dos botões da jogada | E |
 | Ligar e desligar a música | **Ajustes > Música da sala** | M |
-| Falar com o amigo, em Online com um amigo | Botão do microfone, ao lado do placar | V |
+| Falar com os amigos, em Online com amigos | Botão do microfone, ao lado do placar | V |
 | Pausar | Botão de pausa, no canto de cima | Esc |
 
 Para jogar com um ou dois controles, veja [Jogar com controle](#jogar-com-controle).
 
 No jogo, a tela **Como jogar** abre do menu e da pausa, e tem três abas:
 
-- **Como jogar:** nove assuntos, do objetivo às partidas online. Cada um tem uma demonstração em movimento, feita com a mesma física da mesa e as mesmas regras da dama. Os textos mudam conforme você joga com mouse, toque ou controle.
+- **Como jogar:** dez assuntos, do objetivo às partidas online e às duplas. Cada um tem uma demonstração em movimento, feita com a mesma física da mesa e as mesmas regras da dama. Os textos mudam conforme você joga com mouse, toque ou controle.
 - **Atalhos:** o teclado e o mouse, a tela do celular ou o controle, com o que cada parte faz. O jogo mostra primeiro o que você está usando.
 - **Sobre o jogo:** a versão, as novidades, o que fica guardado no aparelho e os créditos.
 
@@ -40,11 +40,11 @@ Quem ativou a redução de movimento no aparelho vê as demonstrações paradas.
 
 ## Linha de mira
 
-A linha mostra o caminho da branca e da bola acertada. No online, ela é combinada antes da partida e vale para os dois até o fim:
+A linha mostra o caminho da branca e da bola acertada. No online, ela é combinada antes da partida e vale para todos até o fim:
 
 - **Em Jogar**, você escolhe **Com linha** ou **Sem linha** antes de procurar, e o jogo junta você com quem fez a mesma escolha.
-- **Em Online com um amigo**, quem abre a sala escolhe em **Mira**, junto com a mesa. Entre uma partida e outra, dá para trocar em **Mudar a mesa**.
-- **Sem linha**, ninguém consegue ligar. **Com linha**, os dois têm; quem preferir esconde só a sua em **Ajustes > Linha de mira**.
+- **Em Online com amigos**, quem abre a sala escolhe em **Mira**, junto com a mesa. Entre uma partida e outra, dá para trocar em **Mudar a mesa**.
+- **Sem linha**, ninguém consegue ligar. **Com linha**, todos têm; quem preferir esconde só a sua em **Ajustes > Linha de mira**.
 
 A partida contra um bot segue a escolha que você fez antes de procurar.
 
@@ -54,7 +54,7 @@ O jogo guarda a sua escolha para o online. A chave **Ajustes > Linha de mira** �
 
 Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opção em foco.
 
-- **Menu principal:** procurar um adversário, contra o computador, online com um amigo, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
+- **Menu principal:** procurar um adversário, contra o computador, online com amigos, dois jogadores ou treino livre. Embaixo ficam **Tacos**, **Ajustes**, **Controles**, **Como jogar** e **Instalar**.
 - **Antes de começar:** você escolhe a sala, a dificuldade, as bolas, o pano e o taco. As fotos das salas mostram o pano e as bolas escolhidos.
 - **Pausa:** traz só o que vale durante o jogo.
 
@@ -62,14 +62,14 @@ Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opçã
 | --- | --- |
 | Contra o computador e dois jogadores | Continuar, reiniciar a partida ou desistir dela |
 | Treino | Continuar, reiniciar o treino ou sair dele |
-| Online com um amigo | Continuar, desistir da partida ou sair da sala |
+| Online com amigos | Continuar, desistir da partida ou sair da sala |
 | Jogar, com uma pessoa ou com um bot | Continuar, desistir da partida ou sair dela |
 
 A sala, o pano e as bolas não mudam no meio da partida nem do treino. O taco pode ser trocado a qualquer hora. Para mudar de sala, termine a partida ou desista dela e toque em **Trocar de sala** no resultado. No treino, saia e comece outro.
 
 Quando a sinuca já acabou e só falta a dama, a pausa mostra **Encerrar a partida** no lugar de desistir.
 
-Quem desiste dá a vitória ao outro lado. No online, os dois continuam na sala e podem jogar de novo. O jogo pergunta antes de encerrar uma partida em andamento.
+Quem desiste dá a vitória ao outro lado. No online com amigos, todos continuam na sala e podem jogar de novo. Nas duplas, a desistência vale para a dupla toda. O jogo pergunta antes de encerrar uma partida em andamento.
 
 Os botões respondem como uma tacada: apertar uma opção recua a bola branca, e soltar atira a bola pela linha de mira. O botão principal de cada tela é uma mesa em miniatura, com o pano escolhido e a bola 8 rolando de um lado para o outro. As fotos das salas se inclinam para o mouse, e a bola branca marca a sala escolhida.
 
@@ -114,6 +114,17 @@ A mesa do canto do Boteco tem duas cadeiras e um jogo de dama. Ele corre junto c
 - **Quem começa:** as peças claras. Na primeira, elas ficam com quem não dá a saída na sinuca; contra o computador, com você. A cada dama nova na mesma partida, elas trocam de lado.
 - **Desistir da dama:** o botão da bandeira encerra só a dama. A sinuca continua, e dá para jogar outra.
 
+### Dama nas duplas
+
+Na sala de duplas são duas cadeiras para até quatro pessoas. Jogam duas por vez, quaisquer que sejam, até duas da mesma dupla.
+
+- **Sentar:** quem toca em **Dama** senta na cadeira livre, e os outros recebem um aviso. Com alguém na outra cadeira, a partida já está armada.
+- **Assistir:** com as duas cadeiras ocupadas, quem chega vê o tabuleiro de perto e pode tocar em **Jogar a próxima** para entrar na fila.
+- **Quando a dama acaba:** sem ninguém na fila, os mesmos dois podem **Jogar outra**, ou um deles pode **Dar a vez**. Com fila, quem ganhou fica, e o primeiro dela entra no lugar de quem perdeu, em seis segundos. No empate, sai quem está há mais partidas na mesa.
+- **Lugar guardado:** com a dama em andamento, dá para sair, jogar na sinuca e voltar: a cadeira continua sua. Fora disso, ela é de quem está sentado.
+- **Se alguém some:** a dama espera 45 segundos. Depois, ela fica sem terminar, e a cadeira fica livre.
+- **Se a sinuca acaba antes:** os dois que estão na dama escolhem entre terminar e encerrar, e os outros já veem o resultado. Se quem abriu a sala começar outra partida no Boteco, a dama continua de onde estava; em outra sala, ela fica sem terminar.
+
 ### Quando a sinuca acaba antes
 
 Se a sinuca terminar com a dama no meio, o jogo pergunta: **Terminar a dama** ou **Encerrar por aqui**.
@@ -121,7 +132,7 @@ Se a sinuca terminar com a dama no meio, o jogo pergunta: **Terminar a dama** ou
 - **Terminar a dama:** a partida continua só no tabuleiro. Quando a dama acaba, aparece o resultado. O botão **Encerrar a partida** fica na tela, para quem mudar de ideia.
 - **Encerrar por aqui:** a partida termina na hora.
 
-Nos dois casos, quem vence a partida é quem ganhou na sinuca. O resultado da dama aparece logo abaixo. No online, basta um dos dois encerrar. Quem desiste da sinuca encerra tudo, sem pergunta.
+Nos dois casos, quem vence a partida é quem ganhou na sinuca. O resultado da dama aparece logo abaixo. No online, basta um dos dois encerrar. Nas duplas, a pergunta aparece só para quem está jogando dama. Quem desiste da sinuca encerra tudo, sem pergunta.
 
 ### Regras
 
@@ -155,7 +166,7 @@ No iPhone, o suporte do Safari é parcial. Quando o navegador não oferece tela 
 
 ## Jogar online
 
-Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, ou com alguém que você chamou, em **Online com um amigo**.
+Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, ou com quem você chamou, em **Online com amigos**: um contra um ou em duplas, com até quatro pessoas.
 
 ### Jogar: achar um adversário
 
@@ -187,36 +198,50 @@ O bot entra com nome e taco sorteados, e a partida começa na sua mesa, com a li
 
 O bot tem um teto: contra quem quase não erra, ele perde mais vezes do que ganha. A conta do seu nível fica só no seu aparelho.
 
-### Online com um amigo
+### Online com amigos
 
-A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
+A tela tem duas abas: **Chamar amigos** e **Entrar em uma sala**.
 
-1. Em **Chamar um amigo**, escreva seu nome e toque em **Criar sala**. Escolha a mesa e a linha de mira, e toque em **Abrir a sala**.
+1. Em **Chamar amigos**, escreva seu nome, marque **Um contra um** ou **Duplas, até 4** e toque em **Criar sala**. Escolha a mesa e a linha de mira, e toque em **Abrir a sala**.
 2. Mande o código ou o convite. **Copiar código** copia só o código, de cinco letras ou números; **Copiar convite** copia a mensagem inteira, com o link do jogo. O convite também vai direto por **WhatsApp** ou **Compartilhar**.
-3. A outra pessoa abre o link e toca em **Entrar**. Se recebeu só o código, ela escolhe **Online com um amigo > Entrar em uma sala**, escreve ou toca em **Colar**, e depois em **Entrar**. A partida começa sozinha.
+3. A outra pessoa abre o link e toca em **Entrar**. Se recebeu só o código, ela escolhe **Online com amigos > Entrar em uma sala**, escreve ou toca em **Colar**, e depois em **Entrar**. No um contra um, a partida começa sozinha. Nas duplas, quem abriu a sala toca em **Começar**.
 
 **Colar** entende o código, o link ou a mensagem inteira do convite.
 
-Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
+Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. A sala de um contra um é para duas pessoas, e a de duplas, para até quatro.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 58 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos, e a dama, da 58.
+O ideal é todos estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 59 jogam juntas no um contra um, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos, e a dama, da 58. As duplas precisam da 59 em todos os aparelhos: quem está em uma versão mais antiga não consegue entrar, e o jogo avisa quem abriu a sala. Recarregar a página costuma trazer a versão nova.
+
+### Duplas, até quatro pessoas
+
+A sala mostra os quatro lugares, dois de cada dupla. Quem abriu a sala fica em uma delas, a segunda pessoa a entrar vai para a outra, e as próximas completam os lugares.
+
+- **Trocar as duplas:** cada toque nesse botão mostra outra combinação. Quem foi convidado também pode ir para uma vaga da outra dupla, desde que a dele não fique vazia.
+- **Quantas pessoas:** com duas, é um contra um. Com três, quem está sozinho joga em todas as vezes da dupla. Não é preciso esperar todo mundo: quem chega com a partida em andamento ocupa o lugar vago e já joga.
+- **Rodízio:** quem está na mesa joga até errar. Na próxima vez da dupla, joga o parceiro. A saída passa por todos, uma partida para cada um.
+- **Placar:** cada cartão tem os dois nomes. Em destaque, com a inicial e o taco, fica quem joga agora ou na próxima vez da dupla.
+- **Se alguém some:** o jogo percebe em cerca de 14 segundos. Se era a vez dessa pessoa, o parceiro joga por ela seis segundos depois. Ao voltar, ela retoma o lugar. Sem parceiro, a partida espera.
+- **Se alguém sai:** o parceiro continua sozinho. Se a dupla fica sem ninguém, a vitória é da outra, e a sala continua aberta.
+- **Quem abriu a sala:** o aparelho dele liga todos os outros. Se ele cair, a partida espera; se ele sair, a sala fecha para todos.
+- **Em outra aba:** no computador, a partida continua enquanto você olha outra aba, e o título dela muda para **Sua vez!** quando você precisa voltar. No celular, a tela fica acesa durante a partida, e sair do jogo conta como sumir.
+- **Outra partida:** quem abriu a sala começa em **Jogar de novo**, e os outros tocam no mesmo botão para avisar que querem. **Duplas e mesa** volta para a sala, para trocar as duplas, a mesa ou a linha de mira.
 
 ## Conversar por voz
 
-Em **Online com um amigo**, os dois jogadores podem conversar enquanto jogam. O botão do microfone fica ao lado do placar.
+Em **Online com amigos**, os jogadores podem conversar enquanto jogam. Nas duplas, todos falam com todos. O botão do microfone fica ao lado do placar.
 
 - **Falar:** toque no microfone e, na primeira vez, permita o uso dele no aviso do navegador. No computador, a tecla V faz o mesmo.
 - **Desligar:** toque de novo.
 - **Falar só enquanto aperta:** segure o botão ou a tecla V. Vale depois da primeira permissão.
-- **Ouvir:** a voz do amigo toca assim que ele liga o microfone, mesmo com o seu desligado. O volume fica em **Ajustes > Voz do amigo**; em 0%, ela fica muda.
-- **Quem está falando:** o cartão do jogador ganha um contorno verde no placar.
+- **Ouvir:** a voz de cada amigo toca assim que ele liga o microfone, mesmo com o seu desligado. O volume fica em **Ajustes > Voz dos amigos**; em 0%, ela fica muda.
+- **Quem está falando:** o cartão do jogador ganha um contorno verde no placar. Nas duplas, o nome de quem fala também fica verde.
 
 O microfone sempre começa desligado. O aparelho solta o microfone 10 segundos depois que você desliga, ou na hora se você sair da sala ou fechar o jogo. No celular, ele fica mudo enquanto o jogo está em outra tela. A música abaixa durante a conversa.
 
 A voz vai direto de um aparelho para o outro. Quando a rede não deixa, ela passa pelos mesmos servidores das jogadas, com cerca de meio segundo de atraso. O jogo escolhe o caminho sozinho e troca no meio da conversa, se precisar.
 
 - **Eco:** com fones, o som fica mais limpo.
-- **Internet:** uma hora de conversa gasta de 25 a 50 MB.
+- **Internet:** uma hora de conversa gasta de 25 a 50 MB para cada pessoa do outro lado.
 - **Microfone bloqueado:** toque no ícone ao lado do endereço do site e libere o microfone. No aplicativo instalado no Android, a permissão fica nas informações do app.
 - **iPhone e iPad:** o sistema pede a permissão de novo de tempos em tempos, e sempre que o jogo instalado é aberto. É assim com todos os sites.
 
@@ -236,12 +261,12 @@ O jogo segue o padrão do Xbox. Ligue o controle, por cabo ou Bluetooth, e apert
 | X | Salto. Andando pelo Boteco, senta para jogar dama |
 | Y | Troca a câmera |
 | Analógico esquerdo | Anda pela sala. Com a bola na mão, leva a branca |
-| Exibir | Microfone, em Online com um amigo. Nos outros modos, mostra os botões na tela |
+| Exibir | Microfone, em Online com amigos. Nos outros modos, mostra os botões na tela |
 | Menu | Pausa |
 
 Apertar o analógico esquerdo levanta para andar, e apertar o direito centraliza o efeito. Soltar o gatilho bem devagar, até o fim, desiste da tacada. Nos menus, o direcional ou o analógico esquerdo navega, A escolhe, B volta, e LB e RB trocam a sala, a aba ou o jogador do taco. Para escrever o nome ou o código da sala, o jogo abre um teclado na tela.
 
-Na mesa da dama, o direcional ou o analógico esquerdo escolhe a casa, A pega e solta a peça, o analógico direito gira a câmera, Y mostra o tabuleiro de cima e B solta a peça ou volta para a sinuca.
+Na mesa da dama, o direcional ou o analógico esquerdo escolhe a casa, A pega e solta a peça, o analógico direito gira a câmera, Y mostra o tabuleiro de cima e B solta a peça ou volta para a sinuca. Nas duplas, A também aperta o botão principal da mesa, como **Jogar a próxima**, e X, o outro.
 
 ### Dois controles
 
@@ -264,7 +289,7 @@ Se o controle não seguir o padrão do Xbox, como alguns genéricos de computado
 
 - Jogar: online, com quem estiver procurando adversário e fez a mesma escolha de linha de mira, ou contra um bot do seu nível se ninguém aparecer
 - Contra o computador: fácil, médio ou difícil
-- Online com um amigo, com convite por link ou código de sala
+- Online com amigos, um contra um ou em duplas de até quatro pessoas, com convite por link ou código de sala
 - Dois jogadores, no mesmo aparelho, com um controle para cada um se você quiser
 - Treino livre
 
@@ -342,7 +367,7 @@ Com ela, cada tacada soa como um estrondo grave, mais forte conforme o nível.
 
 Bolas mortas em jogada com falta não contam. O efeito é só visual: não muda a força nem a mira. Quem ativou a redução de movimento no aparelho vê os tacos parados, sem fogo, raios nem partículas.
 
-Na sala online, quem criou a sala escolhe a mesa, o pano e a linha de mira, e cada jogador escolhe o próprio taco. Os dois veem o taco um do outro na jogada e no placar. No modo de dois jogadores, cada um também tem o seu.
+Na sala online, quem criou a sala escolhe a mesa, o pano e a linha de mira, e cada jogador escolhe o próprio taco. Todos veem o taco de quem joga, na mesa e no placar. No modo de dois jogadores, cada um também tem o seu.
 
 ## Mesas
 
@@ -490,7 +515,7 @@ Cada jogador tem um cartão no canto direito da tela. O cartão claro é o de qu
 - **Derrota:** a bola 8 cai da palavra e para em cima do seu taco.
 - **Mesa limpa:** é o resultado do treino. A bola branca, a única que sobrou, vira o ponto final.
 
-Embaixo aparecem os números de cada lado: bolas, acertos, maior sequência e faltas, mais a sua melhor tacada. Se vocês jogaram dama, uma linha conta como ela ficou. No online, quando o seu amigo pede outra partida, o botão muda para **Aceitar**.
+Embaixo aparecem os números de cada lado: bolas, acertos, maior sequência e faltas, mais a sua melhor tacada. Se vocês jogaram dama, uma linha conta como ela ficou. No um contra um com um amigo, quando ele pede outra partida, o botão muda para **Aceitar**.
 
 ## Sobre o código
 
@@ -505,13 +530,13 @@ As posições das partes de cada música estão na constante `MUS` do `index.htm
 
 O jogo usa o [Three.js](https://threejs.org) r128 (pelo cdnjs) e as fontes Bodoni Moda, Hanken Grotesk e Shrikhand (pelo Google Fonts). Quando você atualiza o `index.html` no GitHub, quem já instalou recebe a versão nova na próxima vez que abrir com internet.
 
-O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do código da sala.
+O modo online envia as jogadas por dois servidores MQTT públicos e gratuitos, [EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker) e [Eclipse Mosquitto](https://mqtt.eclipseprojects.io), ao mesmo tempo. Basta um deles funcionar. As mensagens vão cifradas com uma chave tirada do código da sala. Nas duplas, o aparelho de quem abriu a sala recebe as mensagens de cada um, confere de quem é a vez e repassa para os outros.
 
 O jogo não tem um servidor próprio que junte as pessoas. Quem escolhe **Jogar** entra em um canal que todas as cópias do jogo conhecem, avisa que está livre e se joga com ou sem linha de mira, e ouve quem mais está lá. As duplas combinam entre si uma sala só delas, com um código sorteado, e saem do canal. Como a chave desse canal está no código, trate o nome que passa por ele como público. Para ter uma fila só do seu site, troque `fila-3` por outra palavra no `index.html`.
 
 O nível do bot sai da constante `CURVA` do `index.html`: a chance de acerto de um bot de cada nível, de 0 a 1, em sete faixas de dificuldade, medida em milhares de partidas simuladas. O nível do jogador é o que melhor explica os acertos dele nessas mesmas faixas. Para mudar a espera de 15 segundos, troque o número da constante `ESPB`. Com 0, o bot nunca entra.
 
-A conversa por voz usa WebRTC, que já cifra o som. Para os dois aparelhos se acharem, o jogo consulta os servidores STUN públicos do Google e da [Cloudflare](https://developers.cloudflare.com/realtime/turn/). Nessa ligação direta, cada aparelho fica sabendo o endereço IP do outro, como em outras chamadas pela internet. Quando a voz passa pelos servidores das jogadas, ela vai cifrada com uma chave que só os dois aparelhos conhecem. Quem tiver um servidor TURN pode acrescentar na constante `ICE` do `index.html`.
+A conversa por voz usa WebRTC, que já cifra o som. Para os aparelhos se acharem, o jogo consulta os servidores STUN públicos do Google e da [Cloudflare](https://developers.cloudflare.com/realtime/turn/). Nessa ligação direta, cada aparelho fica sabendo o endereço IP dos outros, como em outras chamadas pela internet. Quando a voz passa pelos servidores das jogadas, ela vai cifrada com uma chave que só os dois aparelhos conhecem. Quem tiver um servidor TURN pode acrescentar na constante `ICE` do `index.html`.
 
 Os servidores MQTT são de teste e não têm garantia de funcionamento. Para divulgar o jogo para muita gente, crie um servidor MQTT próprio e acrescente o endereço na constante `SERVIDORES` do `index.html`.
 
