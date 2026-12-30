@@ -1,6 +1,6 @@
 # Sinuca 3D
 
-Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou no console. É bola 8: lisas contra listradas, e a preta por último.
+Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou no console. É bola 8: lisas contra listradas, e a preta por último. No Boteco, dá para jogar [dama](#dama-no-boteco) na mesa do canto enquanto a sinuca rola.
 
 ## Colocar no ar com o GitHub Pages
 
@@ -23,6 +23,7 @@ Jogo de sinuca em 3D que roda direto no navegador, no computador, no celular ou 
 | Andar pela sala | Deslize o polegar no lado esquerdo da tela | W, A, S e D |
 | Olhar em volta, andando | Deslize o lado direito da tela, ou arraste com o mouse | Setas |
 | Voltar à mira, depois de andar | Botão **Voltar à mira** | Espaço |
+| Jogar dama, no Boteco | Botão **Dama**, ao lado dos botões da jogada | E |
 | Ligar e desligar a música | **Ajustes > Música da sala** | M |
 | Falar com o amigo, em Online com um amigo | Botão do microfone, ao lado do placar | V |
 | Pausar | Botão de pausa, no canto de cima | Esc |
@@ -31,7 +32,7 @@ Para jogar com um ou dois controles, veja [Jogar com controle](#jogar-com-contro
 
 No jogo, a tela **Como jogar** abre do menu e da pausa, e tem três abas:
 
-- **Como jogar:** oito assuntos, do objetivo às partidas online. Cada um tem uma demonstração em movimento, feita com a mesma física da mesa. Os textos mudam conforme você joga com mouse, toque ou controle.
+- **Como jogar:** nove assuntos, do objetivo às partidas online. Cada um tem uma demonstração em movimento, feita com a mesma física da mesa e as mesmas regras da dama. Os textos mudam conforme você joga com mouse, toque ou controle.
 - **Atalhos:** o teclado e o mouse, a tela do celular ou o controle, com o que cada parte faz. O jogo mostra primeiro o que você está usando.
 - **Sobre o jogo:** a versão, as novidades, o que fica guardado no aparelho e os créditos.
 
@@ -65,6 +66,8 @@ Cada assunto tem a sua tela, e a bola branca é o cursor: ela rola até a opçã
 | Jogar, com uma pessoa ou com um bot | Continuar, desistir da partida ou sair dela |
 
 A sala, o pano e as bolas não mudam no meio da partida nem do treino. O taco pode ser trocado a qualquer hora. Para mudar de sala, termine a partida ou desista dela e toque em **Trocar de sala** no resultado. No treino, saia e comece outro.
+
+Quando a sinuca já acabou e só falta a dama, a pausa mostra **Encerrar a partida** no lugar de desistir.
 
 Quem desiste dá a vitória ao outro lado. No online, os dois continuam na sala e podem jogar de novo. O jogo pergunta antes de encerrar uma partida em andamento.
 
@@ -100,6 +103,37 @@ Dá para sair da mesa e passear pelos quatro ambientes, em primeira pessoa e sem
 - **Obstáculos:** paredes, móveis, plantas e a própria mesa barram o caminho. Quem encosta em alguma coisa escorrega ao lado dela.
 - **Durante a partida:** dá para andar na sua vez, na vez do adversário e enquanto as bolas rolam. **Voltar à mira** devolve a mesma mira de antes. No jogo online, cada um anda na própria tela, sem mudar nada para o outro.
 
+## Dama no Boteco
+
+A mesa do canto do Boteco tem duas cadeiras e um jogo de dama. Ele corre junto com a sinuca, em todos os modos: enquanto o outro mira, você faz um lance; quando chega a sua vez na sinuca, o botão **Sinuca: sua vez** leva você de volta.
+
+- **Sentar:** toque em **Dama**, aperte E ou, andando pela sala, toque no tabuleiro. O botão **Dama** fica claro quando é a sua vez lá.
+- **Jogar:** toque na peça e na casa para onde ela vai, ou arraste. No teclado, as setas escolhem a casa e o Espaço pega e solta a peça. Fora das peças, arrastar gira a câmera, e C mostra o tabuleiro de cima.
+- **Voltar:** o mesmo botão que leva de volta para a mira, ou a tecla E. W, A, S e D levantam para andar.
+- **Adversário:** é o mesmo da sinuca: o computador no nível escolhido, o bot, o amigo ou a pessoa que o jogo encontrou. No treino, é o computador. Em **Dois jogadores**, a câmera passa para o lado de quem joga.
+- **Quem começa:** as peças claras. Na primeira, elas ficam com quem não dá a saída na sinuca; contra o computador, com você. A cada dama nova na mesma partida, elas trocam de lado.
+- **Desistir da dama:** o botão da bandeira encerra só a dama. A sinuca continua, e dá para jogar outra.
+
+### Quando a sinuca acaba antes
+
+Se a sinuca terminar com a dama no meio, o jogo pergunta: **Terminar a dama** ou **Encerrar por aqui**.
+
+- **Terminar a dama:** a partida continua só no tabuleiro. Quando a dama acaba, aparece o resultado. O botão **Encerrar a partida** fica na tela, para quem mudar de ideia.
+- **Encerrar por aqui:** a partida termina na hora.
+
+Nos dois casos, quem vence a partida é quem ganhou na sinuca. O resultado da dama aparece logo abaixo. No online, basta um dos dois encerrar. Quem desiste da sinuca encerra tudo, sem pergunta.
+
+### Regras
+
+Valem as regras brasileiras, no tabuleiro de 64 casas, com 12 peças para cada um:
+
+- A pedra anda uma casa para a frente, na diagonal, e captura para a frente e para trás.
+- A captura é obrigatória. Se houver mais de uma, vale a que toma mais peças; empatando, você escolhe. As peças que podem capturar ficam marcadas.
+- A pedra que para na última linha vira dama. Se só passar por ela no meio de uma captura, continua pedra.
+- A dama anda quantas casas quiser e captura de longe.
+- Perde quem fica sem peças ou sem lance.
+- Empata quando a mesma posição aparece três vezes, depois de 20 lances seguidos de cada um só com damas e sem captura, ou depois de 5 lances de cada um nos finais em que ninguém consegue forçar a vitória, como duas damas contra uma.
+
 ## Instalar como aplicativo
 
 Abra o endereço do jogo e toque em **Instalar** no menu principal.
@@ -133,7 +167,7 @@ Há dois jeitos: com quem estiver procurando adversário na hora, em **Jogar**, 
 - **Sair da espera:** toque em **Cancelar**, ou volte. Seu nome, seu taco e sua escolha continuam lá.
 - **Enquanto espera:** no computador, você pode usar outra aba, e o jogo toca um sinal e muda o título da aba quando alguém chega. No celular, deixe o jogo aberto: a tela não apaga durante a espera, e em outro aplicativo você sai da fila até voltar.
 - **Quem sai no meio perde:** quem some da partida tem 40 segundos para voltar, contados depois que o jogo percebe a ausência. Se a sua própria internet cair, o jogo espera você voltar.
-- **Quem não joga também:** na sua vez, 90 segundos sem mexer na mira encerram a partida. O jogo avisa os dois quando faltam 30.
+- **Quem não joga também:** na sua vez, 90 segundos sem mexer na mira encerram a partida. Um lance na dama recomeça a contagem. O jogo avisa os dois quando faltam 30.
 - **No resultado:** dá para jogar de novo com a mesma pessoa, procurar **Outro adversário** ou voltar ao menu.
 - **Sem conversa por voz:** com desconhecidos, o microfone não aparece. A voz liga um aparelho direto ao outro, e isso mostraria o endereço de internet de cada um.
 
@@ -165,7 +199,7 @@ A tela tem duas abas: **Chamar um amigo** e **Entrar em uma sala**.
 
 Funciona em Wi-Fi e em dados móveis. Quem criou a sala precisa voltar para a tela do jogo depois de mandar o convite, porque o celular pausa o jogo quando outro aplicativo está aberto. Se a internet cair ou alguém recarregar a página, o jogo reconecta e continua de onde parou. Cada sala é para duas pessoas.
 
-O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 57 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos.
+O ideal é os dois jogadores estarem na mesma versão do jogo. O número aparece em **Como jogar > Sobre o jogo**. As versões de 46 a 58 jogam juntas com um amigo, mas só da 51 em diante a regra da linha de mira é seguida: quem estiver em uma versão mais antiga ainda pode ver a dele, e o jogo avisa o dono da sala. A conversa por voz precisa da 48 ou mais nova nos dois aparelhos, e a dama, da 58.
 
 ## Conversar por voz
 
@@ -199,13 +233,15 @@ O jogo segue o padrão do Xbox. Ligue o controle, por cabo ou Bluetooth, e apert
 | LT, segurado | Mira fina |
 | LB e RB | Ajuste fino da mira |
 | Direcional | Efeito na bola branca |
-| X | Salto |
+| X | Salto. Andando pelo Boteco, senta para jogar dama |
 | Y | Troca a câmera |
 | Analógico esquerdo | Anda pela sala. Com a bola na mão, leva a branca |
 | Exibir | Microfone, em Online com um amigo. Nos outros modos, mostra os botões na tela |
 | Menu | Pausa |
 
 Apertar o analógico esquerdo levanta para andar, e apertar o direito centraliza o efeito. Soltar o gatilho bem devagar, até o fim, desiste da tacada. Nos menus, o direcional ou o analógico esquerdo navega, A escolhe, B volta, e LB e RB trocam a sala, a aba ou o jogador do taco. Para escrever o nome ou o código da sala, o jogo abre um teclado na tela.
+
+Na mesa da dama, o direcional ou o analógico esquerdo escolhe a casa, A pega e solta a peça, o analógico direito gira a câmera, Y mostra o tabuleiro de cima e B solta a peça ou volta para a sinuca.
 
 ### Dois controles
 
@@ -232,11 +268,13 @@ Se o controle não seguir o padrão do Xbox, como alguns genéricos de computado
 - Dois jogadores, no mesmo aparelho, com um controle para cada um se você quiser
 - Treino livre
 
+Em todos eles, quem escolhe o Boteco também pode jogar [dama](#dama-no-boteco).
+
 ## Salas, pano e tacos
 
 Antes de começar uma partida, você escolhe:
 
-- **Sala:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade, que amanhece e anoitece junto com o relógio do aparelho) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
+- **Sala:** Salão (nogueira, madeira ripada, bar com garrafas e toca-discos), Clube (mogno, latão, lareira acesa, relógio de pêndulo, globo terrestre, quadros a óleo e estante com troféus), Cobertura (mármore branco, sofá de linho, poltronas de bouclé, mesinha de nogueira com jarra de água, relógio digital, luneta e vista da cidade, que amanhece e anoitece junto com o relógio do aparelho) ou Boteco (piso de caquinho, azulejo, vitrine de salgados e tortas, prateleira de bebidas, freezer gelado, mesas com cerveja e coxinha, uma mesa de dama, bandeirinhas ao vento, ventiladores de teto, caixa de som na parede e TV com futebol)
 - **Pano:** petróleo, verde, vinho ou grafite
 - **Taco:** Clássico, Jacarandá, Carbono, Katana, Brasil, Galáxia, Brasa Negra, Trovão, Raiz Viva, Feitiço, Paladino, Hacker ou Ruína Carmesim (os sete últimos ganham força durante a partida)
 
@@ -379,7 +417,8 @@ A posição das estrelas vem do catálogo XHIP e o desenho da Via Láctea vem do
 - **Freezer:** a névoa fria desce entre as prateleiras, gotas escorrem pelo vidro e o termômetro da porta varia um pouco. As garrafas e latas têm rótulo, gotas e uma película de gelo.
 - **Vitrine:** tem coxinha, quibe, pastel, bolinha de queijo, enroladinho, empada, esfirra, pão de queijo e três tortas, inteiras e em fatias. O vidro reflete as lâmpadas da sala conforme a câmera anda.
 - **Prateleira:** guarda bebidas com rótulo, caixas e tubos, além de garrafas velhas, empoeiradas e com teias de aranha.
-- **Mesas:** cada uma tem duas cervejas suadas, três copos americanos com bolhas subindo até a espuma e uma porção de coxinha sobre guardanapos manchados de óleo.
+- **Mesa da dama:** fica no canto, com duas cadeiras, uma de frente para a outra. O tabuleiro é de dobrar, com casas de madeira clara e escura, moldura e dobradiças de latão, e as peças são torneadas. As capturadas ficam empilhadas ao lado de quem as tomou.
+- **Outras mesas:** cada uma tem duas cervejas suadas, três copos americanos com bolhas subindo até a espuma e uma porção de coxinha sobre guardanapos manchados de óleo.
 - **Bandeirinhas:** nas cores verde, amarelo, azul e branco, balançam com o vento que entra pela porta.
 - **Engradados:** são de plástico velho, com a marca quase apagada e teias nos cantos. O de cima guarda garrafas vazias e empoeiradas.
 - **Ventiladores:** têm motor esmaltado, detalhes de latão, correntinha e pás de madeira com palhinha. Cada um gira na própria velocidade, faz sombra no teto e balança as bandeirinhas que passam por perto. A luz que bate nas pás muda conforme elas passam pelas lâmpadas.
@@ -451,7 +490,7 @@ Cada jogador tem um cartão no canto direito da tela. O cartão claro é o de qu
 - **Derrota:** a bola 8 cai da palavra e para em cima do seu taco.
 - **Mesa limpa:** é o resultado do treino. A bola branca, a única que sobrou, vira o ponto final.
 
-Embaixo aparecem os números de cada lado: bolas, acertos, maior sequência e faltas, mais a sua melhor tacada. No online, quando o seu amigo pede outra partida, o botão muda para **Aceitar**.
+Embaixo aparecem os números de cada lado: bolas, acertos, maior sequência e faltas, mais a sua melhor tacada. Se vocês jogaram dama, uma linha conta como ela ficou. No online, quando o seu amigo pede outra partida, o botão muda para **Aceitar**.
 
 ## Sobre o código
 
